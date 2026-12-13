@@ -1,0 +1,8 @@
+# The Landing Strip Bar & Grill: static site, no build step.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

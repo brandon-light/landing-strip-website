@@ -1,0 +1,202 @@
+{
+ "pf": [
+  {
+   "name": "Bus’s Bad Ass Nachos",
+   "price": "$14 / $16",
+   "description": "Chicken chili, avocado cream, nacho cheese, jalapeños, lettuce, tomato."
+  },
+  {
+   "name": "Crab Dip",
+   "price": "$14",
+   "description": "Melted cheddar on top, with veggies, toast and pretzels."
+  },
+  {
+   "name": "Warhawk Wings",
+   "price": "$14",
+   "description": "Jumbo wings, your choice of sauce, celery, carrots, bleu cheese."
+  },
+  {
+   "name": "Rockfish Bites",
+   "price": "$13",
+   "description": "Beer-battered rockfish, Sriracha ranch."
+  },
+  {
+   "name": "The Kick Ass Quesadilla",
+   "price": "$15",
+   "description": "Blackened chicken, lump crab, jack cheese, sweet chili Sriracha."
+  },
+  {
+   "name": "Texas Cheese Fries",
+   "price": "$12",
+   "description": "Steak fries, cheddar, bacon, scallions, jalapeños, sour cream."
+  },
+  {
+   "name": "Scatter Shot Shrimp",
+   "price": "Price TBD",
+   "description": "Jumbo shrimp in Old Bay butter on toast points, slaw, cocktail sauce."
+  },
+  {
+   "name": "Baja Tacos (3)",
+   "price": "Price TBD",
+   "description": "Rockfish, red cabbage, carrots, cilantro, chipotle aioli."
+  },
+  {
+   "name": "Pepperoni Flatbread",
+   "price": "$10",
+   "description": "Pepperoni, sauce, mozzarella."
+  },
+  {
+   "name": "Fried Pickles",
+   "price": "$8",
+   "description": "Herb-breaded pickle chips, chipotle aioli."
+  },
+  {
+   "name": "Fried Mozzarella",
+   "price": "$8",
+   "description": "Breaded mozzarella, marinara."
+  }
+ ],
+ "ll": [
+  {
+   "name": "Maryland Crab, Cream of Crab or Hangar Chili",
+   "price": "$6 / $8",
+   "description": "Cup or bowl."
+  },
+  {
+   "name": "House Salad",
+   "price": "$10",
+   "description": "Baby lettuce, red onion, cherry tomatoes, carrots, cucumbers, croutons."
+  },
+  {
+   "name": "Caesar Salad",
+   "price": "$10",
+   "description": "Romaine, parmesan, croutons."
+  },
+  {
+   "name": "Loaded Wedge Salad",
+   "price": "$10",
+   "description": "Iceberg wedge, bacon, red onion, tomato, bleu cheese."
+  }
+ ],
+ "hg": [
+  {
+   "name": "Stack Burger",
+   "price": "$12",
+   "description": "Angus patty, spicy mayo, pickles, fried onions, American cheese, brioche."
+  },
+  {
+   "name": "The Original Burger",
+   "price": "Price TBD",
+   "description": "Angus patty, lettuce, tomato, red onion. Extra toppings $1 each."
+  },
+  {
+   "name": "Cheesesteak",
+   "price": "$14",
+   "description": "Thin prime rib, mushrooms, onions, lettuce, tomato, mayo, sub roll."
+  },
+  {
+   "name": "Crab Cake Sandwich",
+   "price": "Market",
+   "description": "Lump crab cake, brioche, lettuce, tomato, tartar."
+  },
+  {
+   "name": "Chesapeake Chicken Sandwich",
+   "price": "$14",
+   "description": "Cajun-spiced chicken breast, crab dip, cheddar."
+  },
+  {
+   "name": "Turkey Avocado Sandwich",
+   "price": "$13",
+   "description": "Roasted turkey, avocado, bacon, Sriracha ranch, toasted white."
+  },
+  {
+   "name": "Chicken Caesar Wrap",
+   "price": "$12",
+   "description": "Fried chicken, romaine, parmesan, Caesar dressing."
+  },
+  {
+   "name": "Buffalo Chicken Wrap",
+   "price": "$12",
+   "description": "Fried chicken in buffalo sauce, romaine, bleu cheese, tomato."
+  },
+  {
+   "name": "Shrimp Salad",
+   "price": "$12",
+   "description": "Gulf shrimp, Chesapeake spice dressing, bun or wrap."
+  },
+  {
+   "name": "Chicken Salad",
+   "price": "$12",
+   "description": "On a brioche bun or in a wrap."
+  },
+  {
+   "name": "Tuna Salad Wrap",
+   "price": "$12",
+   "description": "Albacore tuna, romaine, tomato."
+  }
+ ],
+ "mr": [
+  {
+   "name": "Landing Strip",
+   "price": "$22",
+   "description": "10 oz NY strip steak, mashed potatoes, vegetables."
+  },
+  {
+   "name": "Crab Cakes · Clipper",
+   "price": "Market",
+   "description": "Two lump crab cakes, mashed potatoes, vegetables."
+  },
+  {
+   "name": "Korean BBQ Ribs",
+   "price": "$21",
+   "description": "Baby back ribs, Korean BBQ glaze, fries, coleslaw."
+  },
+  {
+   "name": "Land & Sea Vodka Pasta · Clipper",
+   "price": "$19",
+   "description": "Shrimp and chicken, mushrooms, spinach, vodka tomato basil sauce, penne, garlic toast."
+  },
+  {
+   "name": "Fish of the Day · Clipper",
+   "price": "Market",
+   "description": "Daily market fish. Ask your server."
+  }
+ ],
+ "cp": [
+  {
+   "name": "Truffle Fries",
+   "price": "$6",
+   "description": ""
+  },
+  {
+   "name": "Side Salad",
+   "price": "$5",
+   "description": ""
+  },
+  {
+   "name": "Applesauce",
+   "price": "$4",
+   "description": ""
+  },
+  {
+   "name": "Buttery Mashed Potatoes",
+   "price": "$3",
+   "description": ""
+  },
+  {
+   "name": "Vegetable of the Day",
+   "price": "$3",
+   "description": ""
+  },
+  {
+   "name": "Fresh Cut Chips",
+   "price": "$2",
+   "description": ""
+  },
+  {
+   "name": "Coleslaw",
+   "price": "$2",
+   "description": ""
+  }
+ ]
+}

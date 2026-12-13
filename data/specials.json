@@ -1,0 +1,20 @@
+[
+ {
+  "name": "Bella Parmesan",
+  "price": 17,
+  "featured": true,
+  "photo": "img/f-parm.jpg"
+ },
+ {
+  "name": "Crabby Mac",
+  "price": 25
+ },
+ {
+  "name": "Crabby Pizza",
+  "price": 24
+ },
+ {
+  "name": "Loaded Cowboy Tots",
+  "price": 12
+ }
+]
