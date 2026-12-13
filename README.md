@@ -7,9 +7,9 @@ It replaces the old Wix site. There is no build step: the files in this folder a
 
 | File | Page |
 | --- | --- |
-| `index.html` | Home, with the opening flight sequence |
+| `index.html` | Home, with the opening flight sequence and this week's chef specials |
 | `menu.html` | Menu |
-| `happenings.html` | Events, live music and weekly specials |
+| `happenings.html` | Events and live music |
 | `shop.html` | Eagle Squadron Supply Co. (merch, in preview mode) |
 | `private-parties.html` | Private parties and the Officers' Club |
 | `kids.html` | Junior Pilots kids menu |
@@ -38,7 +38,7 @@ repository root with no build command. Every push to `main` publishes a new vers
 
 - Hours are unconfirmed (bar hours are from Yelp, kitchen close is from the current menu).
 - Some prices are shown as "Price TBD" until the owners confirm them.
-- Forms (booking, private parties, contact) are not connected, so nothing is sent.
+- The private party request form is not connected, so nothing is sent. "Book a Table" points to the visit section on the home page; there is no online booking yet.
 - The shop is in preview mode: no cart, no payments.
 - No content editor yet for specials, events and flyers.
 - The opening sequence uses placeholder frames; final footage is still to come.
