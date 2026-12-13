@@ -106,41 +106,130 @@ $$('form').forEach((form) => {
 
 /* ---------- the intro: final approach ---------- */
 function intro() {
-  const img = (DATA.intro || {});
+  const im = DATA.intro || {};
   const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Opening sequence');
-  o.innerHTML = '<img class="c lay" data-s="0" alt="" src="' + img.cockpit + '"><img class="c lay" data-s="1" alt="" src="' + img.flight + '">' +
-    '<div class="lay" data-s="2" style="background:#1D3F73"><div style="position:absolute;left:-10%;top:66%;width:120%;height:40%;background:#13294B;transform:rotate(-7deg)"></div><div style="position:absolute;left:-10%;top:64%;width:120%;height:6px;background:#C9A66B;transform:rotate(-7deg)"></div><img class="pl" alt="" src="' + img.plane + '"><p class="s tg">Middle River’s favorite refueling station</p></div>' +
-    '<div class="lay" data-s="3"><img class="c" alt="" src="' + img.runway + '" style="position:absolute;inset:0"><div class="rw"></div></div>' +
-    '<div class="bar t"></div><div class="bar b"></div>' +
-    '<div class="hud"><div><span class="m">Altitude</span><span class="d alt">0000<small> ft</small></span></div><div><span class="m">Heading</span><span class="d hdg">150°</span></div><div><span class="m sn">Scene 01 of 04</span><span class="d sc">Cockpit</span></div></div>' +
-    '<span class="m top">KMTN Martin State · RWY 15/33 · 39°19\'N 076°25\'W</span><button type="button" class="m skip">Skip to landing</button>';
+  const L = (cls, inner) => '<div class="lay ' + cls + '">' + inner + '</div>';
+  const pic = (src, pos) => '<img class="c" alt="" src="' + src + '"' + (pos ? ' style="object-position:' + pos + '"' : '') + '>';
+  o.innerHTML = '<div class="stage">' +
+    L('i-fl', pic(im.flight, '58% 50%') + '<div class="sun"></div><canvas class="wisp"></canvas>') +
+    L('i-ck', pic(im.cockpit, '60% 40%') + '<div class="glow"></div><div class="scr"></div>') +
+    L('i-ap', '<canvas class="app"></canvas>') +
+    L('i-rn', pic(im.runway, '70% 60%')) +
+    L('i-f1', pic(im.food1)) + L('i-f2', pic(im.food2)) + L('i-f3', pic(im.food3)) +
+    L('i-br', pic(im.bar, '50% 35%') + '<div class="scr"></div>') +
+    '</div><div class="vig"></div><div class="grain"></div><div class="flash"></div><div class="bar t"></div><div class="bar b"></div>' +
+    '<p class="st cap"></p>' +
+    '<div class="warn"><span class="st lamp">Low fuel</span><span class="m l1">Tank: nearly empty. Pilot: hungry and thirsty.</span><span class="m l2">Nearest refueling station:</span><span class="h l3">The Landing Strip</span><span class="s l4">Bar &amp; Grill</span><span class="m l5">Middle River, MD · Runway 15 · Turning inbound</span></div>' +
+    '<div class="ttl"><span class="s">Wheels down, glasses up.</span><span class="h">The Landing Strip</span><span class="d">Bar &amp; Grill · Middle River, MD</span></div>' +
+    '<div class="hud m"><span class="x">ALT <b class="alt">2400</b> FT</span><span class="x">HDG <b class="hdg">330</b>°</span><span>FUEL <b class="fu">4</b>%</span></div>' +
+    '<button type="button" class="m skip">Skip to landing</button>';
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
-  const lay = $$('.lay', o), alt = $('.alt', o), hdg = $('.hdg', o), sn = $('.sn', o), sc = $('.sc', o), pl = $('.pl', o), tg = $('.tg', o), bars = $$('.bar', o), hud = $('.hud', o);
-  const cl = (x) => Math.max(0, Math.min(1, x)), lerp = (a, b, p) => a + (b - a) * cl(p);
-  const op = (t, a, b, c, d) => cl(Math.min((t - a) / (b - a), (d - t) / (d - c)));
-  const names = ['Cockpit', 'Takeoff', 'Over Middle River', 'Final approach'];
-  const DUR = 9000; let t0 = 0, raf = 0, done = false;
-  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 700); };
-  $('.skip', o).addEventListener('click', end);
-  document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { end(); document.removeEventListener('keydown', esc); } });
-  const frame = (nowT) => {
-    const t = cl((nowT - t0) / DUR) * 100;
-    const ops = [op(t, -1, 0, 20, 27), op(t, 20, 27, 44, 51), op(t, 44, 51, 68, 75), cl((t - 68) / 7)];
-    lay.forEach((l, i) => { l.style.opacity = ops[i]; });
-    lay[0].style.transform = 'scale(' + (1 + 0.1 * cl(t / 27)) + ')'; lay[1].style.transform = 'scale(' + (1 + 0.1 * cl((t - 20) / 31)) + ')';
-    pl.style.left = lerp(-25, 105, (t - 44) / 31) + '%'; tg.style.clipPath = 'inset(-20px ' + (100 - 100 * cl((t - 50) / 14)) + '% -20px 0)';
-    let a = t < 22 ? 0 : t < 46 ? lerp(0, 2400, (t - 22) / 24) : t < 70 ? lerp(2400, 1800, (t - 46) / 24) : lerp(1800, 21, (t - 70) / 28);
-    alt.firstChild.textContent = String(Math.round(a)).padStart(4, '0');
-    hdg.textContent = String(Math.round(t < 46 ? 150 : t < 70 ? lerp(150, 330, (t - 46) / 24) : lerp(330, 150, (t - 70) / 20))).padStart(3, '0') + '°';
-    const s = t < 23 ? 0 : t < 47 ? 1 : t < 71 ? 2 : 3; sn.textContent = 'Scene 0' + (s + 1) + ' of 04'; sc.textContent = names[s];
-    const bh = lerp(9, 0, (t - 90) / 9) + 'vh'; bars.forEach((b) => { b.style.height = bh; }); hud.style.opacity = 1 - cl((t - 92) / 7);
-    if (t >= 100) end(); else raf = requestAnimationFrame(frame);
+  const q = (s) => $(s, o), lay = {}; ['fl', 'ck', 'ap', 'rn', 'f1', 'f2', 'f3', 'br'].forEach((k) => { lay[k] = q('.lay.i-' + k); });
+  const first = (k) => lay[k].firstElementChild;
+  const stage = q('.stage'), cap = q('.cap'), warn = q('.warn'), lamp = q('.lamp'), ttl = q('.ttl'), hud = q('.hud'), flash = q('.flash'), grain = q('.grain');
+  const alt = q('.alt'), hdg = q('.hdg'), fu = q('.fu'), bt = q('.bar.t'), bb = q('.bar.b'), ac = q('.app'), wc = q('.wisp');
+  const g = ac.getContext('2d'), wg = wc.getContext('2d');
+  const cl = (x) => Math.max(0, Math.min(1, x)), lerp = (a, b, p) => a + (b - a) * cl(p), ss = (p) => { p = cl(p); return p * p * (3 - 2 * p); };
+  const fade = (t, a, b, c, d) => cl(Math.min((t - a) / (b - a), (d - t) / (d - c)));
+  let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const size = () => { const r = Math.min(1.5, window.devicePixelRatio || 1); ac.width = Math.min(1600, Math.round(innerWidth * r)); ac.height = Math.round(ac.width * innerHeight / innerWidth); wc.width = 480; wc.height = Math.max(120, Math.round(480 * innerHeight / innerWidth)); };
+  size(); window.addEventListener('resize', size);
+  // film grain: one small noise tile, moved every other frame
+  (() => { const n = document.createElement('canvas'); n.width = n.height = 128; const x = n.getContext('2d'), d = x.createImageData(128, 128); for (let i = 0; i < d.data.length; i += 4) { const v = 255 * Math.random(); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); grain.style.backgroundImage = 'url(' + n.toDataURL() + ')'; })();
+  // light sprites for the night approach
+  const sprite = (rgb) => { const s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.18, 'rgba(' + rgb + ',.95)'); gr.addColorStop(0.45, 'rgba(' + rgb + ',.28)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return s; };
+  const SW = sprite('255,236,200'), SA = sprite('255,170,70'), SG = sprite('70,255,140'), SR = sprite('255,60,50');
+  const hubs = Array.from({ length: 11 }, () => ({ x: (rnd() - 0.5) * 15000, z: 2600 + rnd() * 6500 }));
+  const town = Array.from({ length: 420 }, (_, i) => { const hb2 = hubs[i % 11], near = i % 4 !== 0; return { x: near ? hb2.x + (rnd() + rnd() - 1) * 1300 : (rnd() - 0.5) * 18000, z: near ? hb2.z + (rnd() + rnd() - 1) * 900 : 2400 + rnd() * 9000, s: rnd() < 0.78 ? SA : SW, p: rnd() * 6 }; });
+  const water = Array.from({ length: 7 }, () => ({ x: (rnd() - 0.5) * 11000, z: 900 + rnd() * 5200, w: 700 + rnd() * 2200, l: 250 + rnd() * 900 }));
+  const clouds = Array.from({ length: 10 }, () => ({ x: rnd(), y: rnd(), w: 0.1 + rnd() * 0.22, h: 0.008 + rnd() * 0.02 }));
+  const wisps = Array.from({ length: 14 }, () => ({ x: rnd(), y: rnd(), v: 0.25 + rnd() * 0.5, w: 0.25 + rnd() * 0.45, h: 0.04 + rnd() * 0.1, a: 0.1 + rnd() * 0.22 }));
+  const drawWisps = (T) => { const W = wc.width, H = wc.height; wg.clearRect(0, 0, W, H); wisps.forEach((w) => { const x = (((w.x + T * w.v) % 1.6) - 0.3) * W, y = w.y * H, rx = w.w * W, ry = w.h * H; wg.save(); wg.translate(x, y); wg.scale(1, ry / rx); const gr = wg.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, 'rgba(255,214,170,' + w.a + ')'); gr.addColorStop(1, 'rgba(255,214,170,0)'); wg.fillStyle = gr; wg.beginPath(); wg.arc(0, 0, rx, 0, 7); wg.fill(); wg.restore(); }); };
+  // pilot's-eye night approach on a 3 degree glide path
+  const drawApp = (p, T) => {
+    const W = ac.width, H = ac.height, cx = W / 2, f = H * 1.15;
+    const d = 1500 * Math.pow(1 - p, 1.35) - 250 * p, flr = ss((p - 0.8) / 0.2);
+    const h = Math.max(2.3, (d + 300) * 0.0524) * (1 - flr) + 2.3 * flr;
+    const hy = H * (0.47 - 0.03 * flr) + Math.sin(T * 1.7) * H * 0.004;
+    const roll = Math.sin(T * 1.1) * 0.024 * (1 - p), camx = Math.sin(T * 0.8 + 1) * 7 * (1 - p);
+    const P = (x, z) => [cx + f * (x - camx) / z, hy + f * h / z];
+    const quad = (x0, x1, z0, z1) => { const a = P(x0, z0), b = P(x1, z0), c = P(x1, z1), e = P(x0, z1); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(e[0], e[1]); g.fill(); };
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    g.translate(cx, hy); g.rotate(roll); g.translate(-cx, -hy);
+    let gr = g.createLinearGradient(0, hy - H * 0.62, 0, hy);
+    gr.addColorStop(0, '#060d1a'); gr.addColorStop(0.45, '#13294B'); gr.addColorStop(0.74, '#3a3857'); gr.addColorStop(0.9, '#b55a2a'); gr.addColorStop(1, '#f0a848');
+    g.fillStyle = gr; g.fillRect(-W, -H, 3 * W, H + hy);
+    clouds.forEach((c) => { const rx = W * c.w * 1.5, ry = H * c.h * 2.2; g.save(); g.translate(c.x * W * 1.4 - W * 0.2 + T * 2, hy - H * (0.05 + c.y * 0.36)); g.scale(1, ry / rx); const cg = g.createRadialGradient(0, 0, 0, 0, 0, rx); cg.addColorStop(0, 'rgba(8,13,26,.8)'); cg.addColorStop(0.6, 'rgba(8,13,26,.45)'); cg.addColorStop(1, 'rgba(8,13,26,0)'); g.fillStyle = cg; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore(); });
+    gr = g.createLinearGradient(0, hy, 0, hy + H * 0.7); gr.addColorStop(0, '#1d1611'); gr.addColorStop(0.1, '#0b0d12'); gr.addColorStop(1, '#040507');
+    g.fillStyle = gr; g.fillRect(-W, hy, 3 * W, 2 * H);
+    water.forEach((w) => { const z = d + w.z; if (z < 120) return; const c = P(w.x, z), rx = f * w.w / z, ry = Math.max(0.6, f * h * w.l / (z * z)); g.save(); g.translate(c[0], c[1]); g.scale(1, ry / rx); const wg2 = g.createRadialGradient(0, 0, 0, 0, 0, rx); wg2.addColorStop(0, 'rgba(226,128,62,.42)'); wg2.addColorStop(0.7, 'rgba(160,84,50,.2)'); wg2.addColorStop(1, 'rgba(160,84,50,0)'); g.fillStyle = wg2; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore(); });
+    const zn = Math.max(d, 1.2), zf = d + 2000;
+    g.fillStyle = '#131822'; quad(-23, 23, zn, zf);
+    for (let k = -4; k < 4; k++) { const z0 = d + 6, z1 = d + 36; if (z1 < 1.5) break; g.fillStyle = 'rgba(232,226,210,' + 0.75 * cl(1 - z0 / 1100) + ')'; quad(k * 5.2 + 0.8, k * 5.2 + 4.4, Math.max(z0, 1.5), z1); }
+    for (let z0 = d + 70; z0 < zf; z0 += 50) { if (z0 + 30 < 1.5) continue; if (z0 > 1100) break; g.fillStyle = 'rgba(232,226,210,' + 0.8 * cl(1 - z0 / 1100) + ')'; quad(-0.45, 0.45, Math.max(z0, 1.5), z0 + 30); }
+    [-9, 6].forEach((x0) => { const z0 = d + 300; if (z0 + 45 > 1.5 && z0 < 1100) { g.fillStyle = 'rgba(232,226,210,' + 0.75 * cl(1 - z0 / 1100) + ')'; quad(x0, x0 + 3, Math.max(z0, 1.5), z0 + 45); } });
+    g.globalCompositeOperation = 'lighter';
+    const dot = (sp, x, z, r0, al, refl, mn) => { if (z < 1.5) return; const r = Math.min(70, Math.max(mn || W / 900, r0 * f / z)), s = P(x, z); if (s[0] < -80 || s[0] > W + 80) return; g.globalAlpha = al; g.drawImage(sp, s[0] - r, s[1] - r, 2 * r, 2 * r); if (refl) { g.globalAlpha = al * 0.2; g.drawImage(sp, s[0] - r * 0.7, s[1], r * 1.4, r * 7); } };
+    town.forEach((t) => dot(t.s, t.x, d + t.z, 3, 0.6 + 0.35 * Math.sin(T * 3 + t.p), 0, W / 420));
+    for (let z = d; z <= zf; z += 50) { const sp = z - d > 1400 ? SA : SW; dot(sp, -25, z, 1.5, 0.95, 1); dot(sp, 25, z, 1.5, 0.95, 1); }
+    for (let x = -23; x <= 23; x += 2.9) { dot(SG, x, d, 1.2, 0.95, 1); dot(SR, x, zf, 1.6, 0.9); }
+    for (let k = 1; k <= 24; k++) { const z = d - 30 * k; (k === 10 ? [-15, -12, -9, -6, -3, 0, 3, 6, 9, 12, 15] : [-3, -1.5, 0, 1.5, 3]).forEach((x) => dot(SW, x, z, 1.1, 0.9)); }
+    const kf = 24 - Math.floor(((T * 2.2) % 1) * 14); dot(SW, 0, d - 30 * kf, 6, 1);
+    [[-40, SR], [-46, SR], [-52, SW], [-58, SW]].forEach((l) => dot(l[1], l[0], d + 320, 2.4, 1, 1));
+    gr = g.createLinearGradient(0, hy - H * 0.06, 0, hy + H * 0.05); gr.addColorStop(0, 'rgba(240,150,70,0)'); gr.addColorStop(0.55, 'rgba(240,150,70,.22)'); gr.addColorStop(1, 'rgba(240,150,70,0)');
+    g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(-W, hy - H * 0.06, 3 * W, H * 0.11);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over';
+    const cy = H * 1.3, rx = W * 0.64, ry = H * 0.52; gr = g.createLinearGradient(0, cy - ry, 0, H); gr.addColorStop(0, '#1a140f'); gr.addColorStop(1, '#040404');
+    g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(240,168,72,.28)'; g.lineWidth = Math.max(1, H / 420); g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, Math.PI * 1.25, Math.PI * 1.75); g.stroke();
+    return h * 3.281;
   };
-  // hold on the first frame until the pictures are in and the tab is on screen, then start the clock
-  const ready = Promise.all($$('img', o).map((im) => im.complete ? 1 : new Promise((res) => { im.onload = im.onerror = res; })));
-  const wait = new Promise((res) => setTimeout(res, 4000));
+  const DUR = 14.6; let t0 = 0, raf = 0, done = false, n = 0;
+  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); window.removeEventListener('resize', size); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
+  q('.skip').addEventListener('click', end);
+  document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { end(); document.removeEventListener('keydown', esc); } });
+  const say = (txt, a) => { if (a > 0 && cap.textContent !== txt) cap.textContent = txt; };
+  const frame = (now) => {
+    const T = Math.min(DUR, (now - t0) / 1000); n++;
+    const O = { fl: fade(T, 0, 0.9, 2.8, 3.4), ck: fade(T, 2.8, 3.4, 5.5, 6.1), ap: T < 8.8 ? cl((T - 5.5) / 0.6) : 0, rn: T >= 8.8 && T < 10.6 ? 1 : 0,
+      f1: T >= 10.6 && T < 11.15 ? 1 : 0, f2: T >= 11.15 && T < 11.7 ? 1 : 0, f3: T >= 11.7 && T < 12.25 ? 1 : 0, br: T >= 12.25 ? 1 : 0 };
+    Object.keys(O).forEach((k) => { lay[k].style.opacity = O[k]; });
+    // 1. in flight: the aircraft travels nose-first (left), cloud passes behind it
+    if (O.fl > 0) { const p = T / 3.4; first('fl').style.transform = 'scale(' + (1.13 - 0.07 * p) + ') translate(' + (3.5 - 7 * p) + '%,' + (1.2 - 2.4 * p + Math.sin(T * 2.1) * 0.3) + '%) rotate(' + (1.4 - 2.6 * ss(p)) + 'deg)'; q('.sun').style.opacity = 0.75 + 0.2 * Math.sin(T * 2.6); drawWisps(T); }
+    // 2. cockpit: low fuel
+    if (O.ck > 0) { const p = (T - 2.8) / 3.3; first('ck').style.transform = 'scale(' + (1.05 + 0.13 * p) + ')'; q('.glow').style.opacity = 0.5 + 0.5 * Math.sin(T * 9); }
+    const blink = Math.sin(T * 9) > -0.2 ? 1 : 0.25;
+    warn.style.opacity = fade(T, 1.9, 2.2, 5.5, 5.9); lamp.style.opacity = blink;
+    [['.l1', 3.4], ['.l2', 4.0], ['.l3', 4.3], ['.l4', 4.45], ['.l5', 4.8]].forEach((x) => { const e = q(x[0]), a = cl((T - x[1]) / 0.3); e.style.opacity = a; e.style.transform = 'translateY(' + (1 - a) * 10 + 'px)'; });
+    // 3. final approach
+    let altFt = T < 2.8 ? 2400 + Math.sin(T * 3) * 8 : lerp(2400, 480, (T - 2.8) / 3);
+    if (O.ap > 0) altFt = drawApp(cl((T - 5.5) / 3.3), T);
+    // 4. touchdown
+    if (O.rn) { const p = (T - 8.8) / 1.8; first('rn').style.transform = 'scale(' + (1.04 + 0.06 * p) + ')'; altFt = 0; }
+    // 5. refuel: food, then the bar
+    ['f1', 'f2', 'f3'].forEach((k, i) => { if (O[k]) first(k).style.transform = 'scale(' + (1.14 - 0.1 * cl((T - 10.6 - i * 0.55) / 0.55)) + ')'; });
+    if (O.br) first('br').style.transform = 'scale(' + (1.16 - 0.06 * ss((T - 12.25) / 2.3)) + ') translateX(9%)';
+    if (T >= 8.8) altFt = 0;
+    const a1 = fade(T, 0.7, 1.1, 1.8, 2.1), a3 = fade(T, 6.1, 6.5, 8.5, 8.8), a4 = fade(T, 8.95, 9.1, 10.4, 10.6), a5 = T >= 10.6 && T < 12.25 ? 1 : 0;
+    say('Evening patrol · Over Middle River, Maryland', a1); say(T < 7.6 ? 'Final approach · Runway 15' : 'Cleared to land', a3); say('Wheels down', a4); say('Now refueling', a5);
+    cap.style.opacity = Math.max(a1, a3, a4, a5);
+    ttl.style.opacity = cl((T - 12.6) / 0.5); ttl.style.transform = 'translateY(' + (1 - ss((T - 12.6) / 0.6)) * 14 + 'px)';
+    alt.textContent = String(Math.max(0, Math.round(altFt / 10) * 10)).padStart(4, '0');
+    hdg.textContent = String(Math.round(T < 2.8 ? 330 : T < 5.5 ? lerp(330, 150, (T - 2.8) / 2.7) : 150 + (T < 8.8 ? Math.sin(T * 2) : 0))).padStart(3, '0');
+    fu.textContent = Math.round(T < 10.6 ? lerp(4, 1, T / 10.6) : lerp(1, 100, ss((T - 10.6) / 2.6)));
+    hud.style.opacity = 1 - cl((T - 13.7) / 0.4);
+    // engine vibration, touchdown jolt, grain, flash, letterbox
+    const jolt = T >= 8.75 && T < 10.2 ? 15 * Math.exp(-(T - 8.75) * 4.5) : 0, vib = T < 8.75 ? 0.7 + (O.ap > 0 ? 0.9 : 0) : 0;
+    stage.style.transform = 'translate(' + (Math.sin(T * 61) * vib + Math.sin(T * 47) * jolt * 0.3) + 'px,' + (Math.sin(T * 53) * vib + Math.sin(T * 38) * jolt) + 'px)';
+    if (n % 2 === 0) grain.style.backgroundPosition = Math.round(Math.random() * 128) + 'px ' + Math.round(Math.random() * 128) + 'px';
+    flash.style.opacity = Math.max(0.5 * fade(T, 10.52, 10.62, 10.66, 10.95), 0.25 * fade(T, 12.2, 12.26, 12.3, 12.5));
+    const bo = ss((T - 13.7) / 0.7); bt.style.transform = 'translateY(' + (-100 * bo) + '%)'; bb.style.transform = 'translateY(' + (100 * bo) + '%)';
+    if (T >= DUR) end(); else raf = requestAnimationFrame(frame);
+  };
+  // hold on black until the pictures are in and the tab is on screen, then start the clock
+  const ready = Promise.all($$('img', o).map((x) => x.complete ? 1 : new Promise((res) => { x.onload = x.onerror = res; })));
+  const wait = new Promise((res) => setTimeout(res, 5000));
   const go = () => { if (done) return; t0 = performance.now(); raf = requestAnimationFrame(frame); };
-  lay[0].style.opacity = 1;
   Promise.race([ready, wait]).then(() => {
     if (document.visibilityState === 'visible') go();
     else document.addEventListener('visibilitychange', function vis() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', vis); go(); } });
