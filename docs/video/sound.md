@@ -21,9 +21,9 @@ The words appear on screen as radio captions at the same moments, so a silent vi
 | 2, in the cockpit | Eagle | "Copy, Tower. Tank's near empty and I'm hungry. Nearest refueling station?" | start of shot 2 |
 | 3, low fuel | Tower | "The Landing Strip Bar & Grill. Turn inbound, runway one-five." | start of shot 3 |
 | 4, final approach | Eagle | "Wheels down in thirty. Over and out." | start of shot 4 |
-| 8, glasses up | Eagle | "Wheels down, glasses up." | as he raises the glass |
+| 8, glasses up | Eagle | "Wheels down, glasses up. That's the way I lift my cup." | as he raises the glass |
 
-Timing: the four radio lines run from shot 1 to shot 4, about 10.5 seconds of picture for roughly 10 to 11 seconds of speech, so each line starts slightly earlier than the table Brandon approved (which began at shot 2) to fit the 18-second cut. Measure the real takes; if they still run long, trim "Check your fuel," first, then stretch shots 2 to 4 by up to a second in total. "Wheels down, glasses up" sits only on the bar shot, as the brand rule requires.
+Timing: the four radio lines run from shot 1 to shot 4, about 10.5 seconds of picture for roughly 10 to 11 seconds of speech, so each line starts slightly earlier than the table Brandon approved (which began at shot 2) to fit the 18-second cut. Measure the real takes; if they still run long, trim "Check your fuel," first, then stretch shots 2 to 4 by up to a second in total. The bar line (Brandon's wording, 13 December) is spoken and shown as his radio caption; the end title on screen stays "Wheels down, glasses up", the brand line, which sits only on the bar shot. Spoken, the bar line runs about 3 seconds against 2.5 seconds of picture: let it carry into the end-title fade, or lengthen shot 8 to 3 seconds.
 
 ## Sound effects
 
