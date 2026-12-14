@@ -90,7 +90,14 @@ function findItem(name) {
   for (const k of Object.keys(M)) if (Array.isArray(M[k])) { const hit = M[k].find((r) => r.name === name); if (hit) return hit; }
   return null;
 }
-function renderPrices() { $$('[data-price-of]').forEach((el) => { const it = findItem(el.dataset.priceOf); if (it) el.textContent = it.price; }); }
+function renderPrices() {
+  $$('[data-price-of]').forEach((el) => {
+    const it = findItem(el.dataset.priceOf);
+    if (!it) return;
+    const first = String(it.price).match(/\$\d+/);
+    el.textContent = el.hasAttribute('data-price-from') && first ? 'From ' + first[0] : it.price;
+  });
+}
 
 function renderSpecials() {
   const S = DATA.specials;
