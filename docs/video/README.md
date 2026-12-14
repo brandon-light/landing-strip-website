@@ -19,7 +19,7 @@ Sound and the radio script (approved 13 December) are in `sound.md`: the clips s
 | 3 | Low fuel | Instrument panel close-up, needles moving | `site/img/cockpit.jpg` | 2.5s |
 | 4 | Final approach | Pilot's-eye view down to a lit runway at dusk | New keyframe K4 | 2.5s |
 | 5 | Wheels down | The P-40 touches down and rolls out on the wet runway | Ends on `site/img/runway.jpg` | 2.0s |
-| 6a | Refuel: crab dip | Macro food shot, steam and bubbling cheese, homemade pita chips | `docs/video/frames/16x9/f-crabdip-pita.jpg` | 0.7s |
+| 6a | Refuel: crab dip | Macro food shot, steam and bubbling cheese, with baguette, carrots and celery | `docs/video/frames/16x9/f-crabdip-baguette.jpg` | 0.7s |
 | 6b | Refuel: crab cakes | Macro food shot, broiled jumbo lump crab cakes | `docs/video/frames/16x9/f-crabcakes.jpg` | 0.7s |
 | 6c | Refuel: Smash Burger | Macro food shot | `docs/video/frames/16x9/f-smashburger.jpg` | 0.7s |
 | 7 | Draft pour | Beer pouring from a draft tap into a pint glass | New keyframe K7, or text-to-video | 1.5s |

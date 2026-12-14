@@ -19,7 +19,7 @@ The Fall & Winter menu was posted on 17 November 2026. Photos of both pages: `do
 
 New on the menu include Onion Ring Tower, Steamed Shrimp, Seared Tuna, Big Pretzel, Hanger Nachos, Hot Honey Brussels Sprouts, Fried Green Beans, Cheesesteak and Buffalo Chicken Egg Rolls, Bang Bang Shrimp, flatbreads, and entrées such as the Landing Strip strip steak ($30), Steak & Cake, Maryland Chicken, Pa's Pot Roast, Ma's Meatloaf and Chicken Pot Pie.
 
-Brandon says the crab dip is served with homemade pita chips; the printed menu says carrots, celery and baguette. Ask the owners which is right.
+Crab dip sides confirmed by Brandon on 13 December: baguette, carrots and celery, as printed (not pita chips).
 
 ## Hours
 

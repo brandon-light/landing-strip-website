@@ -151,3 +151,13 @@ The refuel cuts are now crab dip, crab cakes and the Smash Burger. The Korean BB
 Remaining draft estimate at $0.126/s: shots 2, 3, 4, 5, 7 and 8 at 5 s and the three food cuts at 4 s, 42 s in all, about $5.30.
 
 Total spent so far: $2.51. Balance: $30.97.
+
+### Crab dip corrected (Brandon, 13 Dec: "it is served with baguette, carrots, and celery")
+
+| File | Input | Cost | Verdict |
+| --- | --- | --- | --- |
+| frames/f-crabdip-baguette.jpg | `frames/upscaled/f-crabdip.jpg`, Nano Banana 3 Edit | $0.058 | Use for shot 6a and the site. Pretzels removed, toasted baguette slices kept, carrot and celery sticks added; the skillet is unchanged. Matches the printed menu. `f-crabdip-pita.jpg` is kept but not used. |
+
+Site images now use new file names so no cache serves the old ones: `f-crabdip-baguette.jpg`, `f-smashburger.jpg`, `f-crabcakes-hd.jpg`, and `s-bar-hd.jpg` (from the Topaz upscale) for the bar header on the menu.
+
+Total spent so far: about $2.57.
