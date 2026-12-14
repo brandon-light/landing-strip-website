@@ -1,5 +1,23 @@
 [
  {
+  "day": "TUE",
+  "flight": "TACO TUESDAY",
+  "time": "11AM",
+  "gate": "MESS",
+  "type": "food",
+  "home": false,
+  "say": "Tuesday, Taco Tuesday all day: $3 Coronas, $5 margaritas"
+ },
+ {
+  "day": "WED",
+  "flight": "WING WEDNESDAY",
+  "time": "11AM",
+  "gate": "MESS",
+  "type": "food",
+  "home": false,
+  "say": "Wednesday, Wing Wednesday: $1 wings all day"
+ },
+ {
   "day": "WED",
   "flight": "GREG'S TRIVIA",
   "time": "8:00P",
@@ -7,6 +25,15 @@
   "type": "games",
   "home": true,
   "say": "Wednesday, trivia at 8"
+ },
+ {
+  "day": "THU",
+  "flight": "THIRSTY THURSDAY",
+  "time": "11AM",
+  "gate": "BAR",
+  "type": "drinks",
+  "home": true,
+  "say": "Thursday, Thirsty Thursday: 2 for 1 drinks all day"
  },
  {
   "day": "THU",
@@ -25,6 +52,15 @@
   "type": "music",
   "home": false,
   "say": "Thursday, DJ Ron upstairs at 9"
+ },
+ {
+  "day": "FRI",
+  "flight": "CRAB CAKE FRIDAY",
+  "time": "11AM",
+  "gate": "MESS",
+  "type": "food",
+  "home": true,
+  "say": "Friday, Crab Cake Friday all day: one crab cake and two sides for 20 dollars"
  },
  {
   "day": "FRI",
@@ -47,13 +83,13 @@
  },
  {
   "day": "SUN",
-  "flight": "NFL GAME DAY",
+  "flight": "GAME DAY",
   "time": "1:00P",
   "gate": "EVERY TV",
   "type": "game",
   "family": true,
-  "home": false,
-  "say": "Sunday, NFL game day at 1"
+  "home": true,
+  "say": "Sunday, Game Day on every TV, $1 wings"
  },
  {
   "date": "2026-12-14",
