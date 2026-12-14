@@ -141,3 +141,13 @@ The refuel cuts are now crab dip, crab cakes and the Smash Burger. The Korean BB
 | frames/f-crabdip-pita.jpg | `frames/upscaled/f-crabdip.jpg`, Nano Banana 3 Edit | $0.055 | Homemade pita chips with Old Bay in place of pretzels and toast, per Brandon. The wedges read more like toasted soft pita than crisp chips. The printed menu says carrots, celery and baguette: still to confirm with the owners. |
 
 16:9 crops in `frames/16x9/`. Total spent so far: $1.88. Balance: $31.60.
+
+### First video draft (approved by Brandon in chat: "test one shot")
+
+| File | Model and settings | Cost | Verdict |
+| --- | --- | --- | --- |
+| raw/shot-01-draft.mp4 (not in git) | `bytedance/seedance-2.5/image-to-video`, start frame `frames/flight-ace.jpg`, 5 s, `draft: true` (480p, 854x480, 24 fps), audio off | $0.63 ($0.126/s, the listed rate: draft mode is not cheaper) | Plane holds frame and the river slides past below, so it reads as flying left; propeller stays a blur; open cockpit and the Ace stay on model; scarf streams; camera eases in. But in the middle (about 1.5 to 3.5 s) he turns to camera with a closed beak and a straight stare that reads as stern. Brandon: he must look friendly, a little fierce, never mean. Rule added to the character lock in `prompts.md` and the checklist in `README.md`; rerun needed. |
+
+Remaining draft estimate at $0.126/s: shots 2, 3, 4, 5, 7 and 8 at 5 s and the three food cuts at 4 s, 42 s in all, about $5.30.
+
+Total spent so far: $2.51. Balance: $30.97.

@@ -16,7 +16,7 @@ Paste these into every video prompt.
 
 **Character lock**
 
-> The pilot is a friendly cartoon bald eagle mascot rendered with realistic feathers: white head, bright yellow beak, brown leather flying cap with goggles, brown leather bomber jacket with a cream sheepskin collar and a small American flag patch on the shoulder. Keep his design, proportions and costume identical to the supplied frame for the whole shot.
+> The pilot is a friendly cartoon bald eagle mascot rendered with realistic feathers: white head, bright yellow beak, brown leather flying cap with goggles, brown leather bomber jacket with a cream sheepskin collar and a small American flag patch on the shoulder. Keep his design, proportions and costume identical to the supplied frame for the whole shot. His expression is friendly, confident and a little fierce, a lovable character: big open friendly eyes, a smile, never a frown, furrowed brow, glare or anything mean or angry. This is a family place.
 
 **Aircraft lock**
 

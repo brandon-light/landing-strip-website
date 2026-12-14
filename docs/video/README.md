@@ -41,6 +41,7 @@ That totals about 18.6 seconds. Treat 18 seconds as the ceiling. If it drags, sh
 ## Review checklist for every clip
 
 - The plane travels toward its own nose. In `flight.jpg` the nose points left, so it travels left. In `runway.jpg` the nose points right, so it travels right.
+- The eagle looks friendly, confident and a little fierce, a lovable character, never mean or angry (Brandon, 13 Dec: it is a family place with family days). No frown, no furrowed brow, no glare.
 - The eagle stays on model: white head, yellow beak, brown leather flying cap, goggles, brown bomber jacket with sheepskin collar and a flag patch. No extra fingers, no melting beak, no second character.
 - The P-40 keeps its tan camouflage, shark mouth, red spinner and star roundels. No guns firing, no smoke, no damage.
 - Open cockpit (Brandon, 13 Dec): the canopy is slid back and the eagle's head and shoulders are out in the air, as in `runway.jpg` and the logo. No glass or canopy frame over his head. `flight.jpg` breaks this and needs an edit before shot 1.
