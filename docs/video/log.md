@@ -110,3 +110,7 @@ Reference: `frames/ref-eagle-ace.png` and `frames/ref-eagle-wink.png`. Nano Bana
 Total spent so far: $1.60. Balance: $31.88.
 
 `frames/ref-hangar-mugs.jpg` (1448x1086): the Hangar member-mug wall from the brand guide, the reference for the etched Landing Strip mug Brandon asked about for shot 7.
+
+Decision (Brandon, 13 Dec): shot 7 keeps the plain unbranded pint glass (`keyframes/K7-a.jpg`), not the etched Hangar mug.
+
+Open (Brandon, 13 Dec): the windscreen in shot 2 (`keyframes/K2-g.jpg`) is a small curved deflector and should match shot 1's larger framed P-40 windscreen, so the plane reads as the same aircraft. Quoted one Nano Banana 3 edit, about $0.07; waiting for a yes.
