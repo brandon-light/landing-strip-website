@@ -51,3 +51,18 @@ Total spent so far: about $0.89.
 | K2-c.jpg | `keyframes/K2-b.jpg`, edited | about $0.05 | Use this one for shot 2. Golden-hour light across sky, river, canopy, cap and collar; the main dials are plain. A few tiny labels remain at the bottom edge of the panel, mostly under the letterbox. The eagle is unchanged from K2-b. The right-hand sky is still a little cool. |
 
 Total spent so far: about $0.94. Balance: $32.54.
+
+### Squadron Patch on the bar frame (approved by Brandon in chat, quoted about $0.07)
+
+Brandon asked for the 01 Squadron Patch on the eagle's jacket. Placed on the left chest of the bar frame only (shot 8 and the home page hero), where he faces camera. Not added to the cockpit, flight or runway frames: too small or at too steep an angle to read.
+
+| File | Input | Cost | Verdict |
+| --- | --- | --- | --- |
+| frames/s-bar-patch-raw.jpg | `frames/upscaled/s-bar.jpg` + `frames/ref-squadron-patch.jpg` + `site/img/m-jackets.jpg`, Nano Banana 3 Edit, 3:2, 2k, thinking high | $0.082 | Embroidered look and placement are right, the rest of the frame is unchanged, "THE LANDING STRIP" and "BAR & GRILL" are correct, but the hometown line came out "MHDDLE RIVER, MO". Not usable as is. |
+| frames/s-bar-patch.jpg | raw file above, patch replaced locally with ffmpeg | free | The real patch artwork from `ref-squadron-patch.jpg` fitted over the generated patch (188x201 at 1656,936), graded to the bar light, with grain and a soft shadow. All lettering correct. Slightly flatter than real embroidery. This is the candidate start and end frame for shot 8, and the hero image if Brandon keeps the patch. |
+
+`frames/ref-squadron-patch.jpg` (1254x1254) and `frames/ref-eagle-icon.jpg` (1254x1254, the eagle head icon) are the largest copies of those logos found in the brand guide PDF.
+
+The site hero (`site/img/s-bar.jpg`) is not changed yet. Swap it for the patch version only when shot 8 is final, so the last video frame and the hero stay identical.
+
+Total spent so far: about $1.02. Balance: $32.46.
