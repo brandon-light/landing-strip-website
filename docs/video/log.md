@@ -96,3 +96,17 @@ Storyboard of the current frame for every shot: `docs/video/storyboard/` (also p
 Brandon sent the "Profile icon, upgraded" portraits from brand guide page 28. Found in the PDF as transparent images and saved as `frames/ref-eagle-ace.png` (1128x1146, the Ace: goggles up on the cap, open smile, scarf) and `frames/ref-eagle-wink.png` (1115x1138, the Wink). They are the target look for the eagle, and the Wink shows how his wink is drawn, which answers the broken sunglasses in shot 8.
 
 Storyboard published as a private artifact: https://claude.ai/artifact/Gi1PTbw12xDLSvC7DpuSGb. Phone-crop check: in shot 2 the eagle sits outside the 390px crop, so that shot needs its focus point moved right when it goes into the page.
+
+### Eagle redrawn as the hero eagle (approved by Brandon in chat, quoted about $0.25)
+
+Reference: `frames/ref-eagle-ace.png` and `frames/ref-eagle-wink.png`. Nano Banana 3 Edit, 2k, default thinking.
+
+| File | Input | Cost | Verdict |
+| --- | --- | --- | --- |
+| frames/flight-ace.jpg | `frames/flight-open.jpg` + the Ace | $0.062 | Use for shot 1. The Ace's face, goggles up on the cap, open smile, scarf in the wind; open cockpit and everything else unchanged. |
+| keyframes/K2-g.jpg | `keyframes/K2-f.jpg` + the Ace | $0.064 | Use for shot 2. The Ace from behind and to his right, looking forward along the nose with an open smile, goggles up; open cockpit unchanged. Upper sky still a little blue. |
+| frames/s-bar-wink.jpg | `frames/s-bar-patch.jpg` + the Wink | $0.062 | Use for shot 8 and, once final, the home page hero. Sunglasses gone; the Wink's face with goggles up and a clean wink. Only the head and the shirt V changed (now white chest feathers); the squadron patch lettering is still correct. The head is rendered softer and more 3D than the flat-drawn jacket. |
+
+Total spent so far: $1.60. Balance: $31.88.
+
+`frames/ref-hangar-mugs.jpg` (1448x1086): the Hangar member-mug wall from the brand guide, the reference for the etched Landing Strip mug Brandon asked about for shot 7.

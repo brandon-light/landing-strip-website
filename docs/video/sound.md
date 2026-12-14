@@ -1,6 +1,6 @@
 # Opening sequence: sound and radio script
 
-Approved by Brandon on 13 December 2026. Read `README.md` in this folder first.
+Draft. Brandon approved the radio script on 13 December 2026 but is not committed to sound yet: revisit once the video exists, and the timing may change if the cut runs a little longer. Read `README.md` in this folder first.
 
 ## How sound works on the page
 
