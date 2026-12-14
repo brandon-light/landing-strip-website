@@ -114,3 +114,18 @@ Total spent so far: $1.60. Balance: $31.88.
 Decision (Brandon, 13 Dec): shot 7 keeps the plain unbranded pint glass (`keyframes/K7-a.jpg`), not the etched Hangar mug.
 
 Open (Brandon, 13 Dec): the windscreen in shot 2 (`keyframes/K2-g.jpg`) is a small curved deflector and should match shot 1's larger framed P-40 windscreen, so the plane reads as the same aircraft. Quoted one Nano Banana 3 edit, about $0.07; waiting for a yes.
+
+### Shot 2 windscreen (approved by Brandon in chat, quoted about $0.07)
+
+| File | Input | Cost | Verdict |
+| --- | --- | --- | --- |
+| keyframes/K2-h.jpg | `keyframes/K2-g.jpg` + `frames/flight-ace.jpg` | $0.078 | Use for shot 2. The small curved deflector is replaced by the P-40's framed windscreen from shot 1 (olive-drab riveted frame, flat front and side panels); open sky over his head, everything else unchanged. |
+
+### Food frames checked against the menu (13 Dec)
+
+- Stack Burger (`frames/upscaled/f-burger.jpg`): matches the menu (Angus patty, American cheese, fried onions, pickles, spicy mayo, brioche, kettle chips). Keep.
+- Korean BBQ Ribs (`frames/upscaled/f-ribs.jpg`): matches (glazed baby backs, fries, slaw). Keep.
+- Crab Dip (`frames/upscaled/f-crabdip.jpg`): shows soft pretzels and toast points. Brandon: the restaurant serves it with homemade pita chips. Needs an edit. The menu text in `docs/website-brief.md` and `site/data/menu.json` still says "with veggies, toast and pretzels".
+- No photos of the real dishes were found online (listings carry no food photos; Yelp and Instagram did not return pages). Phone photos of the real plates from the owners would be the best references.
+
+Total spent so far: $1.68.
