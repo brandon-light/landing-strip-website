@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opening sequence storyboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+@@HEAD@@
+</helmet>
+<div style="width: 2400px; height: 780px; box-sizing: border-box; background: #0C1B33; color: #F5EEDC; padding: 48px; display: flex; flex-direction: column; gap: 28px">
+
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px">
+<div>
+<span class="m" style="color: #E8B43A">Opening sequence · Scroll-driven · About 8 seconds if left to play</span>
+<h1 class="h" style="font-size: 76px">Final approach</h1>
+</div>
+<div style="display: flex; gap: 40px; max-width: 1300px">
+<p style="flex: 1"><strong>Never blocks.</strong> "Skip to landing" shows from the first frame. Return visitors land directly on the hero.</p>
+<p style="flex: 1"><strong>Light on phones.</strong> A poster frame loads first, then the sequence streams in. Sound is off by default.</p>
+<p style="flex: 1"><strong>Reduced motion.</strong> Visitors who ask for less motion get the still hero and nothing else.</p>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px">
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; height: 250px; background: #000; overflow: hidden"><img class="c" src="@@cockpit@@" alt="Vintage cockpit gauges lit in warm light"><span class="m" style="position: absolute; left: 14px; bottom: 12px; color: #E8B43A">KMTN Martin State · RWY 15/33</span></div>
+<span class="m" style="color: #C9A66B">Scene 01 · 0–20% scroll</span>
+<h2 class="h" style="font-size: 34px">Cockpit</h2>
+<p>Inside the P-40. Gauges flicker on, the prop spins up, and the eagle gives a thumbs-up from the seat.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; height: 250px; background: #000; overflow: hidden"><img class="c" src="@@flight@@" alt="A shark-mouth P-40 above the clouds at sunset"><span class="m" style="position: absolute; left: 14px; bottom: 12px; color: #E8B43A">ALT 2,400 FT · Climbing</span></div>
+<span class="m" style="color: #C9A66B">Scene 02 · 20–40%</span>
+<h2 class="h" style="font-size: 34px">Takeoff</h2>
+<p>Clouds race past the canopy at golden hour. The picture warms from sepia to full color.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; height: 250px; background: #13294B; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; left: -10%; top: 62%; width: 120%; height: 2px; background: #2A4270; transform: rotate(-12deg)"></div>
+<div style="position: absolute; left: -10%; top: 38%; width: 120%; height: 2px; background: #2A4270; transform: rotate(-12deg)"></div>
+<img src="@@plane@@" alt="The eagle in his P-40" style="position: relative; width: 250px; transform: rotate(-12deg)">
+<span class="m" style="position: absolute; left: 14px; top: 12px; color: #C9A66B">Frame to generate: aerial of Middle River</span>
+<span class="m" style="position: absolute; left: 14px; bottom: 12px; color: #E8B43A">HDG 150 · Banking left</span></div>
+<span class="m" style="color: #C9A66B">Scene 03 · 40–60%</span>
+<h2 class="h" style="font-size: 34px">Over Middle River</h2>
+<p>The plane banks over the water and Martin State. The tagline writes itself across the sky.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; height: 250px; background: #000; overflow: hidden"><img class="c" src="@@runway@@" alt="A P-40 on a wet runway lined with lights at dusk"><span class="m" style="position: absolute; left: 14px; bottom: 12px; color: #E8B43A">ALT 0120 FT · Gear down</span></div>
+<span class="m" style="color: #C9A66B">Scene 04 · 60–85%</span>
+<h2 class="h" style="font-size: 34px">Final approach</h2>
+<p>Runway lights and centerline stripes rush toward the viewer while the altimeter counts down.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; height: 250px; background: #000; overflow: hidden"><img class="c" src="@@s-bar@@" alt="Inside the bar, the eagle slides over a cold beer" style="object-position: 60% 40%"><span class="b r" style="position: absolute; left: 14px; bottom: 12px; min-height: 36px; font-size: 16px; padding: 0 14px">View Menu</span></div>
+<span class="m" style="color: #C9A66B">Scene 05 · 85–100%</span>
+<h2 class="h" style="font-size: 34px">Touchdown</h2>
+<p>Wheels down, a small bounce, and we cut inside: the eagle slides a cold one across the bar. The buttons appear. <a href="Main.dc.html" style="color: #E8B43A">See the landed home page</a></p>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2400,"height":780}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

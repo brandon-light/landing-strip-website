@@ -1,0 +1,93 @@
+# Handoff notes
+
+Written 13 December 2026, when the project moved from the Claude app to Claude Code.
+
+## Start here
+
+1. Read `CLAUDE.md` (rules), then this file.
+2. Preview the site: `python3 -m http.server 8000 --directory site`.
+3. The next job is the opening-sequence video. The full plan is in `docs/video/README.md` and the prompts are in `docs/video/prompts.md`.
+
+## What exists
+
+Six pages in `site/`:
+
+| File | Page |
+| --- | --- |
+| `index.html` | Home, opening sequence, this week's chef specials |
+| `menu.html` | Menu |
+| `happenings.html` | Events and live music, with a departures-board schedule |
+| `shop.html` | Eagle Squadron Supply Co. (preview mode) |
+| `private-parties.html` | Private parties and the Officers' Club |
+| `kids.html` | Junior Pilots kids menu |
+
+Checked on 13 December at 1440px and 390px: no script errors, no horizontal scrolling, opening sequence plays and ends cleanly, replay works, reduced-motion does not auto-play.
+
+Not verified: how Yellowtail, Stardos Stencil and B612 Mono render. They were not available where the site was built, so the first look at the live site should check them.
+
+## Known small issues
+
+- On a 390px screen, if the web fonts fail to load, a row of the departures-style tiles on the home page runs about 13px past the right edge. With Barlow Condensed loaded there is no overflow. Worth making that row shrink or wrap.
+- The Yellowtail, Stardos Stencil and B612 Mono check above.
+
+## Opening sequence today
+
+`intro()` in `site/js/site.js` runs about 14.6 seconds, once per browser session, with a Skip button. The story:
+
+1. In flight: the P-40 photo with a slow camera move and cloud streaks (0 to 3.4s)
+2. Low fuel: cockpit gauges, blinking lamp, "Nearest refueling station: The Landing Strip Bar & Grill" (2.8 to 6.1s)
+3. Final approach: a pilot's-eye dusk landing drawn on a canvas (5.5 to 8.8s)
+4. Wheels down: jolt, then the plane on the wet runway (8.8 to 10.6s)
+5. Refuel: quick cuts of crab dip, burger, ribs while a fuel gauge climbs to 100% (10.6 to 12.25s)
+6. Glasses up: the eagle at the bar, then the home page (12.25 to 14.6s)
+
+It is built from still photos with camera moves. The owner's verdict: the story is right, the quality is not there yet. He wants it to look like a film studio made it. That is the video job.
+
+## What the owner asked for in the video
+
+In his words, paraphrased closely:
+
+- The plane must move nose-first and look lifelike, not slide across a blank screen.
+- A story: the eagle is flying, gets hungry and thirsty, needs to refuel, looks for the closest place to land, comes in to The Landing Strip, lands, and goes in to refuel. Make it about the food and drink.
+- One section should feel like you are in the cockpit, flying, moving through the air with the eagle.
+- Include a beer pouring from a draft tap.
+- He wants to use Atlas Cloud for generation, and wants Claude Code to bring the finished clips into the site so he does not have to do it by hand.
+
+## Hosting
+
+- GitHub: `brandon-light/landing-strip-website`, private, branch `main`.
+- Netlify: team "Brandon Ernst's team" (slug `brandon-ernst`). Brandon was linking the repository by hand ("Add new project", "Import an existing project"). Whether he finished is not confirmed. Ask him for the Netlify address, or check with the Netlify connector or CLI.
+- `netlify.toml` sets the publish folder to `site`. If the Netlify project was created earlier with the repository root as its publish folder, the file overrides that on the next deploy.
+- He does not want password protection on the site.
+
+## Jobs after the video
+
+Roughly in order of value:
+
+1. Confirm hours and missing prices with the owners (see "Open questions" at the end of `docs/website-brief.md`).
+2. Content editing for staff: weekly chef specials, events and flyers, one-off special menus. The brief covers what is needed. `site/data/*.json` is the starting shape.
+3. Connect the private party form. Today it shows "Preview only: this form isn't connected yet, so nothing was sent."
+4. Replace AI or brand-guide food images with real photos where the owners can supply them.
+5. Shop: stays in preview mode until Brandon says otherwise. Cart and payments are planned for later.
+6. Real booking: "Book a Table" points to the visit section on the home page for now.
+
+## Facts on file
+
+- Carry-out phone: (443) 596-8942
+- Hours are unconfirmed. The site assumes bar 11 AM to 2 AM daily and kitchen until 10 PM. Yelp listed Thursday closing at 11 PM. The kitchen time is from the current menu.
+- Old site: https://landingstrip.wixsite.com/landingstriphome
+- The nearby airport is Martin State (KMTN), runway 15/33. The opening sequence lands on runway 15.
+
+## Where the source material is
+
+- `docs/website-brief.md`: the full brief agreed with Brandon. Site map, menu, voice, shop, CMS needs, open questions for the owners.
+- `docs/brand/brand-guide-text.txt`: text extracted from the 44-page brand guide. The PDF itself is about 50 MB and is not in the repository. Ask Brandon for it if you need the images at full size.
+- Images in `site/img/` were cropped from the brand guide PDF, so they are small (most are 900 to 1500 pixels wide). Ask Brandon whether the original full-size images exist.
+- Brandon also has three private artifacts in his Claude account: the brief as a doc, the design drafts canvas, and the website preview. They are not needed to continue, since everything is in this repository.
+
+## Things that were tried and dropped
+
+- A cartoon plane flying across a flat navy screen in the opening sequence. The owner disliked it: wrong direction and nothing interesting. Do not bring it back.
+- The building exterior as the landing image. He finds it uninteresting.
+- A two-row header with a dark background. He wanted it slimmer and lighter.
+- Heavy saturated color throughout. He asked for more white.

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+@@HEAD@@
+</helmet>
+<div style="background: #0B1728; color: #F5EEDC">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #0C1B33">
+<a href="HomeMobile.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><img src="@@eagle-icon@@" alt="" style="width: 44px; height: 44px"><span class="d" style="font-size: 22px">The Landing Strip<span class="m" style="display: block; font-size: 13px; color: #C9A66B; font-weight: 400">Bar &amp; Grill</span></span></a>
+<button type="button" aria-label="Open menu" aria-expanded="{{ openStr }}" onClick="{{ toggle }}" style="width: 48px; height: 48px; border: 2px solid #C9A66B; border-radius: 4px; background: transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px"><span style="width: 20px; height: 2px; background: #F5EEDC"></span><span style="width: 20px; height: 2px; background: #F5EEDC"></span><span style="width: 20px; height: 2px; background: #F5EEDC"></span></button>
+</header>
+
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<nav class="al" aria-label="Main" style="display: flex; flex-direction: column"><a class="d" href="Menu.dc.html" style="padding: 14px 16px; font-size: 26px; text-decoration: none; border-bottom: 1px solid #8a9199">Eat + Drink</a><a class="d" href="Events.dc.html" style="padding: 14px 16px; font-size: 26px; text-decoration: none; border-bottom: 1px solid #8a9199">Happenings</a><a class="d" href="Shop.dc.html" style="padding: 14px 16px; font-size: 26px; text-decoration: none; border-bottom: 1px solid #8a9199">Supply Co.</a><a class="d" href="OfficersClub.dc.html" style="padding: 14px 16px; font-size: 26px; text-decoration: none; border-bottom: 1px solid #8a9199">Private Parties</a><a class="d" href="Main.dc.html#visit" style="padding: 14px 16px; font-size: 26px; text-decoration: none">Hours &amp; Directions</a><div class="rv"></div></nav>
+</sc-if>
+<div class="m" style="background: #E8B43A; color: #13294B; padding: 8px 16px">Open now · Kitchen closes 10 PM</div>
+
+<section style="position: relative; overflow: hidden">
+<img class="c" src="@@s-bar@@" alt="The eagle pilot slides a cold beer across the bar" style="position: absolute; top: 0; left: 0; width: 100%; height: 62%; object-position: 68% 30%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,23,40,0) 30%, #0B1728 60%)"></div>
+<div style="position: relative; padding: 350px 16px 28px; display: flex; flex-direction: column; gap: 14px">
+<a class="m" href="FinalApproach.dc.html" style="align-self: flex-start; background: rgba(12,27,51,.8); padding: 12px 14px; border-radius: 4px; text-decoration: none; position: absolute; top: 12px; right: 12px">Replay the flight in</a>
+<h1><span class="s" style="display: block; font-size: 40px; color: #E8B43A; transform: rotate(-3deg); transform-origin: 0 100%">Middle River’s favorite</span><span class="h" style="display: block; font-size: 66px">Refueling station.</span></h1>
+<p>The bar and grill with the airplane on the roof.</p>
+<a class="b r" href="Menu.dc.html" style="justify-content: center">View Menu</a>
+<a class="b o" href="Events.dc.html" style="justify-content: center">Tonight at the Strip</a>
+</div>
+</section>
+
+<section style="background: #F5EEDC; color: #13294B; padding: 40px 16px; display: flex; flex-direction: column; gap: 18px">
+<div><span class="m" style="color: #8A1C28">Friday · Sample content</span><h2 class="h" style="font-size: 44px">Today's flight plan</h2></div>
+<article style="background: #6E1522; color: #F5EEDC; border-radius: 6px; overflow: hidden">
+<div style="height: 190px"><img class="c" src="@@f-parm@@" alt="Bella Parmesan over pasta"></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 6px"><span class="m" style="color: #E8B43A">By order of the Captain</span><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 class="d" style="font-size: 36px">Bella Parmesan</h3><span class="d" style="font-size: 36px; color: #E8B43A">$17</span></div></div>
+</article>
+<article style="background: #13294B; color: #F5EEDC; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span class="m" style="color: #E8B43A">Tonight · Hangar 1</span><h3 class="d" style="font-size: 36px">Live music. Wheels up at 7.</h3><span>[BAND NAME] · No cover</span></article>
+</section>
+
+<section style="padding: 40px 16px; display: flex; flex-direction: column; gap: 16px">
+<h2 class="h" style="font-size: 44px">Fuel prices</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="border: 2px solid #C9A66B; border-radius: 6px; padding: 16px"><span class="m" style="color: #C9A66B">Tue</span><span class="d" style="display: block; font-size: 56px; color: #E8B43A">$3</span><span class="d" style="font-size: 22px">Coronas</span></div>
+<div style="background: #C8202F; color: #fff; border-radius: 6px; padding: 16px"><span class="m">Wed · 5 PM</span><span class="d" style="display: block; font-size: 56px">$1</span><span class="d" style="font-size: 22px">Wings</span></div>
+<div style="border: 2px solid #C9A66B; border-radius: 6px; padding: 16px"><span class="m" style="color: #C9A66B">Thu</span><span class="d" style="display: block; font-size: 56px; color: #E8B43A">2-4-1</span><span class="d" style="font-size: 22px">Drinks</span></div>
+<div style="border: 2px solid #C9A66B; border-radius: 6px; padding: 16px"><span class="m" style="color: #C9A66B">Sun</span><span class="d" style="display: block; font-size: 56px; color: #E8B43A">$5</span><span class="d" style="font-size: 22px">Crushes</span></div>
+</div>
+<span class="m" style="color: #C9A66B">21+ · Drink responsibly</span>
+</section>
+
+<section style="background: #F5EEDC; color: #13294B; padding: 40px 0 40px 16px; display: flex; flex-direction: column; gap: 16px">
+<h2 class="h" style="font-size: 52px; padding-right: 16px">Will fly for crab dip.</h2>
+<div style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-right: 16px">
+<figure style="margin: 0; flex: 0 0 270px; scroll-snap-align: start"><div style="height: 220px; border-radius: 6px; overflow: hidden"><img class="c" src="@@f-crabdip@@" alt="Crab dip in a skillet"></div><figcaption style="display: flex; justify-content: space-between; padding-top: 8px"><span class="d" style="font-size: 24px">Crab Dip</span><span class="d" style="font-size: 24px; color: #C8202F">$14</span></figcaption></figure>
+<figure style="margin: 0; flex: 0 0 270px; scroll-snap-align: start"><div style="height: 220px; border-radius: 6px; overflow: hidden"><img class="c" src="@@f-crabcakes@@" alt="Two lump crab cakes"></div><figcaption style="display: flex; justify-content: space-between; padding-top: 8px"><span class="d" style="font-size: 24px">Crab Cakes</span><span class="m">Market</span></figcaption></figure>
+<figure style="margin: 0; flex: 0 0 270px; scroll-snap-align: start"><div style="height: 220px; border-radius: 6px; overflow: hidden"><img class="c" src="@@f-burger@@" alt="Stack Burger with kettle chips"></div><figcaption style="display: flex; justify-content: space-between; padding-top: 8px"><span class="d" style="font-size: 24px">Stack Burger</span><span class="d" style="font-size: 24px; color: #C8202F">$12</span></figcaption></figure>
+</div>
+<a class="b n" href="Menu.dc.html" style="margin-right: 16px; justify-content: center">See the full menu</a>
+</section>
+
+<section style="padding: 40px 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h" style="font-size: 44px">Now boarding</h2>
+<div style="background: #0C1B33; border-radius: 6px; padding: 4px 16px">
+<div style="padding: 14px 0; border-bottom: 1px solid #2A4270"><span class="m" style="color: #E8B43A">Wed · 8:00 PM · Pilots' Bar</span><span class="d" style="display: block; font-size: 28px">Smittyaoke + $1 wings</span></div>
+<div style="padding: 14px 0; border-bottom: 1px solid #2A4270"><span class="m" style="color: #E8B43A">Thu–Sat · 7:00 PM · Hangar 1</span><span class="d" style="display: block; font-size: 28px">Live music and DJ Ron</span></div>
+<div style="padding: 14px 0"><span class="m" style="color: #E8B43A">Sun · 6:00 PM · Hangar 1</span><span class="d" style="display: block; font-size: 28px">Country jam session</span></div>
+</div>
+</section>
+
+<section style="background: #F5EEDC; color: #13294B; padding: 40px 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 class="h" style="font-size: 44px">Look for the plane.</h2>
+<p>3030 Eastern Blvd, Middle River, MD 21220</p>
+<a class="b n" href="Main.dc.html#visit" style="justify-content: center">Get Directions</a>
+<a class="b r" href="Main.dc.html#visit" style="justify-content: center">Book a Table</a>
+</section>
+
+<nav aria-label="Quick actions" style="position: sticky; bottom: 0; background: #0C1B33; border-top: 2px solid #E8B43A; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a class="m" href="Menu.dc.html" style="min-height: 56px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px">Menu</a>
+<a class="m" href="Menu.dc.html#specials" style="min-height: 56px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px">Specials</a>
+<a class="m" href="Events.dc.html" style="min-height: 56px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px">Events</a>
+<a class="m" href="Main.dc.html#visit" style="min-height: 56px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px">Hours</a>
+<a class="m" href="Main.dc.html#visit" style="min-height: 56px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; background: #C8202F; color: #fff">Call</a>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3190}}'>
+class Component extends DCLogic {
+state = { open: false };
+renderVals() { const o = !!(this.state && this.state.open); return { open: o, openStr: o ? 'true' : 'false', toggle: () => this.setState({ open: !o }) }; }
+}
+</script>
+</body>
+</html>

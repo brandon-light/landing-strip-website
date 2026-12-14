@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intro prototype: Final Approach</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+@@HEAD@@
+<style>
+@keyframes rw{to{background-position:0 72px}}
+.rw{animation:rw .45s linear infinite}
+@media (prefers-reduced-motion:reduce){.rw{animation:none}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 980px; box-sizing: border-box; background: #0C1B33; color: #F5EEDC; display: flex; flex-direction: column">
+
+<div style="position: relative; width: 1440px; height: 810px; overflow: hidden; background: #000">
+<img class="c" src="@@cockpit@@" alt="Scene 1: vintage cockpit gauges" style="position: absolute; inset: 0; opacity: {{ o1 }}; transform: scale({{ z1 }})">
+<img class="c" src="@@flight@@" alt="Scene 2: the P-40 above the clouds at sunset" style="position: absolute; inset: 0; opacity: {{ o2 }}; transform: scale({{ z2 }})">
+<div style="position: absolute; inset: 0; opacity: {{ o3 }}; background: #1D3F73">
+<div style="position: absolute; left: -10%; top: 66%; width: 120%; height: 40%; background: #13294B; transform: rotate(-7deg)"></div>
+<div style="position: absolute; left: -10%; top: 64%; width: 120%; height: 6px; background: #C9A66B; transform: rotate(-7deg)"></div>
+<span class="m" style="position: absolute; left: 40px; top: 96px; color: #C9A66B">Frame to generate: aerial of Middle River and Martin State at golden hour</span>
+<img src="@@plane@@" alt="The eagle in his P-40" style="position: absolute; top: 13%; left: {{ planeX }}; width: 360px; transform: rotate(-7deg)">
+<h2 class="s" style="position: absolute; left: 80px; top: 47%; font-size: 100px; color: #E8B43A; white-space: nowrap; clip-path: inset(-20px {{ tagClip }} -20px 0)">Middle River’s favorite refueling station</h2>
+</div>
+<div style="position: absolute; inset: 0; opacity: {{ o4 }}">
+<img class="c" src="@@runway@@" alt="Scene 4: runway lights at dusk" style="position: absolute; inset: 0; transform: scale({{ z4 }})">
+<div class="rw" style="position: absolute; left: 50%; bottom: 72px; width: 140px; height: 300px; margin-left: -70px; clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%); opacity: .8; background-image: repeating-linear-gradient(180deg, #F5EEDC 0 36px, rgba(0,0,0,0) 36px 72px)"></div>
+</div>
+<div style="position: absolute; inset: 0; opacity: {{ o5 }}; transform: translateY({{ bounce }})">
+<img class="c" src="@@s-bar@@" alt="Scene 5: inside the bar, the eagle slides over a cold beer" style="position: absolute; top: -30px; right: -22%; width: 122%; max-width: none; height: 870px; object-position: 50% 40%">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,14,26,.94) 0%, rgba(8,14,26,.7) 36%, rgba(8,14,26,0) 62%)"></div>
+<div style="position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; opacity: {{ ui }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2><span class="s" style="display: block; font-size: 72px; color: #E8B43A; transform: rotate(-3deg); transform-origin: 0 100%">Middle River’s favorite</span><span class="h" style="display: block; font-size: 150px">Refueling<br>station.</span></h2>
+<div style="display: flex; gap: 12px"><a class="b r" href="Menu.dc.html">View Menu</a><a class="b o" href="Events.dc.html">Tonight at the Strip</a><a class="b o" href="Main.dc.html">Book a Table</a></div>
+</div>
+<span class="st sp" style="font-size: 26px; color: #E8B43A; background: rgba(8,14,26,.7); transform: rotate(-6deg) scale({{ stamp }})">Wheels down</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 0; height: {{ bar }}; background: #000"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{ bar }}; background: #000"></div>
+
+<div style="position: absolute; left: 40px; top: 24px; display: flex; align-items: center; gap: 14px; opacity: {{ hud }}">
+<img src="@@eagle-icon@@" alt="" style="width: 44px; height: 44px"><span class="m" style="color: #E8B43A">KMTN Martin State · RWY 15/33 · 39°19'N 076°25'W</span>
+</div>
+<button type="button" class="m" onClick="{{ skip }}" style="position: absolute; right: 40px; top: 20px; min-height: 48px; padding: 0 18px; cursor: pointer; background: rgba(12,27,51,.85); color: #F5EEDC; border: 2px solid #F5EEDC; border-radius: 4px">Skip to landing</button>
+
+<div style="position: absolute; left: 40px; bottom: 88px; display: flex; align-items: flex-end; gap: 36px; opacity: {{ hud }}">
+<div><span class="m" style="color: #C9A66B">Altitude</span><span class="d" style="display: block; font-size: 84px; color: #E8B43A">{{ alt }}<span style="font-size: 30px"> ft</span></span></div>
+<div><span class="m" style="color: #C9A66B">Heading</span><span class="d" style="display: block; font-size: 44px">{{ hdg }}°</span></div>
+<div style="padding-bottom: 6px"><span class="m" style="color: #C9A66B">{{ sceneNo }}</span><span class="d" style="display: block; font-size: 44px">{{ sceneName }}</span></div>
+</div>
+<div style="position: absolute; right: 40px; top: 110px; bottom: 110px; width: 6px; background: rgba(245,238,220,.25); opacity: {{ hud }}">
+<div style="position: absolute; left: -9px; top: {{ tape }}; width: 24px; height: 4px; background: #E8B43A"></div>
+</div>
+</div>
+
+<div style="flex: 1; display: flex; align-items: center; gap: 28px; padding: 0 40px">
+<button type="button" class="b g" onClick="{{ toggle }}" style="border: 0; cursor: pointer; min-width: 120px; justify-content: center">{{ playLabel }}</button>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="m" style="color: #C9A66B">Scroll position: {{ pct }}% · drag to scrub</span><input type="range" min="0" max="100" value="{{ t }}" onChange="{{ scrub }}" style="width: 100%; height: 44px; accent-color: #E8B43A"></label>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ jumps }}" as="j" hint-placeholder-count="5">
+<button type="button" class="m" onClick="{{ j.go }}" style="min-height: 44px; padding: 0 12px; cursor: pointer; border: 1px solid #C9A66B; border-radius: 4px; background: {{ j.bg }}; color: {{ j.ink }}">{{ j.label }}</button>
+</sc-for>
+</div>
+<button type="button" class="m" onClick="{{ toggleReduced }}" style="min-height: 44px; padding: 0 12px; cursor: pointer; border: 1px solid #C9A66B; border-radius: 4px; background: {{ rmBg }}; color: {{ rmInk }}">{{ rmLabel }}</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+state = { t: 0, playing: false, reduced: false };
+componentWillUnmount() { clearInterval(this.timer); }
+renderVals() {
+const s = this.state || {};
+const reduced = !!s.reduced;
+const t = reduced ? 100 : (s.t || 0);
+const cl = (x) => Math.max(0, Math.min(1, x));
+const op = (a, b, c, d) => cl(Math.min((t - a) / (b - a), (d - t) / (d - c)));
+const lerp = (a, b, p) => a + (b - a) * cl(p);
+const o1 = op(-1, 0, 18, 24), o2 = op(18, 24, 38, 44), o3 = op(38, 44, 58, 64), o4 = op(58, 64, 82, 88), o5 = cl((t - 82) / 6);
+let alt = 0;
+if (t < 20) alt = 0; else if (t < 40) alt = lerp(0, 2400, (t - 20) / 20); else if (t < 60) alt = lerp(2400, 1800, (t - 40) / 20);
+else if (t < 86) alt = lerp(1800, 0, (t - 60) / 26); else alt = 21;
+const hdg = t < 40 ? 150 : t < 60 ? Math.round(lerp(150, 330, (t - 40) / 20)) : Math.round(lerp(330, 150, (t - 60) / 20));
+const b = (t > 86 && t < 96) ? -16 * Math.sin(((t - 86) / 10) * Math.PI * 2) * (1 - (t - 86) / 10) : 0;
+const scene = t < 21 ? 0 : t < 41 ? 1 : t < 61 ? 2 : t < 85 ? 3 : 4;
+const names = ['Cockpit', 'Takeoff', 'Over Middle River', 'Final approach', 'Touchdown'];
+const stops = [4, 30, 52, 74, 100];
+const go = (v) => { clearInterval(this.timer); this.setState({ t: v, playing: false, reduced: false }); };
+const play = () => {
+clearInterval(this.timer);
+const start = (this.state.t >= 100) ? 0 : this.state.t;
+this.setState({ t: start, playing: true, reduced: false });
+this.timer = setInterval(() => {
+const n = Math.min(100, (this.state.t || 0) + 0.5);
+if (n >= 100) { clearInterval(this.timer); this.setState({ t: 100, playing: false }); } else this.setState({ t: n });
+}, 40);
+};
+return {
+t: Math.round(t), pct: Math.round(t),
+o1, o2, o3, o4, o5,
+z1: (1 + 0.1 * cl(t / 24)).toFixed(3), z2: (1 + 0.1 * cl((t - 18) / 26)).toFixed(3), z4: (1 + 0.16 * cl((t - 58) / 30)).toFixed(3),
+planeX: lerp(-25, 105, (t - 38) / 26).toFixed(1) + '%',
+tagClip: (100 - 100 * cl((t - 44) / 12)).toFixed(1) + '%',
+bounce: b.toFixed(1) + 'px',
+ui: cl((t - 92) / 6), stamp: (0.4 + 0.6 * cl((t - 94) / 5)).toFixed(3),
+bar: Math.round(lerp(72, 0, (t - 84) / 8)) + 'px',
+hud: reduced ? 0 : 1 - cl((t - 92) / 6),
+alt: String(Math.round(alt)).padStart(4, '0'), hdg: String(hdg).padStart(3, '0'),
+tape: (100 - cl(alt / 2400) * 100).toFixed(1) + '%',
+sceneNo: 'Scene 0' + (scene + 1) + ' of 05', sceneName: names[scene],
+playLabel: s.playing ? 'Pause' : (t >= 100 ? 'Replay' : 'Play'),
+toggle: () => { if (this.state.playing) { clearInterval(this.timer); this.setState({ playing: false }); } else play(); },
+scrub: (e) => go(Number(e.target.value)),
+skip: () => go(100),
+jumps: names.map((n, i) => ({ label: '0' + (i + 1) + ' ' + n, go: () => go(stops[i]), bg: (!reduced && scene === i) ? '#E8B43A' : 'transparent', ink: (!reduced && scene === i) ? '#13294B' : '#F5EEDC' })),
+rmLabel: reduced ? 'Reduced motion: on' : 'Reduced motion: off',
+rmBg: reduced ? '#F5EEDC' : 'transparent', rmInk: reduced ? '#13294B' : '#F5EEDC',
+toggleReduced: () => { clearInterval(this.timer); this.setState({ reduced: !this.state.reduced, playing: false }); }
+};
+}
+}
+</script>
+</body>
+</html>

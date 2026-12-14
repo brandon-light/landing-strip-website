@@ -1,8 +1,14 @@
 # The Landing Strip Bar & Grill: static site, no build step.
+# Only the site/ folder is published. docs/ and tools/ stay private.
 [build]
-  publish = "."
+  publish = "site"
 
 [[headers]]
   for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/video/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"

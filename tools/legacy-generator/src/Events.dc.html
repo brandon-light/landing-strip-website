@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happenings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+@@HEAD@@
+</helmet>
+<div style="color: #13294B; background: #FBF8F1">
+@@NAV@@
+
+<section style="position: relative; overflow: hidden; color: #F5EEDC; background: #0B1728">
+<img class="c" src="@@p-dance@@" alt="A crowd dancing in front of the band" style="position: absolute; inset: 0; object-position: 50% 30%">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,14,26,.92) 0%, rgba(8,14,26,.6) 55%, rgba(8,14,26,.25) 100%)"></div>
+<div class="gn"></div>
+<div class="w" style="position: relative; padding-top: 96px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="display: flex; flex-direction: column"><span class="s" style="font-size: clamp(52px, 6.4vw, 92px); color: #E8B43A; transform: rotate(-4deg); transform-origin: 0 100%">Wheels up at 7</span><span class="h" style="font-size: clamp(96px, 14vw, 204px)">Now<br>boarding</span></h1>
+<p style="font-size: 21px; max-width: 560px">Live bands, DJs, trivia, karaoke and every game on every TV. Always something going on.</p>
+</div>
+</section>
+
+<section id="board" class="w" style="padding-top: 96px; padding-bottom: 110px">
+<div class="al" style="border-radius: 6px; box-shadow: 0 24px 50px rgba(19,41,75,.22)">
+<div class="rv"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 10px 28px 14px">
+<h2 class="h" style="font-size: 54px">Departures</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+<button type="button" class="d" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="cursor: pointer; min-height: 44px; padding: 0 14px; font-size: 18px; border: 2px solid #13294B; border-radius: 3px; background: {{ f.bg }}; color: {{ f.ink }}">{{ f.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="background: #050505; margin: 0 16px; padding: 22px 20px; overflow-x: auto; border-radius: 4px; min-height: 430px; box-sizing: border-box">
+<div class="st" style="display: grid; grid-template-columns: repeat(38, 27px); gap: 0 2px; width: max-content; margin: 0 auto 12px; font-size: 16px; color: #F5EEDC"><span style="grid-column: span 4">Day</span><span style="grid-column: span 20">Flight</span><span style="grid-column: span 6">Departs</span><span style="grid-column: span 8">Gate</span></div>
+<div role="img" aria-label="{{ spoken }}" style="display: grid; grid-template-columns: repeat(38, 27px); gap: 8px 2px; width: max-content; margin: 0 auto">
+<sc-for list="{{ board }}" as="c" hint-placeholder-count="76"><span class="{{ c.cls }}" style="animation-delay: {{ c.d }}; color: {{ c.ink }}; background: {{ c.bg }}; grid-column: {{ c.col }}; height: {{ c.h }}; margin: {{ c.mg }}">{{ c.ch }}</span></sc-for>
+</div>
+</div>
+<div style="padding: 14px 28px 8px"><span class="m">Gold tiles mark each day and red marks today. Sample week: recurring nights repeat on their own, the crew swaps in the band name, and past events drop off.</span></div>
+<div class="rv"></div>
+</div>
+</section>
+
+<section class="w" style="padding-bottom: 120px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px">
+<h2><span class="s" style="display: block; font-size: 60px; color: #8A1C28">Pinned to</span><span class="h" style="display: block; font-size: clamp(64px, 8vw, 116px)">the flyer wall</span></h2>
+<p style="max-width: 440px">The crew uploads any flyer from a phone. Each one gets the same white border, tape and date tag, so the wall holds together even when the flyers don’t match.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 36px 28px">
+<article style="position: relative; background: #13294B; color: #F5EEDC; border: 10px solid #fff; box-shadow: 0 16px 28px rgba(19,41,75,.3); transform: rotate(-2.5deg); min-height: 400px; padding: 26px 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="position: absolute; top: -24px; left: 38%; width: 96px; height: 30px; background: rgba(233,220,180,.85); transform: rotate(-4deg)"></span>
+<span class="st" style="position: absolute; top: 14px; right: -16px; background: #C8202F; color: #fff; padding: 6px 10px; font-size: 14px">Every Wed</span>
+<img src="@@em-wings@@" alt="" style="width: 190px; margin-top: 18px">
+<span class="s" style="font-size: 44px; color: #E8B43A">I survived</span>
+<h3 class="h" style="font-size: 54px">Wing Wednesday</h3>
+<span class="b r" style="align-self: flex-start">$1 wings at 5</span>
+<span class="m" style="margin-top: auto; color: #C9A66B">Smittyaoke at 8 · Pilots’ Bar</span>
+</article>
+<article style="position: relative; color: #F5EEDC; border: 10px solid #fff; box-shadow: 0 16px 28px rgba(19,41,75,.3); transform: rotate(1.5deg); min-height: 400px; display: flex; flex-direction: column; justify-content: flex-end; overflow: visible">
+<img class="c" src="@@p-band@@" alt="A band on the Hangar 1 stage" style="position: absolute; inset: 0">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,26,.1) 20%, rgba(8,14,26,.92) 80%)"></div>
+<span style="position: absolute; top: -24px; left: 30%; width: 96px; height: 30px; background: rgba(233,220,180,.85); transform: rotate(5deg)"></span>
+<span class="st" style="position: absolute; top: 14px; right: -16px; background: #C8202F; color: #fff; padding: 6px 10px; font-size: 14px">Fri · 7 PM</span>
+<div style="position: relative; padding: 22px"><span class="s" style="font-size: 44px; color: #E8B43A">Night flight</span><h3 class="h" style="font-size: 54px">Live music</h3><span class="d" style="display: block; font-size: 26px">[BAND NAME]</span><span class="m" style="color: #C9A66B">No cover · Hangar 1</span></div>
+</article>
+<article style="position: relative; color: #F5EEDC; border: 10px solid #fff; box-shadow: 0 16px 28px rgba(19,41,75,.3); transform: rotate(-1deg); min-height: 400px; display: flex; flex-direction: column; justify-content: flex-end">
+<img class="c" src="@@s-ravens@@" alt="The eagle in a purple jersey catches a football as the room cheers" style="position: absolute; inset: 0; object-position: 50% 20%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,8,40,0) 35%, rgba(20,8,40,.94) 82%)"></div>
+<span style="position: absolute; top: -24px; left: 44%; width: 96px; height: 30px; background: rgba(233,220,180,.85); transform: rotate(-3deg)"></span>
+<span class="st" style="position: absolute; top: 14px; right: -16px; background: #C8202F; color: #fff; padding: 6px 10px; font-size: 14px">Sun · 1:00</span>
+<div style="position: relative; padding: 22px"><span class="s" style="font-size: 44px; color: #E8B43A">Touchdown at</span><h3 class="h" style="font-size: 54px">The Strip</h3><span class="m" style="color: #F5EEDC">Ravens game day · Every TV</span></div>
+</article>
+<article style="position: relative; background: #F1E8D2; border: 10px solid #fff; box-shadow: 0 16px 28px rgba(19,41,75,.3); transform: rotate(2deg); min-height: 400px; padding: 12px; display: flex; flex-direction: column; gap: 8px; color: #13294B">
+<span style="position: absolute; top: -24px; left: 34%; width: 96px; height: 30px; background: rgba(233,220,180,.85); transform: rotate(4deg)"></span>
+<span class="st" style="position: absolute; top: 14px; right: -16px; background: #C8202F; color: #fff; padding: 6px 10px; font-size: 14px">Dec · Date TBD</span>
+<div data-picture-slot style="width: 100%; flex: 1; min-height: 300px; background: #E2D6B8; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box">Uploaded flyer</div>
+<span class="m">Breakfast with Santa · Family</span>
+</article>
+</div>
+</section>
+
+<section style="position: relative; overflow: hidden; color: #F5EEDC; background: #0B1728">
+<img class="c" src="@@p-gameday@@" alt="Fans on their feet at their tables on game day" style="position: absolute; inset: 0">
+<div style="position: absolute; inset: 0; background: rgba(8,14,26,.68)"></div>
+<div class="gn"></div>
+<div class="w" style="position: relative; padding-top: 110px; padding-bottom: 110px; display: flex; flex-direction: column; gap: 16px">
+<h2><span class="s" style="display: block; font-size: 64px; color: #E8B43A">Ravens, Orioles, Terps</span><span class="h" style="display: block; font-size: clamp(80px, 12vw, 176px)">Every game.<br>Every TV.</span></h2>
+<p style="font-size: 20px; max-width: 540px">Reserve a Game Day Table in The Hangar for your crew. Walk-ins always welcome.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="b r" href="Main.dc.html#visit">Reserve a game day table</a><span class="m">Table pricing: [PRICE], set by the owners</span></div>
+</div>
+</section>
+
+<section class="w" style="padding-top: 110px; padding-bottom: 110px">
+<div class="bp" style="display: flex; flex-wrap: wrap; border-radius: 4px; box-shadow: 0 24px 50px rgba(19,41,75,.22)">
+<div style="flex: 1 1 380px; min-width: 0; min-height: 340px; position: relative"><img class="c" src="@@p-family@@" alt="A family at a table in the dining room" style="position: absolute; inset: 0"></div>
+<div style="flex: 1 1 420px; min-width: 0; padding: 44px; display: flex; flex-direction: column; gap: 12px">
+<span class="st sp" style="align-self: flex-start; font-size: 17px; color: #C8202F">Special menu</span>
+<h2 style="margin-top: 8px"><span class="s" style="display: block; font-size: 52px; color: #8A1C28">Breakfast with</span><span class="h" style="display: block; font-size: clamp(64px, 7vw, 100px)">Santa</span></h2>
+<p>One-off menus for brunches and holidays get a page of their own, a banner on the menu and a row on the board. When the day passes, they come down by themselves.</p>
+<a class="b n" href="JuniorPilots.dc.html" style="align-self: flex-start">Meet the Junior Pilots</a>
+</div>
+</div>
+</section>
+@@FOOT@@
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4210}}'>
+class Component extends DCLogic {
+state = { f: 'all' };
+renderVals() {
+const cur = (this.state && this.state.f) || 'all';
+const tiles = (s, base, ink) => s.split('').map((ch, i) => ({ ch: ch === ' ' ? '' : ch, d: (base + i * 0.025).toFixed(2) + 's', ink: ink || '#F5EEDC' }));
+const pad = (s, n) => (s + ' '.repeat(n)).slice(0, n);
+const all = [
+['TUE', 'TRIVIA NIGHT', '8:00P', 'HANGAR', 'games', 'Tuesday, trivia night at 8'],
+['WED', 'SMITTYAOKE $1 WINGS', '8:00P', 'PILOTS', 'games', 'Wednesday, Smittyaoke and one dollar wings at 8'],
+['THU', 'LIVE MUSIC + DJ RON', '7:00P', 'HANGAR 1', 'music', 'Thursday, live music and DJ Ron at 7'],
+['FRI', 'LIVE MUSIC', '7:00P', 'HANGAR 1', 'music', 'Friday, live music at 7'],
+['SAT', 'DJ RON', 'TBD', 'HANGAR 1', 'music', 'Saturday, DJ Ron, time to be confirmed'],
+['SUN', 'RAVENS GAME DAY', '1:00P', 'EVERY TV', 'game', 'Sunday, Ravens game day at 1'],
+['SUN', 'COUNTRY JAM SESSION', '6:00P', 'HANGAR 1', 'music', 'Sunday, country jam session at 6']
+];
+const rows = all.filter((r) => cur === 'all' || r[4] === cur || (cur === 'family' && r[4] === 'game'));
+const TODAY = 'FRI';
+const G = 'linear-gradient(#333 0 48%,#000 48% 52%,#222 52%)', GOLD = 'linear-gradient(#F2C552 0 48%,#8a6a12 48% 52%,#E0AC2E 52%)', RED = 'linear-gradient(#DA3443 0 48%,#7d0f1a 48% 52%,#C8202F 52%)';
+const run = (s, base, ink, bg) => s.split('').map((ch, i) => ({ cls: 'fl', ch: ch === ' ' ? '' : ch, d: (base + i * 0.025).toFixed(2) + 's', ink: ink, bg: ch === ' ' ? '#111' : (bg || G), col: 'auto', h: '42px', mg: '0' }));
+const sep = () => ({ cls: '', ch: '', d: '0s', ink: '#000', bg: '#5a5a5a', col: '1 / -1', h: '2px', mg: '7px 0' });
+let board = [], prev = null;
+rows.forEach((r, i) => {
+if (prev && prev !== r[0]) board.push(sep());
+const same = prev === r[0], today = r[0] === TODAY, b = i * 0.12;
+board = board.concat(run(same ? '   ' : r[0], b, today ? '#fff' : '#13294B', today ? RED : GOLD), run(' ', b), run(pad(r[1], 19) + ' ', b + 0.08, '#F5EEDC'), run(pad(r[2], 5) + ' ', b + 0.4, '#E8B43A'), run(pad(r[3], 8), b + 0.5, '#C9A66B'));
+prev = r[0];
+});
+const defs = [['all', 'All'], ['music', 'Live music & DJ'], ['game', 'Game day'], ['games', 'Trivia & karaoke'], ['family', 'Family']];
+const filters = defs.map((d) => ({ label: d[1], on: cur === d[0] ? 'true' : 'false', bg: cur === d[0] ? '#13294B' : 'transparent', ink: cur === d[0] ? '#F5EEDC' : '#13294B', pick: () => this.setState({ f: d[0] }) }));
+return { board, filters, spoken: 'This week: ' + rows.map((r) => r[5]).join('. ') + '.' };
+}
+}
+</script>
+</body>
+</html>

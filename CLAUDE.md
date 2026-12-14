@@ -1,0 +1,50 @@
+# The Landing Strip Bar & Grill website
+
+Website for The Landing Strip Bar & Grill, 3030 Eastern Blvd, Middle River, MD 21220.
+Built by Brandon (GitHub `brandon-light`) for his cousin's bar. It replaces an old Wix site.
+
+Read `docs/HANDOFF.md` before starting work. It has the current state and the next jobs.
+
+## Layout
+
+- `site/` is the public website and the source of truth. Plain HTML, CSS and JS, no build step. Edit these files directly.
+- `site/js/site.js` holds all behavior, including the opening sequence (`intro()`).
+- `site/css/site.css` holds all styles. Pages also carry inline styles from the design export.
+- `site/data/*.json` mirrors the content most likely to change. The pages do not read these files yet.
+- `docs/` is working material and is not published: the full brief, brand guide text, handoff notes, video plan.
+- `tools/legacy-generator/` is reference only. Do not run it. See its README.
+- `netlify.toml` publishes `site/` with no build command.
+
+## Preview
+
+    python3 -m http.server 8000 --directory site
+
+Then open http://localhost:8000. To replay the opening sequence, use "Replay the flight in" on the home page or add `#replay` to the address.
+
+## Brand rules that always apply
+
+- Family-friendly, always. The name has an adult double meaning, so nothing suggestive, ever.
+- Always pair "The Landing Strip" with "Bar & Grill" and the plane.
+- Never invent prices, hours or facts. Use "Price TBD" where a price is unknown.
+- "Wheels down, glasses up" appears only next to bar or nightlife content.
+- The eagle is the host. He never covers the food.
+- Guest photos from Yelp are reference only and never go on the site.
+- The home page lands on the eagle at the bar with a beer, never the building exterior.
+- The shop is "Eagle Squadron Supply Co." and stays in preview mode: no cart, no payments.
+- No permanent brunch menu. Brunch is an occasional special event.
+
+## Design system
+
+- Logos: 02 Modern Mascot is primary. 01 Squadron Patch for badges and merch. 05 Aviator Wings for the Officers' Club and special awards.
+- Type: Anton (headlines, class `.h`), Yellowtail (script accent, `.s`), Stardos Stencil (signs, `.st`), B612 Mono (data only, `.m`), Barlow and Barlow Condensed (body and subheads, `.d`).
+- Color: Flight Navy `#13294B`, Tiger Desert Tan `#C9A66B`, Shark Red `#C8202F`, Wing Gold `#E8B43A`, Runway Cream `#F5EEDC`. Page base is warm white `#FBF8F1`, dark is `#0B1728`.
+- The owner asked for more white and lightness and less saturation. Tan and cream are the secondary colors. The header is one slim row on cream.
+- Do not put a mono eyebrow label over every heading. It reads as machine-made.
+- Quality bar: it should look like a top agency built it, and stay easy to use on a phone.
+
+## Working rules
+
+- Check every change at 1440px and 390px wide. No horizontal scrolling, no console errors.
+- Respect `prefers-reduced-motion`: the opening sequence must not auto-play under it.
+- Commit small and describe what changed. Pushing to `main` publishes the site once Netlify is linked.
+- Spending money (video or image generation) needs Brandon's approval of the quoted cost first.

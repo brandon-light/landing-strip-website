@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Junior Pilots kids menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+@@HEAD@@
+</helmet>
+<div style="background: #F5EEDC; color: #13294B">
+@@NAV@@
+
+<section style="background: #8CC4E7; position: relative; overflow: hidden">
+<div style="position: absolute; left: 6%; top: 60px; width: 150px; height: 46px; background: #fff; border-radius: 40px; opacity: .8"></div>
+<div style="position: absolute; left: 44%; top: 130px; width: 110px; height: 34px; background: #fff; border-radius: 40px; opacity: .7"></div>
+<div style="position: absolute; left: 30%; bottom: 50px; width: 190px; height: 54px; background: #fff; border-radius: 40px; opacity: .8"></div>
+<div class="w" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding-top: 64px; padding-bottom: 0">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding-bottom: 64px">
+<span class="m" style="color: #6E1522">Kids menu · Every pilot earns sticker wings</span>
+<h1 class="h" style="font-size: clamp(64px, 10vw, 148px)">Junior Pilots</h1>
+<p class="s" style="font-size: 60px; color: #6E1522; transform: rotate(-3deg); transform-origin: 0 50%">No license required.</p>
+<p style="font-size: 20px; max-width: 520px">The eagle's flight school is in session. Pick a meal, salute the cadets and earn your wings before the food lands.</p>
+</div>
+<img src="@@eaglet@@" alt="A junior eaglet in a flight helmet running with a toy plane" style="flex: 0 1 330px; width: 330px; align-self: flex-end">
+</div>
+</section>
+
+<section style="padding: 72px 0">
+<div class="w" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<article style="background: #fff; border: 3px solid #13294B; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><span class="m" style="color: #8A1C28">Flight 01</span><h2 class="h" style="font-size: 44px">Chicken Tenders</h2><p>Three tenders, fries, honey mustard.</p><span class="d" style="font-size: 56px; color: #C8202F; margin-top: auto">$8</span></article>
+<article style="background: #fff; border: 3px solid #13294B; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><span class="m" style="color: #8A1C28">Flight 02</span><h2 class="h" style="font-size: 44px">Grilled Cheese</h2><p>White bread, American cheese, fries.</p><span class="d" style="font-size: 56px; color: #C8202F; margin-top: auto">$8</span></article>
+<article style="background: #fff; border: 3px solid #13294B; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><span class="m" style="color: #8A1C28">Flight 03</span><h2 class="h" style="font-size: 44px">Penne Pasta</h2><p>Buttered and tossed with parmesan.</p><span class="d" style="font-size: 56px; color: #C8202F; margin-top: auto">$6</span></article>
+</div>
+</section>
+
+<section style="background: #13294B; color: #F5EEDC; padding: 72px 0">
+<div class="w" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px">
+<div><span class="m" style="color: #E8B43A">Try it: tap each cadet</span><h2 class="h" style="font-size: clamp(44px, 6vw, 84px)">Earn your junior wings</h2></div>
+<span class="d" style="font-size: 40px; color: #E8B43A">{{ count }} of 3 saluted</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{ cadets }}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{ c.tap }}" style="font: inherit; color: inherit; text-align: left; cursor: pointer; background: {{ c.bg }}; border: 2px solid #C9A66B; border-radius: 16px; padding: 24px; min-height: 200px; display: flex; flex-direction: column; gap: 8px">
+<span class="m" style="color: #E8B43A">{{ c.status }}</span>
+<span class="d" style="font-size: 36px">{{ c.name }}</span>
+<span>{{ c.line }}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ earned }}" hint-placeholder-val="{{ false }}">
+<div style="background: #F5EEDC; color: #13294B; border-radius: 16px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center">
+<div style="flex: 1 1 320px; height: 150px"><img class="c" src="@@m-pins@@" alt="Three pilot wings pins"></div>
+<div style="flex: 2 1 360px; padding: 24px 32px"><span class="d" style="display: block; font-size: 44px">Wings earned. Cleared for dessert.</span><span>On the real site the eaglets flap, hop and loop when tapped. Nothing is saved or collected.</span></div>
+</div>
+</sc-if>
+<p class="m" style="color: #C9A66B">Each cadet gets his own drawing in the final art. Later: a printable coloring sheet, a wings certificate and an activity placemat.</p>
+</div>
+</section>
+@@FOOT@@
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1850}}'>
+class Component extends DCLogic {
+state = { t: [false, false, false] };
+renderVals() {
+const t = (this.state && this.state.t) || [false, false, false];
+const info = [
+['The brave one', 'Oversized leather helmet. First in line for every takeoff.'],
+['The hungry one', 'Flies a chicken tender like a joystick.'],
+['The sleepy one', 'Tiny goggles, big yawns. Dreams in loop-the-loops.']
+];
+const cadets = info.map((x, i) => ({
+name: x[0], line: x[1],
+status: t[i] ? 'Saluted' : 'Tap to salute',
+bg: t[i] ? '#6E1522' : '#0C1B33',
+tap: () => { const n = t.slice(); n[i] = !n[i]; this.setState({ t: n }); }
+}));
+const count = t.filter(Boolean).length;
+return { cadets, count, earned: count === 3 };
+}
+}
+</script>
+</body>
+</html>
