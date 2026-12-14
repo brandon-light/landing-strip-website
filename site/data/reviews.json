@@ -1,0 +1,14 @@
+{
+  "_help": "Google rating and a few short quotes for the home page. Update rating, count and as_of from the bar's Google listing. Quotes must be copied word for word from real Google reviews, with the reviewer's first name and last initial.",
+  "rating": 4.4,
+  "count": 300,
+  "as_of": "2026-12-14",
+  "url": "https://www.google.com/maps/place/The+Landing+Strip/@39.3367263,-76.4088765,17z/data=!4m8!3m7!1s0x89c7fdd9caee1403:0x9c87e8888c98651a!8m2!3d39.3367263!4d-76.4088765!9m1!1b1!16s%2Fg%2F11ry781l47",
+  "topics": ["crab cakes", "crab soup", "rockfish bites", "cheesesteak", "crab dip", "live music"],
+  "quotes": [
+    { "text": "Highly recommend the crab dip. Will be back!", "name": "Lauren L." },
+    { "text": "I've never had a bad meal here!", "name": "Christina T." },
+    { "text": "Fantastic live music the night we went!", "name": "Heath" },
+    { "text": "Food and service was A-1.", "name": "Roshon M." }
+  ]
+}

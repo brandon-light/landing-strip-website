@@ -176,3 +176,16 @@ The "flagged by" column gives the review numbers from the table above.
    - the Hanger/Hangar spelling
    - the 1981 and ~2002 dates in the story
    - whether "The Kick Ass Quesadilla" is listed under that name, given the family-friendly rule
+
+
+## Status after the restyle (14 December 2026, later the same day)
+
+Done from the fix list: every P0 item, the P1 design items (plates, labels, cursive lead-ins, textures, shadows, heading sizes, reviews, working map), and from P2 the image weight, lazy loading, image dimensions, landmarks, focus ring, favicon, social tags, opening hours in the schema, the "2 for 1" price flaps and the phone layout of the deals.
+
+Not done: the party form (needs the bar's email address), `srcset`, sticky menu chips, Kids in the navigation, sitemap and robots, and all of P3 (motion layer, a different hero composition per page, a stronger close on the Visit section).
+
+Checks run: all six pages at 1440 and 390 wide with no sideways scroll and no console errors. The taste-skill inspector on the home page went from the items above to these remaining flags, each kept on purpose: scrims over photographs, thin rules inside the price lists, the fixed phone bar passing over headings, and the split-flap tiles.
+
+Score: not re-reviewed by the nine reviewers. My own estimate is about 7.6 weighted, up from 6.6. The best reference site in this review scored about 9.1, so 9.5 is above anything measured here; the remaining distance is mostly P3 and real photography of the bar.
+
+One more fact for the owner: a Google review says the bar had closed by 9:40 PM on a Monday. The site says the bar is open until 2 AM every day.

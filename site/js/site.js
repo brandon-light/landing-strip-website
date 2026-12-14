@@ -3,11 +3,12 @@ const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const DATA = JSON.parse(($('#site-data') || { textContent: '{}' }).textContent);
 const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const store = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+const store = { get(k) { try { if (sessionStorage.getItem(k)) return '1'; const t = Number(localStorage.getItem(k)); return t && Date.now() - t < 30 * 864e5 ? '1' : null; } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); localStorage.setItem(k, String(Date.now())); } catch (e) {} } };
 
 /* ---------- phone navigation ---------- */
 const hb = $('.hb'), nv = $('.nv');
 if (hb && nv) hb.addEventListener('click', () => { const o = nv.classList.toggle('open'); hb.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+if (hb && nv) document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nv.classList.contains('open')) { nv.classList.remove('open'); hb.setAttribute('aria-expanded', 'false'); hb.focus(); } });
 
 /* ---------- open / closed, from the hours in settings ---------- */
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -89,7 +90,7 @@ const dayStart = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 
 const hourOf = (t) => { const m = String(t || '').match(/^(\d{1,2})(?::(\d{2}))?\s*(A|P)/i); if (!m) return null; let h = Number(m[1]) % 12; if (m[3].toUpperCase() === 'P') h += 12; return h + (Number(m[2] || 0) / 60); };
 const closureOn = (d) => ((DATA.settings && DATA.settings.closures) || []).find((c) => { const x = ymd(c.date); return x && +x === +d; });
 const LINE = 'border-bottom: 1px solid rgba(19,41,75,.4)';
-const flaps = (txt, size) => '<span style="display: flex; gap: 3px">' + String(txt).split('').map((ch) => '<span class="fl" style="' + (size ? 'width: 40px; height: 60px; font-size: 44px; ' : '') + 'color: #E8B43A">' + esc(ch) + '</span>').join('') + '</span>';
+const flaps = (txt, size) => '<span style="display: flex; gap: 3px">' + String(txt).split('').map((ch) => '<span class="fl" style="' + (size ? 'width: var(--fw, 40px); height: var(--fh, 60px); font-size: var(--ff, 44px); ' : '') + 'color: #E8B43A">' + esc(ch) + '</span>').join('') + '</span>';
 
 function renderMenu() {
   const M = DATA.menu;
@@ -136,21 +137,22 @@ function renderSpecials() {
   $$('[data-specials="feature"]').forEach((el) => {
     if (stale || !feat) { el.innerHTML = ''; return; }
     const pic = feat.photo
-      ? '<div style="height: 330px; margin-top: -48px; border: 10px solid #fff; box-shadow: 0 16px 28px rgba(19,41,75,.3); transform: rotate(-2deg)"><img class="c" src="' + esc(feat.photo) + '" alt="' + esc(feat.name) + '"></div>'
-      : '<span class="st sp" style="align-self: flex-start; margin-top: 44px; font-size: 19px; color: #C8202F">Featured special</span>';
+      ? '<div style="height: 330px; margin-top: 44px"><img class="c" src="' + esc(feat.photo) + '" alt="' + esc(feat.name) + '"></div>'
+      : '<div style="height: 28px"></div>';
     el.innerHTML = pic + '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 16px"><h3 class="h" style="font-size: clamp(40px, 4.4vw, 52px)">' + esc(feat.name) + '</h3><span class="h" style="font-size: 60px; color: #C8202F">' + esc(feat.price) + '</span></div><p style="font-size: 18px">' + esc(feat.description) + '</p>';
   });
   $$('[data-specials="dessert"]').forEach((el) => { el.textContent = stale || !S.dessert ? '' : 'Dessert: ' + S.dessert; });
 }
 
+const dealPrice = (p) => (String(p) === '241' ? '2FOR1' : p);
 function renderDeals() {
   const D = DATA.deals;
   if (!Array.isArray(D)) return;
   $$('[data-deals]').forEach((el) => {
     const home = el.dataset.deals === 'home';
     el.innerHTML = D.map((r, i) => home
-      ? '<div style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid #2A4270' + (i === D.length - 1 ? '; border-bottom: 1px solid #2A4270' : '') + '"><span class="st" style="flex: 0 0 56px; font-size: 18px; color: #C9A66B">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 28px">' + esc(r.item) + (r.extra ? ' <span class="m" style="text-transform: none; font-weight: 400; color: #C9A66B">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</div>'
-      : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="st" style="font-size: 15px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(r.price) + '</div>').join('');
+      ? '<div class="dl"' + (i === D.length - 1 ? ' style="border-bottom: 1px solid #2A4270"' : '') + '><span class="st dl-d">' + esc(r.day) + '</span><span class="dl-t"><span class="d">' + esc(r.item) + '</span>' + (r.extra ? '<small>' + esc(r.extra) + '</small>' : '') + '</span>' + flaps(dealPrice(r.price), true) + '</div>'
+      : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="st" style="font-size: 15px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(dealPrice(r.price)) + '</div>').join('');
   });
 }
 
@@ -162,15 +164,13 @@ function renderTonight() {
   if (!U.length) return;
   const first = U[0], rows = U.filter((r) => r._t === first._t);
   const shutToday = closureOn(dayStart());
-  const label = (first.today ? 'Tonight · ' : 'Next up · ') + names[first.day] + ' ' + first.when;
-  const deal = (DATA.deals || []).find((r) => r.day.toUpperCase() === DAYS[t].toUpperCase());
-  el.innerHTML = (shutToday ? '<span class="st" style="font-size: 15px; color: #C8202F">Today</span><span class="d" style="font-size: 26px; margin-bottom: 14px">' + esc(shutToday.note) + '</span>' : '') + '<span class="st" style="font-size: 15px; color: #8A1C28">' + esc(label) + '</span>' +
-    rows.map((r) => '<h3 class="h" style="font-size: 40px; margin-top: 6px">' + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span class="m">' + esc(r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
+    const deal = (DATA.deals || []).find((r) => r.day.toUpperCase() === DAYS[t].toUpperCase());
+  el.innerHTML = (shutToday ? '<span class="st" style="font-size: 15px; color: #C8202F">Today</span><span class="d" style="font-size: 26px; margin-bottom: 14px">' + esc(shutToday.note) + '</span>' : '') + rows.map((r, i) => '<h3 class="h" style="font-size: 40px' + (i ? '; margin-top: 10px' : '') + '">' + (i ? '' : (first.today ? 'Tonight: ' : 'Next: ')) + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span>' + esc((i ? '' : names[first.day] + ' ' + first.when + ' · ') + r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
     (function () {
       const txt = deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for 1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : '');
-      return txt ? '<span class="st" style="font-size: 15px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span><span class="d" style="font-size: 28px">' + esc(txt) + '</span>' : '';
+      return txt ? '<span class="d" style="font-size: 28px; margin-top: 22px">Today’s deal: ' + esc(txt) + '</span>' : '';
     }()) +
-    '<a class="b r" href="happenings.html" style="align-self: flex-start; margin-top: auto">See the board</a>';
+    '<a class="b r" href="happenings.html" style="align-self: flex-start; margin-top: auto">See all events</a>';
 }
 
 function renderHoliday() {
@@ -186,16 +186,27 @@ function renderHoliday() {
     const slot = $('[data-holiday-body]', el);
     if (!slot) return;
     slot.innerHTML =
-      '<div style="flex: 1.2 1 340px; min-width: 0"><span class="s" style="font-size: 46px; color: #E8B43A">Christmas cocktails</span><div>' + drinks + '</div></div>' +
-      (dates.length ? '<div style="flex: 1 1 280px; min-width: 0"><span class="s" style="font-size: 46px; color: #E8B43A">On the calendar</span><div>' + dates.map((d) => '<div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2A4270"><span class="st" style="flex: 0 0 92px; font-size: 15px; color: #C9A66B; padding-top: 4px">' + esc(d.label) + '</span><span style="font-size: 17px">' + esc(d.what) + '</span></div>').join('') + '</div></div>' : '');
+      '<div style="flex: 1.2 1 340px; min-width: 0"><h3 class="d" style="font-size: 30px; color: #E8B43A">Christmas cocktails</h3><div>' + drinks + '</div></div>' +
+      (dates.length ? '<div style="flex: 1 1 280px; min-width: 0"><h3 class="d" style="font-size: 30px; color: #E8B43A">On the calendar</h3><div>' + dates.map((d) => '<div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2A4270"><span class="st" style="flex: 0 0 92px; font-size: 15px; color: #C9A66B; padding-top: 4px">' + esc(d.label) + '</span><span style="font-size: 17px">' + esc(d.what) + '</span></div>').join('') + '</div></div>' : '');
     const img = $('[data-holiday-photo]', el);
     if (img && H.photo) { img.src = H.photo; img.alt = H.photo_alt || ''; }
   });
 }
 
-function renderContent() { paintHours(); setupBoards(); renderMenu(); renderPrices(); renderSpecials(); renderDeals(); renderTonight(); renderHoliday(); }
+function renderReviews() {
+  const R = DATA.reviews, el = $('[data-reviews]');
+  if (!el || !R || !R.rating || !(R.quotes || []).length) return;
+  el.hidden = false;
+  $('[data-reviews-rating]', el).textContent = Number(R.rating).toFixed(1);
+  $('[data-reviews-count]', el).textContent = 'out of 5, from ' + R.count + ' Google reviews';
+  $('[data-reviews-topics]', el).textContent = (R.topics || []).length ? 'Mentioned most: ' + R.topics.join(', ') + '.' : '';
+  $('[data-reviews-link]', el).href = R.url;
+  $('[data-reviews-quotes]', el).innerHTML = R.quotes.map((q) => '<blockquote><p>“' + esc(q.text) + '”</p><cite>' + esc(q.name) + ' · Google review</cite></blockquote>').join('');
+}
+
+function renderContent() { paintHours(); setupBoards(); renderMenu(); renderPrices(); renderSpecials(); renderDeals(); renderTonight(); renderHoliday(); renderReviews(); }
 renderContent();
-const FILES = ['settings', 'events', 'deals', 'specials', 'menu', 'holiday'];
+const FILES = ['settings', 'events', 'deals', 'specials', 'menu', 'holiday', 'reviews'];
 Promise.all(FILES.map((k) => fetch('data/' + k + '.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
   .then((res) => { let got = false; res.forEach((d, i) => { if (d) { DATA[FILES[i]] = d; got = true; } }); if (got) renderContent(); });
 
@@ -221,7 +232,7 @@ $$('form').forEach((form) => {
     let ok = true;
     $$('.err', form).forEach((n) => n.remove());
     $$('[data-required]', form).forEach((inp) => {
-      if (!inp.value.trim()) { ok = false; const n = document.createElement('span'); n.className = 'err'; n.textContent = 'Needed so we can confirm: ' + inp.dataset.required; inp.insertAdjacentElement('afterend', n); }
+      if (!inp.value.trim()) { ok = false; const n = document.createElement('span'); n.className = 'err'; n.textContent = 'Please add ' + inp.dataset.required + ' so we can confirm.'; inp.insertAdjacentElement('afterend', n); }
     });
     const done = $('[data-if="sent"]', form);
     if (done) done.hidden = !ok;
@@ -232,7 +243,7 @@ $$('form').forEach((form) => {
 /* ---------- the intro: final approach ---------- */
 function intro() {
   const im = DATA.intro || {};
-  const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Opening sequence');
+  const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Opening sequence');
   const L = (cls, inner) => '<div class="lay ' + cls + '">' + inner + '</div>';
   const pic = (src, pos) => '<img class="c" alt="" src="' + src + '"' + (pos ? ' style="object-position:' + pos + '"' : '') + '>';
   o.innerHTML = '<div class="stage">' +
@@ -247,8 +258,10 @@ function intro() {
     '<div class="warn"><span class="st lamp">Low fuel</span><span class="m l1">Tank: nearly empty. Pilot: hungry and thirsty.</span><span class="m l2">Nearest refueling station:</span><span class="h l3">The Landing Strip</span><span class="s l4">Bar &amp; Grill</span><span class="m l5">Middle River, MD · Runway 15 · Turning inbound</span></div>' +
     '<div class="ttl"><span class="s">Wheels down, glasses up.</span><span class="h">The Landing Strip</span><span class="d">Bar &amp; Grill · Middle River, MD</span></div>' +
     '<div class="hud m"><span class="x">ALT <b class="alt">2400</b> FT</span><span class="x">HDG <b class="hdg">330</b>°</span><span>FUEL <b class="fu">4</b>%</span></div>' +
-    '<button type="button" class="m skip">Skip to landing</button>';
+    '<button type="button" class="m skip">Skip intro</button>';
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  const behind = Array.from(document.body.children).filter((x) => x !== o && x.tagName !== 'SCRIPT'); behind.forEach((x) => { x.inert = true; });
+  const back = document.activeElement;
   const q = (s) => $(s, o), lay = {}; ['fl', 'ck', 'ap', 'rn', 'f1', 'f2', 'f3', 'br'].forEach((k) => { lay[k] = q('.lay.i-' + k); });
   const first = (k) => lay[k].firstElementChild;
   const stage = q('.stage'), cap = q('.cap'), warn = q('.warn'), lamp = q('.lamp'), ttl = q('.ttl'), hud = q('.hud'), flash = q('.flash'), grain = q('.grain');
@@ -310,8 +323,9 @@ function intro() {
     return h * 3.281;
   };
   const DUR = 14.6; let t0 = 0, raf = 0, done = false, n = 0;
-  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); window.removeEventListener('resize', size); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
+  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); window.removeEventListener('resize', size); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; behind.forEach((x) => { x.inert = false; }); if (back && back.focus && back !== document.body) back.focus(); setTimeout(() => o.remove(), 800); };
   q('.skip').addEventListener('click', end);
+  q('.skip').focus();
   document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { end(); document.removeEventListener('keydown', esc); } });
   const say = (txt, a) => { if (a > 0 && cap.textContent !== txt) cap.textContent = txt; };
   const frame = (now) => {
@@ -353,7 +367,7 @@ function intro() {
   };
   // hold on black until the pictures are in and the tab is on screen, then start the clock
   const ready = Promise.all($$('img', o).map((x) => x.complete ? 1 : new Promise((res) => { x.onload = x.onerror = res; })));
-  const wait = new Promise((res) => setTimeout(res, 5000));
+  const wait = new Promise((res) => setTimeout(res, 2000));
   const go = () => { if (done) return; t0 = performance.now(); raf = requestAnimationFrame(frame); };
   Promise.race([ready, wait]).then(() => {
     if (document.visibilityState === 'visible') go();
@@ -361,8 +375,8 @@ function intro() {
   });
 }
 if (document.body.dataset.page === 'home') {
-  const replay = location.hash === '#replay';
-  if (!reduced && DATA.intro && (replay || !store.get('ls-intro'))) intro();
+  const replay = location.hash === '#replay', deep = location.hash && !replay;
+  if (!reduced && DATA.intro && !deep && (replay || !store.get('ls-intro'))) intro();
   $$('[data-replay]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (!$('.intro')) { window.scrollTo(0, 0); intro(); } }));
 }
 }

@@ -10,7 +10,8 @@ Read `docs/HANDOFF.md` before starting work. It has the current state and the ne
 - `site/` is the public website and the source of truth. Plain HTML, CSS and JS, no build step. Edit these files directly.
 - `site/js/site.js` holds all behavior, including the opening sequence (`intro()`).
 - `site/css/site.css` holds all styles. Pages also carry inline styles from the design export.
-- `site/data/*.json` mirrors the content most likely to change. The pages do not read these files yet.
+- `site/data/*.json` holds the content most likely to change. `site/js/site.js` reads it, with a copy embedded in each page; run `python3 tools/sync-site-data.py` after editing a data file.
+- `site/img/` holds WebP files only. The original JPG and PNG files are in `assets-src/img/` and are not published.
 - `docs/` is working material and is not published: the full brief, brand guide text, handoff notes, video plan.
 - `tools/legacy-generator/` is reference only. Do not run it. See its README.
 - `netlify.toml` publishes `site/` with no build command.
@@ -39,10 +40,12 @@ Then open http://localhost:8000. To replay the opening sequence, use "Replay the
 ## Design system
 
 - Logos: 02 Modern Mascot is primary. 01 Squadron Patch for badges and merch. 05 Aviator Wings for the Officers' Club and special awards.
-- Type: Anton (headlines, class `.h`), Yellowtail (script accent, `.s`), Stardos Stencil (signs, `.st`), B612 Mono (data only, `.m`), Barlow and Barlow Condensed (body and subheads, `.d`).
+- Type (changed 14 December 2026): Anton for headlines (`.h`), Barlow Condensed for subheads and labels (`.d`, `.st`), Barlow for body. Yellowtail and Stardos Stencil are no longer loaded; Brandon found the cursive lead-ins machine-made. B612 Mono is used only inside the opening sequence.
 - Color: Flight Navy `#13294B`, Tiger Desert Tan `#C9A66B`, Shark Red `#C8202F`, Wing Gold `#E8B43A`, Runway Cream `#F5EEDC`. Page base is warm white `#FBF8F1`, dark is `#0B1728`.
 - The owner asked for more white and lightness and less saturation. Tan and cream are the secondary colors. The header is one slim row on cream.
-- Do not put a mono eyebrow label over every heading. It reads as machine-made.
+- No small label above a heading, no numbered waypoint plates between sections, and no cursive lead-in with a two-tone headline. One headline, one colour, two lines at most (Brandon, 14 December 2026).
+- No steel, leather, graph-paper or grain textures and no rivets. Surfaces are flat fields of cream, tan, navy or red, and real photographs (Brandon, 14 December 2026).
+- Corners are 4px or less. Nothing at rest has a shadow.
 - Quality bar: it should look like a top agency built it, and stay easy to use on a phone.
 
 ## Working rules

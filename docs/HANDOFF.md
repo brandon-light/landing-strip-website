@@ -8,6 +8,21 @@ Written 13 December 2026, when the project moved from the Claude app to Claude C
 2. Preview the site: `python3 -m http.server 8000 --directory site`.
 3. The next job is the opening-sequence video. The full plan is in `docs/video/README.md` and the prompts are in `docs/video/prompts.md`.
 
+## Restyle of 14 December 2026
+
+Brandon asked for the design review's fixes and a cleaner look. What changed on all six pages:
+
+- The waypoint plates, the 01 to 07 rail, the small labels above headings, the stamps, the cursive lead-ins and the steel, leather and grain textures are gone. Each heading is one line of Anton in one colour.
+- Three typefaces load now: Anton, Barlow Condensed and Barlow.
+- The header button calls the bar. Nothing on the site offers table booking.
+- The home page has a Google reviews section fed by `site/data/reviews.json` (4.4 from 300 reviews, read 14 December 2026). The quotes are word for word from the listing.
+- The shop teaser and the shop hero sit on a flat tan field. Brandon wants a real photograph behind Eagle Squadron Supply Co.; that is still to choose and needs his approval of the cost.
+- Images are WebP (9.7 MB down to 4.5 MB), sized, and lazy-loaded below the first screen. Originals are in `assets-src/img/`.
+- The opening sequence traps focus, remembers a skip for 30 days, does not play on a link to a section, and waits two seconds at most on black.
+- The copy deck in `docs/copy-deck_2026-12-14.json` is applied, apart from the items listed as skipped in the commit.
+
+Still open: the party form does not send (waiting for the bar's email address), no motion layer beyond the board and the opening sequence, no `srcset`, no sitemap or robots file (the domain is not set), Kids is not in the navigation, and the owner facts listed in `docs/design-review_2026-12-14.md` are unconfirmed.
+
 ## What exists
 
 Six pages in `site/`:

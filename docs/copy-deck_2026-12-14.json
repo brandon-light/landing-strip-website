@@ -1,0 +1,1106 @@
+{
+ "changes": [
+  {
+   "file": "site/index.html",
+   "old": ">Eat + Drink</a>",
+   "new": ">Menu</a>",
+   "why": "Plain nav label; matches \"Menu\" in the phone bar"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">Happenings</a>",
+   "new": ">Events</a>",
+   "why": "Plain nav label; matches \"Events\" in the phone bar"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">Supply Co.</a>",
+   "new": ">Shop</a>",
+   "why": "Plain nav label; a first-time visitor does not know \"Supply Co.\""
+  },
+  {
+   "file": "site/index.html",
+   "old": "aria-label=\"Menu\" aria-expanded",
+   "new": "aria-label=\"Site navigation\" aria-expanded",
+   "why": "Screen readers heard \"Menu\" for both this button and the food menu link"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Thank you for flying with us.",
+   "new": "Thanks for stopping by.",
+   "why": "Footer line: plain thanks, no script-style tagline"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Kitchen closes 10 PM · Carry-out available · @thelandingstrip.middleriver",
+   "new": "Open 7 days a week · Kitchen closes 10 PM · Bar closes 2 AM · Call for carry-out · Instagram: @thelandingstrip.middleriver",
+   "why": "Footer: adds bar closing time and says how to get carry-out"
+  },
+  {
+   "file": "site/index.html",
+   "old": "data-replay>Replay the flight in</a>",
+   "new": "data-replay>Replay the intro</a>",
+   "why": "Plain link label"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Eat + Drink</a>",
+   "new": ">Menu</a>",
+   "why": "Plain nav label; matches \"Menu\" in the phone bar"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Happenings</a>",
+   "new": ">Events</a>",
+   "why": "Plain nav label; matches \"Events\" in the phone bar"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Supply Co.</a>",
+   "new": ">Shop</a>",
+   "why": "Plain nav label; a first-time visitor does not know \"Supply Co.\""
+  },
+  {
+   "file": "site/menu.html",
+   "old": "aria-label=\"Menu\" aria-expanded",
+   "new": "aria-label=\"Site navigation\" aria-expanded",
+   "why": "Screen readers heard \"Menu\" for both this button and the food menu link"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "Thank you for flying with us.",
+   "new": "Thanks for stopping by.",
+   "why": "Footer line: plain thanks, no script-style tagline"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "Kitchen closes 10 PM · Carry-out available · @thelandingstrip.middleriver",
+   "new": "Open 7 days a week · Kitchen closes 10 PM · Bar closes 2 AM · Call for carry-out · Instagram: @thelandingstrip.middleriver",
+   "why": "Footer: adds bar closing time and says how to get carry-out"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "data-replay>Replay the flight in</a>",
+   "new": "data-replay>Replay the intro</a>",
+   "why": "Plain link label"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": ">Eat + Drink</a>",
+   "new": ">Menu</a>",
+   "why": "Plain nav label; matches \"Menu\" in the phone bar"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": ">Happenings</a>",
+   "new": ">Events</a>",
+   "why": "Plain nav label; matches \"Events\" in the phone bar"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": ">Supply Co.</a>",
+   "new": ">Shop</a>",
+   "why": "Plain nav label; a first-time visitor does not know \"Supply Co.\""
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "aria-label=\"Menu\" aria-expanded",
+   "new": "aria-label=\"Site navigation\" aria-expanded",
+   "why": "Screen readers heard \"Menu\" for both this button and the food menu link"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "Thank you for flying with us.",
+   "new": "Thanks for stopping by.",
+   "why": "Footer line: plain thanks, no script-style tagline"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "Kitchen closes 10 PM · Carry-out available · @thelandingstrip.middleriver",
+   "new": "Open 7 days a week · Kitchen closes 10 PM · Bar closes 2 AM · Call for carry-out · Instagram: @thelandingstrip.middleriver",
+   "why": "Footer: adds bar closing time and says how to get carry-out"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "data-replay>Replay the flight in</a>",
+   "new": "data-replay>Replay the intro</a>",
+   "why": "Plain link label"
+  },
+  {
+   "file": "site/kids.html",
+   "old": ">Eat + Drink</a>",
+   "new": ">Menu</a>",
+   "why": "Plain nav label; matches \"Menu\" in the phone bar"
+  },
+  {
+   "file": "site/kids.html",
+   "old": ">Happenings</a>",
+   "new": ">Events</a>",
+   "why": "Plain nav label; matches \"Events\" in the phone bar"
+  },
+  {
+   "file": "site/kids.html",
+   "old": ">Supply Co.</a>",
+   "new": ">Shop</a>",
+   "why": "Plain nav label; a first-time visitor does not know \"Supply Co.\""
+  },
+  {
+   "file": "site/kids.html",
+   "old": "aria-label=\"Menu\" aria-expanded",
+   "new": "aria-label=\"Site navigation\" aria-expanded",
+   "why": "Screen readers heard \"Menu\" for both this button and the food menu link"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "Thank you for flying with us.",
+   "new": "Thanks for stopping by.",
+   "why": "Footer line: plain thanks, no script-style tagline"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "Kitchen closes 10 PM · Carry-out available · @thelandingstrip.middleriver",
+   "new": "Open 7 days a week · Kitchen closes 10 PM · Bar closes 2 AM · Call for carry-out · Instagram: @thelandingstrip.middleriver",
+   "why": "Footer: adds bar closing time and says how to get carry-out"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "data-replay>Replay the flight in</a>",
+   "new": "data-replay>Replay the intro</a>",
+   "why": "Plain link label"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Eat + Drink</a>",
+   "new": ">Menu</a>",
+   "why": "Plain nav label; matches \"Menu\" in the phone bar"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Happenings</a>",
+   "new": ">Events</a>",
+   "why": "Plain nav label; matches \"Events\" in the phone bar"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Supply Co.</a>",
+   "new": ">Shop</a>",
+   "why": "Plain nav label; a first-time visitor does not know \"Supply Co.\""
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "aria-label=\"Menu\" aria-expanded",
+   "new": "aria-label=\"Site navigation\" aria-expanded",
+   "why": "Screen readers heard \"Menu\" for both this button and the food menu link"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "Thank you for flying with us.",
+   "new": "Thanks for stopping by.",
+   "why": "Footer line: plain thanks, no script-style tagline"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "Kitchen closes 10 PM · Carry-out available · @thelandingstrip.middleriver",
+   "new": "Open 7 days a week · Kitchen closes 10 PM · Bar closes 2 AM · Call for carry-out · Instagram: @thelandingstrip.middleriver",
+   "why": "Footer: adds bar closing time and says how to get carry-out"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "data-replay>Replay the flight in</a>",
+   "new": "data-replay>Replay the intro</a>",
+   "why": "Plain link label"
+  },
+  {
+   "file": "site/shop.html",
+   "old": ">Eat + Drink</a>",
+   "new": ">Menu</a>",
+   "why": "Plain nav label; matches \"Menu\" in the phone bar"
+  },
+  {
+   "file": "site/shop.html",
+   "old": ">Happenings</a>",
+   "new": ">Events</a>",
+   "why": "Plain nav label; matches \"Events\" in the phone bar"
+  },
+  {
+   "file": "site/shop.html",
+   "old": ">Supply Co.</a>",
+   "new": ">Shop</a>",
+   "why": "Plain nav label; a first-time visitor does not know \"Supply Co.\""
+  },
+  {
+   "file": "site/shop.html",
+   "old": "aria-label=\"Menu\" aria-expanded",
+   "new": "aria-label=\"Site navigation\" aria-expanded",
+   "why": "Screen readers heard \"Menu\" for both this button and the food menu link"
+  },
+  {
+   "file": "site/shop.html",
+   "old": "Thank you for flying with us.",
+   "new": "Thanks for stopping by.",
+   "why": "Footer line: plain thanks, no script-style tagline"
+  },
+  {
+   "file": "site/shop.html",
+   "old": "Kitchen closes 10 PM · Carry-out available · @thelandingstrip.middleriver",
+   "new": "Open 7 days a week · Kitchen closes 10 PM · Bar closes 2 AM · Call for carry-out · Instagram: @thelandingstrip.middleriver",
+   "why": "Footer: adds bar closing time and says how to get carry-out"
+  },
+  {
+   "file": "site/shop.html",
+   "old": "data-replay>Replay the flight in</a>",
+   "new": "data-replay>Replay the intro</a>",
+   "why": "Plain link label"
+  },
+  {
+   "file": "site/index.html",
+   "old": "The bar and grill with the airplane on the roof, across from Martin State Airport in Middle River, Maryland. Crab dip, crab cakes, cold drinks, live music and every game on every TV.",
+   "new": "The bar and grill with the airplane on the roof, across from Martin State Airport in Middle River, MD. Crab dip, crab cakes and live music. Open 7 days a week. Call (443) 596-8942.",
+   "why": "Meta description: shorter, ends with the main action (call)"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Kitchen till 10 · Bar till 2",
+   "new": "Kitchen until 10 PM · Bar until 2 AM",
+   "why": "Adds AM and PM so the times cannot be misread"
+  },
+  {
+   "file": "site/index.html",
+   "old": "The bar and grill with the airplane on the roof. Really good food, cold drinks and a crowd that feels like family.",
+   "new": "The one with the airplane on the roof. Crab dip, wings and burgers from the kitchen, cold beer at the bar, and new chef specials every week.",
+   "why": "Hero: names real food in place of \"really good food\"; works under the new plain headline"
+  },
+  {
+   "file": "site/index.html",
+   "old": "<a class=\"b r\" href=\"menu.html\">View Menu</a>",
+   "new": "<a class=\"b r\" href=\"tel:+14435968942\">Call (443) 596-8942</a>",
+   "why": "Hero keeps two buttons. Button 1, the main action: call the bar"
+  },
+  {
+   "file": "site/index.html",
+   "old": "<a class=\"b o\" href=\"#plan\">Tonight at the Strip</a>",
+   "new": "<a class=\"b o\" href=\"menu.html\">See the menu</a>",
+   "why": "Hero button 2: the menu. \"Tonight\" is the next section down, so it needs no button"
+  },
+  {
+   "file": "site/index.html",
+   "old": "<a class=\"b o\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=The+Landing+Strip+Bar+%26+Grill%2C+3030+Eastern+Blvd%2C+Middle+River%2C+MD+21220\" target=\"_blank\" rel=\"noopener\">Get Directions</a>",
+   "new": "",
+   "why": "Hero: third button removed (new is empty on purpose). Directions stay in the Hours section and the nav"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">Replay the flight in</button>",
+   "new": ">Replay the intro</button>",
+   "why": "Plain label. This button should leave the hero; the footer link does the same job"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">See the board</a>",
+   "new": ">See all events</a>",
+   "why": "Button says where it goes"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Happy hour Monday–Friday, 11 to 6 · 21+ · Drink responsibly",
+   "new": "Happy hour Monday to Friday, 11 AM to 6 PM · 21+ · Drink responsibly",
+   "why": "Adds AM and PM",
+   "flag": "Happy hour Monday to Friday, 11 AM to 6 PM: owner to confirm"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Scratch-made Maryland favorites, with chef specials that change every week.",
+   "new": "Maryland favorites made from scratch: crab dip, cream of crab and crab cakes. The chef specials change every week.",
+   "why": "Names the dishes"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">Open the flight menu</a>",
+   "new": ">See the full menu</a>",
+   "why": "Plain button label"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">Flight schedule</h2>",
+   "new": ">What’s coming up</h2>",
+   "why": "Plain heading; the page keeps its one flight joke for the crab dip heading"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Day · Date · Flight · Departs · Gate",
+   "new": "Day · Date · Event · Time · Where",
+   "why": "Plain column names"
+  },
+  {
+   "file": "site/index.html",
+   "old": "aria-label=\"Flight schedule\"",
+   "new": "aria-label=\"Event schedule\"",
+   "why": "Screen reader label in plain words"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">All happenings and flyers</a>",
+   "new": ">See all events</a>",
+   "why": "Plain button label, same as the specials panel"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Regulars’ seats, cold drafts and the bell that rings when someone earns their wings.",
+   "new": "The main bar, on the first floor. Grab a stool and a cold draft.",
+   "why": "Says what the room is, now that the small label above goes away",
+   "flag": "The bell that rings \"when someone earns their wings\" is not in any source; removed until the owner confirms it"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Family tables at lunch, the game-day crowd at night, and Hangar 1, the main stage.",
+   "new": "The dining room, also on the first floor. Family tables, a wall of TVs and the Hangar 1 stage for live music.",
+   "why": "Says what the room is"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Birthdays, showers, retirements and crew nights, with a bar of your own.",
+   "new": "The private room upstairs. Book it with the bar for birthdays, showers, retirements and crew nights.",
+   "why": "Says what the room is and how to get it",
+   "flag": "Does the Officers’ Club have its own bar? Removed until confirmed (the photo alt text still says \"private bar\")"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Aviation pride on the patch, a joke on the tee. The gear off the merch wall by the host stand, online soon.",
+   "new": "Our merch shop. Tees, hats and bar gear from the merch wall by the host stand. Look here, then buy at the bar.",
+   "why": "Says it is the shop and how buying works today",
+   "flag": "Are these items on the merch wall today? The shop page calls the photos concept art"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">Browse the gear</a>",
+   "new": ">Browse the shop</a>",
+   "why": "Matches the nav word \"Shop\""
+  },
+  {
+   "file": "site/index.html",
+   "old": "Closes after 31 years and three generations of regulars.",
+   "new": "Closes after 31 years.",
+   "why": "Keeps the sourced fact",
+   "flag": "\"Three generations of regulars\" is not in any source; removed"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Rebuilt and reopened December 15. LED guns, spinning prop.",
+   "new": "Rebuilt and reopened on December 15. The plane has LED guns and a spinning prop.",
+   "why": "Full sentence, so \"LED guns\" clearly belongs to the plane"
+  },
+  {
+   "file": "site/index.html",
+   "old": "Just north of Martin State Airport.</p>",
+   "new": "Just north of Martin State Airport. Walk in whenever we’re open. No reservation needed.</p>",
+   "why": "Answers \"do I need to book?\" next to the address",
+   "flag": "Walk-in only for ordinary visits: confirm the wording with the owner"
+  },
+  {
+   "file": "site/index.html",
+   "old": "rel=\"noopener\">Get Directions</a><a class=\"b n\" href=\"private-parties.html\">Plan a Party</a>",
+   "new": "rel=\"noopener\">Get directions</a><a class=\"b n\" href=\"private-parties.html\">Plan a party</a>",
+   "why": "Sentence case on buttons, like the rest of the site"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">Operating hours</span>",
+   "new": ">Open 7 days a week</span>",
+   "why": "Plain words; the section heading already says \"Hours\""
+  },
+  {
+   "file": "site/index.html",
+   "old": "Mon–Sat 11 AM – 2 AM · Sun 10 AM – 2 AM, brunch from 10",
+   "new": "Mon to Sat 11 AM to 2 AM · Sun 10 AM to 2 AM, brunch from 10 AM",
+   "why": "Easier to read aloud and on a phone"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">Happy hr</span><span>Mon–Fri, 11 to 6</span>",
+   "new": ">Happy hour</span><span>Mon to Fri, 11 AM to 6 PM</span>",
+   "why": "Spelled out, with AM and PM. Check \"Happy hour\" fits the 96px label column",
+   "flag": "Happy hour Monday to Friday, 11 AM to 6 PM: owner to confirm"
+  },
+  {
+   "file": "site/index.html",
+   "old": ">Carry-out</span><span>(443) 596-8942</span>",
+   "new": ">Carry-out</span><span>Call (443) 596-8942</span>",
+   "why": "Says what to do with the number"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "<title>Menu | The Landing Strip Bar &amp; Grill</title>",
+   "new": "<title>Menu &amp; Chef Specials | The Landing Strip Bar &amp; Grill</title>",
+   "why": "Title names the weekly specials people search for"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "The full menu at The Landing Strip Bar &amp; Grill in Middle River, MD: weekly chef specials, crab dip, crab cakes, burgers, entrées, sides and happy hour.",
+   "new": "The menu at The Landing Strip Bar &amp; Grill in Middle River, MD: weekly chef specials, crab dip, crab cakes, burgers and entrées. Kitchen until 10 PM. Carry-out: (443) 596-8942.",
+   "why": "Meta description: adds kitchen hours and the carry-out number"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "Kitchen closes 10 PM · Carry-out (443) 596-8942",
+   "new": "Kitchen closes 10 PM · Call (443) 596-8942 for carry-out",
+   "why": "Says what to do with the number"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Burgers &amp; sandwiches</a>",
+   "new": ">Handhelds</a>",
+   "why": "Chip matches the section heading it jumps to"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Starters</span>",
+   "new": ">Pre-flight</span>",
+   "why": "Nickname moves to the small line. Apply together with the next entry; skip if this label is removed"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Pre-flight</h2>",
+   "new": ">Starters</h2>",
+   "why": "Plain word leads the section"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "Something for the table while the crew decides.",
+   "new": "Something for the table while you decide.",
+   "why": "One flight word per section is enough"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Soups &amp; salads</span>",
+   "new": ">Light load</span>",
+   "why": "Nickname moves to the small line. Apply together with the next entry; skip if this label is removed"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Light load</h2>",
+   "new": ">Soups &amp; Salads</h2>",
+   "why": "Plain words lead the section"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "Add salmon, chicken or shrimp to any salad.",
+   "new": "Add chicken, shrimp, salmon, tuna, mahi mahi or steak to a salad. Prices are listed with the dressings.",
+   "why": "Matches the add-ons printed on the menu"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">The Hangar</h2>",
+   "new": ">Handhelds</h2>",
+   "why": "Plain word leads; \"The Hangar\" is also the name of the dining room. The small line above keeps \"Burgers & sandwiches\""
+  },
+  {
+   "file": "site/menu.html",
+   "old": "With kettle chips, or fries for $2 more.",
+   "new": "All handhelds come with house-made chips. Your choice of bread: white, rye, roll or wrap. Add hand-cut fries for $2.",
+   "why": "Wrong fallback text: the menu says house-made chips. Now identical to the note in menu.json"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Entrées</span>",
+   "new": ">Main runway</span>",
+   "why": "Nickname moves to the small line. Apply together with the next entry; skip if this label is removed"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Main runway</h2>",
+   "new": ">Entrées</h2>",
+   "why": "Plain word leads the section"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "“Clipper” marks crab and seafood, after the flying boats built across the street.",
+   "new": "Crab cakes and the Steak &amp; Cake are market price. Ask your server for today’s.",
+   "why": "Orphan note: nothing on the menu is marked \"Clipper\". Replaced with something a guest can use"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Sides</span>",
+   "new": ">Co-pilots</span>",
+   "why": "Nickname moves to the small line. Apply together with the next entry; skip if this label is removed"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Co-pilots</h2>",
+   "new": ">Sides</h2>",
+   "why": "Plain word leads the section"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "They fly alongside.",
+   "new": "Desserts are at the bottom of this list.",
+   "why": "Second flight joke in one section; replaced with a pointer to the desserts"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "Tenders, grilled cheese and buttered penne, from $6. Every pilot earns sticker wings.",
+   "new": "Chicken tenders, grilled cheese, buttered penne and cheese pizza, from $6.",
+   "why": "Lists all four kids meals",
+   "flag": "\"Every pilot earns sticker wings\" is not in any source; removed"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">The bar · Wheels down, glasses up</span>",
+   "new": ">Wheels down, glasses up</span>",
+   "why": "The heading now says \"The Bar\", so the small line keeps only the bar tagline"
+  },
+  {
+   "file": "site/menu.html",
+   "old": ">Refuel</h2>",
+   "new": ">The Bar</h2>",
+   "why": "Plain word leads the section"
+  },
+  {
+   "file": "site/menu.html",
+   "old": "Monday–Friday · 21+ · Drink responsibly",
+   "new": "Monday to Friday · 21+ · Drink responsibly",
+   "why": "No dash in the day range",
+   "flag": "Happy hour Monday to Friday, 11 AM to 6 PM: owner to confirm"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "<title>Happenings | The Landing Strip Bar &amp; Grill</title>",
+   "new": "<title>Events &amp; Live Music | The Landing Strip Bar &amp; Grill</title>",
+   "why": "Title uses the words people search for"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "Live music, DJs, trivia, game days and Sunday brunch at The Landing Strip Bar &amp; Grill in Middle River, MD.",
+   "new": "Live music Thursdays and Fridays, trivia Wednesdays, NFL Sundays and brunch every Sunday at The Landing Strip Bar &amp; Grill in Middle River, MD. See the schedule.",
+   "why": "Meta description: says which nights"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "Live bands, DJs, trivia, Sunday brunch and every game on every TV. Always something going on.",
+   "new": "Live music on Thursdays and Fridays, trivia on Wednesdays, and brunch and the game on Sundays. Days and times are on the board below.",
+   "why": "Says which nights, and drops the closing slogan"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": ">Flight schedule</h2>",
+   "new": ">Event schedule</h2>",
+   "why": "Plain heading"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "aria-label=\"Flight schedule\"",
+   "new": "aria-label=\"Event schedule\"",
+   "why": "Screen reader label in plain words"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": ">Flight</span>",
+   "new": ">Event</span>",
+   "why": "Plain column name"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": ">Departs</span>",
+   "new": ">Time</span>",
+   "why": "Plain column name"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": ">Gate</span>",
+   "new": ">Where</span>",
+   "why": "Plain column name"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "Trivia, live music, game days and the one-off nights. If it is happening at the Strip, it is pinned here.",
+   "new": "Wings on Wednesday, music on Thursday and Friday, crab cakes on Friday and football on Sunday. One-off nights go on the schedule above.",
+   "why": "Says what the four cards are; drops the bare \"the Strip\""
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "Greg’s trivia at 8 · $3 seltzers &amp; teas",
+   "new": "Greg’s trivia at 8 PM · $3 seltzers and teas",
+   "why": "Adds PM",
+   "flag": "$3 seltzers and teas on Wednesdays: owner to confirm"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "Thursdays at 6, Fridays at 7",
+   "new": "Thursdays at 6 PM, Fridays at 7 PM",
+   "why": "Adds PM"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "DJ Ron upstairs Thursdays at 9",
+   "new": "DJ Ron upstairs, Thursdays at 9 PM",
+   "why": "Adds PM"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "NFL Sundays · $1 wings · Every TV",
+   "new": "$1 wings · $12 domestic buckets · On every TV",
+   "why": "The card headline now says \"NFL Sundays\", so this line lists the deals",
+   "flag": "$12 domestic buckets on Sundays: owner to confirm"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "Reserve a Game Day Table in The Hangar for your crew. Walk-ins always welcome.",
+   "new": "Watch in The Hangar, our dining room with a wall of TVs. Walk-ins are always welcome.",
+   "why": "The bar does not take table reservations for ordinary visits",
+   "flag": "Game Day Tables: can the bar hold a table on game days, and at what price? Removed until confirmed"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": ">Call to reserve a game day table</a>",
+   "new": ">Call (443) 596-8942</a>",
+   "why": "No \"reserve\"; the button shows the number it dials"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "Table pricing: Price TBD",
+   "new": "Big group? Call ahead.",
+   "why": "No table pricing to show until the owner sets one",
+   "flag": "Game Day Table pricing was \"Price TBD\"; line replaced"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": "Doors open at 10 AM on Sundays for brunch, then the game is on every TV. Holiday menus and one-off events show up on this page and on the board while they’re on, and come down by themselves when the day passes.",
+   "new": "We open at 10 AM every Sunday for brunch. Stay for the game at 1 PM, with $1 wings. Bring the kids: there’s a Junior Pilots menu.",
+   "why": "Removes the note about how the site updates; adds the game time and the kids menu"
+  },
+  {
+   "file": "site/happenings.html",
+   "old": ">Meet the Junior Pilots</a>",
+   "new": ">See the kids menu</a>",
+   "why": "Button says where it goes"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "The Junior Pilots kids menu at The Landing Strip Bar &amp; Grill in Middle River, MD.",
+   "new": "The Junior Pilots kids menu at The Landing Strip Bar &amp; Grill in Middle River, MD: chicken tenders, grilled cheese, buttered penne and cheese pizza, $6 to $8.",
+   "why": "Meta description: lists the meals and the price range"
+  },
+  {
+   "file": "site/kids.html",
+   "old": ">Junior Pilots</h1>",
+   "new": ">Junior Pilots Kids Menu</h1>",
+   "why": "The plain words \"kids menu\" belong in the headline once the small label above is gone"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "No license required.",
+   "new": "Four meals, $6 to $8.",
+   "why": "Script tagline replaced with a fact a parent wants"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "The eagle's flight school is in session. Pick a meal, salute the cadets and earn your wings before the food lands.",
+   "new": "For the kids at the table. Pick a meal, then tap the three eaglets below while the food’s on its way.",
+   "why": "Three flight jokes in two sentences; now one plain instruction"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "Two crispy tenders, fries, honey mustard.",
+   "new": "Two crispy chicken tenders and fries with honey mustard.",
+   "why": "Full sentence, as on the menu"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "White bread, American cheese, fries.",
+   "new": "Grilled white bread and American cheese, with fries.",
+   "why": "Full sentence, as on the menu"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "Buttered and tossed with parmesan.",
+   "new": "Buttered and tossed with Parmesan.",
+   "why": "Capital P, as on the menu"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "Every Junior Pilot meal comes with a drink.",
+   "new": "Cheese, and nothing they’ll pick off.",
+   "why": "Removes the unconfirmed drink claim; the card now describes the pizza",
+   "flag": "Do kids meals come with a drink? Claim removed here, but site/data/menu.json still has kids_note \"Kids' meals come with a beverage.\""
+  },
+  {
+   "file": "site/kids.html",
+   "old": ">Earn your junior wings</h2>",
+   "new": ">Tap all three eaglets</h2>",
+   "why": "The heading is now the instruction, since the small \"tap each cadet\" label goes away"
+  },
+  {
+   "file": "site/kids.html",
+   "old": "On the real site the eaglets flap, hop and loop when tapped. Nothing is saved or collected.",
+   "new": "All three saluted. Nothing you tap here is saved or collected.",
+   "why": "Removes a note about the build; keeps the privacy line"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "Book the Officers’ Club, the private room upstairs at The Landing Strip Bar &amp; Grill in Middle River, MD, for birthdays, showers and retirements.",
+   "new": "Plan a private party in the Officers’ Club, the room upstairs at The Landing Strip Bar &amp; Grill in Middle River, MD. Birthdays, showers and retirements. Send a request or call (443) 596-8942.",
+   "why": "Meta description: ends with the two ways to book"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "The quiet room upstairs, watched over by a portrait of the General. Leather chairs, low light and a bar of your own.",
+   "new": "The Officers’ Club is our private room on the second floor. Book it for a birthday, a shower, a retirement or a crew night.",
+   "why": "Says what the room is and what it is for",
+   "flag": "Room details (portrait of the General, leather chairs, its own bar) are not in any source; removed until the owner confirms. The photo and its alt text still show them"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "alt=\"The Landing Strip aviator wings mark\"",
+   "new": "alt=\"The Landing Strip Bar &amp; Grill aviator wings mark\"",
+   "why": "Alt text used the bare name"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">A private bar upstairs</h2>",
+   "new": ">A room of your own</h2>",
+   "why": "Keeps to what is confirmed",
+   "flag": "Private bar upstairs: owner to confirm"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "Your own bartender and your own door.",
+   "new": "The Officers’ Club is upstairs, away from the main bar and the dining room.",
+   "why": "Keeps to what is confirmed",
+   "flag": "\"Your own bartender and your own door\" is not in any source; removed"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Birthdays to retirements</h2>",
+   "new": ">What it’s for</h2>",
+   "why": "Plain heading; the list goes in the sentence"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "Showers, crew nights, team dinners and the send-off somebody has earned.",
+   "new": "Birthdays, showers, retirements and crew nights. If yours isn’t on the list, ask us.",
+   "why": "The four occasions from the brief, plus an invitation to ask"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Officers' Mess dinners</h2>",
+   "new": ">Food and drinks</h2>",
+   "why": "Plain heading",
+   "flag": "Is there a set party menu or a sit-down \"Officers’ Mess\" dinner? Removed until confirmed"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "A sit-down VIP dinner from the kitchen for your whole table.",
+   "new": "Put what you’d like in the request and we’ll go over the options with you.",
+   "why": "No party menu is confirmed, so this points to the request form"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "Tell us the date and the head count below, and the owners will quote the room for you.",
+   "new": "Send the date and head count below and the owners will get back to you with a price.",
+   "why": "Plainer than \"quote the room\""
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "Tell us the date and the size of your crew. We'll get back to you to confirm.",
+   "new": "Tell us the date and how many people are coming. We’ll get back to you to confirm. Rather talk it through? Call (443) 596-8942.",
+   "why": "Adds the phone as the second way to book"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Email<input",
+   "new": ">Email (optional)<input",
+   "why": "Marks the optional field"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Guests<input",
+   "new": ">Number of guests<input",
+   "why": "Clearer label"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Date<input",
+   "new": ">Party date<input",
+   "why": "Clearer label"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Anything we should know<textarea",
+   "new": ">Anything we should know? (optional)<textarea",
+   "why": "Marks the optional field"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "data-required=\"a date\"",
+   "new": "data-required=\"the party date\"",
+   "why": "Reads better inside the error message"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "cursor: pointer\">Request the room</button>",
+   "new": "cursor: pointer\">Send request</button>",
+   "why": "Button says what happens when you tap it; the heading already says \"Request the room\""
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Cleared for landing.</span>",
+   "new": ">Not sent yet.</span>",
+   "why": "A success line over a message that says nothing was sent. When the form is live, use \"Request sent.\""
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "Preview only: this form isn’t connected yet, so nothing was sent.",
+   "new": "This form isn’t switched on yet, so your request didn’t reach us. Please call (443) 596-8942 to book the room.",
+   "why": "Honest, and gives the guest a way to book. When the form is live, use \"Thanks. We’ll get back to you to confirm your date.\""
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": ">Earn your wings</h2>",
+   "new": ">Gift cards &amp; rewards</h2>",
+   "why": "Says what a guest can get"
+  },
+  {
+   "file": "site/private-parties.html",
+   "old": "The gold wings mark is kept for the moments that matter: wings pinned at the table on a big night, the Ace plaque by the bar, gift cards and the Officers' Mess dinner.",
+   "new": "Gift cards are available at the bar. Ask your server or call (443) 596-8942.",
+   "why": "The old text explained a logo. This says what a guest can do",
+   "flag": "Gift cards sold at the bar all year: owner to confirm. Wings pinned at the table and the Ace plaque by the bar are not in any source; removed"
+  },
+  {
+   "file": "site/shop.html",
+   "old": "Tees, hats and bar gear from The Landing Strip Bar &amp; Grill in Middle River, MD.",
+   "new": "Eagle Squadron Supply Co. is the merch shop at The Landing Strip Bar &amp; Grill in Middle River, MD. See the tees, hats and bar gear here, then buy them at the bar.",
+   "why": "Meta description: names the shop and says buying happens at the bar"
+  },
+  {
+   "file": "site/shop.html",
+   "old": "Preview: browse here, buy at the merch wall in the bar. Online ordering is coming soon.",
+   "new": "Look here, buy at the bar. The gear is on the merch wall by the host stand. Online ordering is coming soon.",
+   "why": "Drops the word \"Preview\"; says where the gear is",
+   "flag": "Are these items on the merch wall today? If not, this should say the gear is coming soon"
+  },
+  {
+   "file": "site/shop.html",
+   "old": "Aviation pride on the patch, a joke on the tee. The same gear that hangs on the merch wall by the host stand.",
+   "new": "The merch shop of The Landing Strip Bar &amp; Grill. Tees, hats and bar gear, the same as on the merch wall by the host stand.",
+   "why": "Says what the shop is, with the full name on first mention"
+  },
+  {
+   "file": "site/shop.html",
+   "old": ">First gear</h2>",
+   "new": ">On the merch wall</h2>",
+   "why": "Plain heading",
+   "flag": "Same question: are these items on the wall today?"
+  },
+  {
+   "file": "site/shop.html",
+   "old": "Pick up at the bar or ship · Prices set by the owners",
+   "new": "For sale at the bar only, for now",
+   "why": "Shipping is not on offer while the shop is preview only; \"set by the owners\" was a note for staff"
+  },
+  {
+   "file": "site/shop.html",
+   "old": "Concept art for the first drop.",
+   "new": "These are design mock-ups, not photos of real guests.",
+   "why": "Plain and honest about the pictures"
+  },
+  {
+   "file": "site/shop.html",
+   "old": ">Jackets, hoodies and pilot wings</h2>",
+   "new": ">Coming later: jackets and hoodies</h2>",
+   "why": "Carries \"later\" in the heading once the small \"Next drops\" label is gone"
+  },
+  {
+   "file": "site/shop.html",
+   "old": "A flight-style bomber with the squadron patch, a coach jacket, hoodies and the gold wings pin come later. The custom A-2 squadron jacket is never for sale: Ace members earn it.",
+   "new": "Next up: a bomber jacket with the squadron patch, a coach jacket, hoodies and a gold wings pin. No dates yet. The custom A-2 squadron jacket won’t be sold. Ace members of The Squadron rewards club will earn it once the club starts.",
+   "why": "Explains who \"Ace members\" are; shorter sentences",
+   "flag": "The Squadron rewards club (Ace rank, Flight Miles) comes from the brief; confirm the owners want it announced"
+  },
+  {
+   "file": "site/shop.html",
+   "old": "Later, every purchase earns Flight Miles in The Squadron rewards club.",
+   "new": "The Squadron rewards club is coming. When it starts, purchases will earn Flight Miles.",
+   "why": "Plain future tense"
+  },
+  {
+   "file": "site/js/site.js",
+   "old": "'Needed so we can confirm: ' + inp.dataset.required",
+   "new": "'Please add ' + inp.dataset.required + ' so we can confirm.'",
+   "why": "Error reads as a sentence: \"Please add your name so we can confirm.\""
+  },
+  {
+   "file": "site/js/site.js",
+   "old": ">See the board</a>",
+   "new": ">See all events</a>",
+   "why": "Same label as the home page button it replaces"
+  },
+  {
+   "file": "site/js/site.js",
+   "old": "'Flight schedule: '",
+   "new": "'Event schedule: '",
+   "why": "Screen reader label in plain words"
+  },
+  {
+   "file": "site/js/site.js",
+   "old": ">Skip to landing</button>",
+   "new": ">Skip intro</button>",
+   "why": "Plain button label"
+  }
+ ],
+ "headings": [
+  {
+   "file": "site/index.html",
+   "now": "Middle River’s favorite / Refueling station.",
+   "new": "Middle River’s bar & grill",
+   "sub": "",
+   "why": "Says what the place is in plain words. The paragraph under it carries the airplane"
+  },
+  {
+   "file": "site/index.html",
+   "now": "This week’s / Chef specials",
+   "new": "This week’s chef specials",
+   "sub": "",
+   "why": "One line. On this page the script line sits just outside the h2"
+  },
+  {
+   "file": "site/index.html",
+   "now": "Holidays at / the Strip",
+   "new": "Holiday drinks & dates",
+   "sub": "",
+   "why": "Says what is in the panel and avoids the bare \"the Strip\""
+  },
+  {
+   "file": "site/index.html",
+   "now": "Fuel prices, / all week",
+   "new": "Weekly deals",
+   "sub": "",
+   "why": "Plain. \"Weekly\" is accurate: there is no deal listed for Monday or Saturday"
+  },
+  {
+   "file": "site/index.html",
+   "now": "Will fly for / Crab dip.",
+   "new": "Will fly for crab dip",
+   "sub": "",
+   "why": "The one flight joke on this page. \"Crab dip\" carries the meaning"
+  },
+  {
+   "file": "site/index.html",
+   "now": "Everybody knows / the bar with the airplane on the roof.",
+   "new": "The plane on the roof",
+   "sub": "People around here give directions by it.",
+   "why": "Short headline; the old one ran to eight words"
+  },
+  {
+   "file": "site/index.html",
+   "now": "Look for / the plane.",
+   "new": "Hours & directions",
+   "sub": "Look for the plane on the roof.",
+   "why": "The nav link \"Hours\" lands here, so the heading should say so"
+  },
+  {
+   "file": "site/menu.html",
+   "now": "Cleared for seconds / Flight menu",
+   "new": "The menu",
+   "sub": "",
+   "why": "Plain page heading"
+  },
+  {
+   "file": "site/menu.html",
+   "now": "This week’s / Chef specials",
+   "new": "This week’s chef specials",
+   "sub": "",
+   "why": "One line, same as the home page"
+  },
+  {
+   "file": "site/menu.html",
+   "now": "No license required / Junior Pilots",
+   "new": "Junior Pilots kids menu",
+   "sub": "",
+   "why": "Kids banner (script line sits just outside the h2). \"Kids menu\" carries the meaning; this is the page’s one flight nickname in a headline"
+  },
+  {
+   "file": "site/menu.html",
+   "now": "Happy hour, / 11 to 6",
+   "new": "Happy hour, 11 to 6",
+   "sub": "",
+   "why": "One line. The mono line under it keeps the days"
+  },
+  {
+   "file": "site/happenings.html",
+   "now": "Wheels up at 7 / Flight plan",
+   "new": "Events & live music",
+   "sub": "",
+   "why": "Plain page heading that matches the nav word \"Events\""
+  },
+  {
+   "file": "site/happenings.html",
+   "now": "Holidays at / the Strip",
+   "new": "Holiday drinks & dates",
+   "sub": "",
+   "why": "Same as the home page"
+  },
+  {
+   "file": "site/happenings.html",
+   "now": "Pinned to / the flyer wall",
+   "new": "Every week",
+   "sub": "",
+   "why": "Says what the four cards have in common"
+  },
+  {
+   "file": "site/happenings.html",
+   "now": "I survived / Wing Wednesday",
+   "new": "Wing Wednesday",
+   "sub": "",
+   "why": "Flyer card (an h3 with a script line beside it): one headline"
+  },
+  {
+   "file": "site/happenings.html",
+   "now": "Night flight / Live music",
+   "new": "Live music",
+   "sub": "",
+   "why": "Flyer card (h3): one headline"
+  },
+  {
+   "file": "site/happenings.html",
+   "now": "Touchdown at / The Strip",
+   "new": "NFL Sundays",
+   "sub": "",
+   "why": "Flyer card (h3): says what it is and avoids the bare \"The Strip\""
+  },
+  {
+   "file": "site/happenings.html",
+   "now": "Crab Cake / Friday",
+   "new": "Crab Cake Friday",
+   "sub": "",
+   "why": "Flyer card (h3): the name was split across two styles"
+  },
+  {
+   "file": "site/happenings.html",
+   "now": "Ravens, Orioles, Terps / Every game. Every TV.",
+   "new": "Game day on every TV",
+   "sub": "We show the Ravens, the Orioles and the Terps.",
+   "why": "One line; the teams move to the supporting sentence"
+  },
+  {
+   "file": "site/happenings.html",
+   "now": "Sunday / Brunch",
+   "new": "Sunday brunch",
+   "sub": "",
+   "why": "One line"
+  },
+  {
+   "file": "site/private-parties.html",
+   "now": "Upstairs, by reservation / The Officers’ Club",
+   "new": "Private parties upstairs",
+   "sub": "",
+   "why": "Plain meaning first, and it matches the nav label. The paragraph under it names the Officers’ Club"
+  },
+  {
+   "file": "site/shop.html",
+   "now": "How it / wears",
+   "new": "How the tees look",
+   "sub": "",
+   "why": "Plain, and it does not suggest the pictures are real guests"
+  }
+ ]
+}
