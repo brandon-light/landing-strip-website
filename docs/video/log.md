@@ -129,3 +129,15 @@ Open (Brandon, 13 Dec): the windscreen in shot 2 (`keyframes/K2-g.jpg`) is a sma
 - No photos of the real dishes were found online (listings carry no food photos; Yelp and Instagram did not return pages). Phone photos of the real plates from the owners would be the best references.
 
 Total spent so far: $1.68.
+
+### Food frames remade to the current menu (approved by Brandon in chat, quoted about $0.23)
+
+The refuel cuts are now crab dip, crab cakes and the Smash Burger. The Korean BBQ ribs are off the menu.
+
+| File | Input | Cost | Verdict |
+| --- | --- | --- | --- |
+| frames/upscaled/f-crabcakes.jpg | `frames/f-crabcakes.jpg` (brand guide PDF), Topaz 2x | $0.088 | Matches the menu: broiled crab cakes, mashed potatoes, vegetables. |
+| frames/f-smashburger.jpg | `frames/upscaled/f-burger.jpg`, Nano Banana 3 Edit | $0.055 | Double patties, American cheese, dill pickles, spicy mayo, brioche, chips; fried onions removed. Patties a little thick for a true smash burger. |
+| frames/f-crabdip-pita.jpg | `frames/upscaled/f-crabdip.jpg`, Nano Banana 3 Edit | $0.055 | Homemade pita chips with Old Bay in place of pretzels and toast, per Brandon. The wedges read more like toasted soft pita than crisp chips. The printed menu says carrots, celery and baguette: still to confirm with the owners. |
+
+16:9 crops in `frames/16x9/`. Total spent so far: $1.88. Balance: $31.60.

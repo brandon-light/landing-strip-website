@@ -136,7 +136,7 @@ Check: direction of travel in version A, spray looks like water and not smoke, t
 ## Shots 6a, 6b, 6c: Refuel
 
 - Mode: image-to-video, one clip per dish
-- Start frames: `site/img/f-crabdip.jpg`, `site/img/f-burger.jpg`, `site/img/f-ribs.jpg` (upscaled; these are 3:2, so crop or extend to 16:9 first)
+- Start frames: `docs/video/frames/16x9/f-crabdip-pita.jpg`, `f-crabcakes.jpg`, `f-smashburger.jpg` (already cropped to 16:9; the ribs are off the current menu)
 - 3 seconds is enough if the model allows it. Each is on screen for well under a second.
 - Do not put dish names in the video. Names and prices come from the menu, never from a prompt.
 
@@ -148,9 +148,9 @@ Shared food prompt:
 
 Add one line per dish:
 
-- **6a, crab dip:** "Steam curls up from the hot skillet. The golden cheese crust bubbles gently at the edges and glistens."
-- **6b, burger:** "The melted cheese glistens and a single slow drip of sauce runs down the side of the patty. A faint wisp of steam rises from the hot beef."
-- **6c, ribs:** "The sticky glaze shines and a thin wisp of steam rises from the ribs. Light glints off the sesame seeds and sliced scallions."
+- **6a, crab dip:** "Steam curls up from the hot skillet. The golden cheddar jack crust bubbles gently at the edges and glistens. The pita chips stay crisp and still."
+- **6b, crab cakes:** "Light glints off the golden broiled crust of the two crab cakes and a thin wisp of steam rises. The mashed potatoes and vegetables stay still."
+- **6c, Smash Burger:** "The melted American cheese glistens over the two patties and a single slow drip of spicy mayo runs down the side. A faint wisp of steam rises from the hot beef."
 
 Check: food does not change shape, melt oddly or multiply. Steam should be subtle. If a clip looks wrong, keep the still with its current push-in: it already works.
 
