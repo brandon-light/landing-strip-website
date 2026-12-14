@@ -27,6 +27,32 @@ Sound and the radio script (approved 13 December) are in `sound.md`: the clips s
 
 That totals about 18.6 seconds. Treat 18 seconds as the ceiling. If it drags, shorten shots 1, 3 and 4 first. Shots 2, 7 and 8 are the ones the owner asked for by name.
 
+## Making ten clips look like one film
+
+Each clip comes from its own generation, so without rules they will not match. These rules apply to every keyframe, prompt and encode. Added 14 December 2026.
+
+**One look.** Two lighting states only: golden hour outside (shots 1 to 5) and warm tungsten inside (shots 6 to 8). Shot 5 is the hand-over: dusk sky, runway lights already on. Every keyframe is graded to the same reference still before it is used as a start frame, so the model starts from the right colour instead of being corrected afterwards. Reference stills: `site/img/flight.webp` for outside, `site/img/s-bar.webp` for inside.
+
+**One grade at encode.** All clips go through the same ffmpeg colour step (one curve, one saturation value, the same fine film grain) in the encode command, so small differences between generations are evened out. Settle the values on shots 1 and 8 first, then apply them unchanged to the rest.
+
+**One camera language.** The camera always moves forward or holds: a slow push-in, a follow from behind, or a locked-off macro. No orbits, no whip pans, no zooms, no handheld shake. Every prompt names the lens the same way (35mm for the eagle and the plane, 85mm macro for food and the pour) and ends with the same style line, kept in `prompts.md`.
+
+**Cuts that join.** Each cut carries direction or shape across:
+
+- 1 to 2: the plane flies left to right; inside the cockpit the clouds move right to left.
+- 2 to 3: his eyes drop to the panel, then the panel fills the frame.
+- 3 to 4: the fuel needle points down and left; the runway sits down and left in the windscreen.
+- 4 to 5: the runway lights rush toward the lens, then the wheels meet them.
+- 5 to 6a: spray off the wet runway, then steam off the crab dip.
+- 6c to 7: the round burger bun, then the round rim of the pint glass.
+- 7 to 8: the beer rises in the glass, then the glass rises in his hand.
+
+**The eagle stays the same bird.** Use the same character reference (`docs/video/frames/ref-eagle-ace.png`) for every keyframe with him in it. Check each one for the same goggles, jacket, patch and beak colour before making video from it.
+
+**One sound bed.** One mixed track for the whole sequence, as in `sound.md`: engine outside, room tone inside, with the cross-over on the touchdown.
+
+**Order that protects the money.** Grade and approve all keyframes as stills first (cents each). Then one draft per shot. Assemble the rough cut from drafts and judge it as a film before paying for any final. Shots only go to final once the rough cut works.
+
 ## Order of work
 
 1. **Confirm tools.** Atlas Cloud should be available as an MCP server. Brandon added it to his Claude account as a connector, so it may already be listed. If it is not, run `claude mcp add --transport http --scope user atlas-cloud https://mcp.atlascloud.ai/mcp`, then `/mcp` to sign in.
