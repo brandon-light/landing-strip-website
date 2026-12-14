@@ -1,30 +1,30 @@
 [
  {
-  "day": "TUE",
-  "flight": "TRIVIA NIGHT",
+  "day": "WED",
+  "flight": "GREG'S TRIVIA",
   "time": "8:00P",
   "gate": "HANGAR",
   "type": "games",
   "home": true,
-  "say": "Tuesday, trivia night at 8"
- },
- {
-  "day": "WED",
-  "flight": "SMITTYAOKE $1 WINGS",
-  "time": "8:00P",
-  "gate": "PILOTS",
-  "type": "games",
-  "home": true,
-  "say": "Wednesday, Smittyaoke and one dollar wings at 8"
+  "say": "Wednesday, trivia at 8"
  },
  {
   "day": "THU",
-  "flight": "LIVE MUSIC + DJ RON",
-  "time": "7:00P",
+  "flight": "LIVE MUSIC",
+  "time": "6:00P",
   "gate": "HANGAR 1",
   "type": "music",
   "home": true,
-  "say": "Thursday, live music and DJ Ron at 7"
+  "say": "Thursday, live music at 6"
+ },
+ {
+  "day": "THU",
+  "flight": "DJ RON",
+  "time": "9:00P",
+  "gate": "UPSTAIRS",
+  "type": "music",
+  "home": false,
+  "say": "Thursday, DJ Ron upstairs at 9"
  },
  {
   "day": "FRI",
@@ -32,35 +32,27 @@
   "time": "7:00P",
   "gate": "HANGAR 1",
   "type": "music",
-  "home": false,
+  "home": true,
   "say": "Friday, live music at 7"
  },
  {
-  "day": "SAT",
-  "flight": "DJ RON",
-  "time": "TBD",
-  "gate": "HANGAR 1",
-  "type": "music",
-  "home": false,
-  "say": "Saturday, DJ Ron, time to be confirmed"
+  "day": "SUN",
+  "flight": "BRUNCH",
+  "time": "10AM",
+  "gate": "MESS",
+  "type": "food",
+  "family": true,
+  "home": true,
+  "say": "Sunday, brunch from 10 in the morning"
  },
  {
   "day": "SUN",
-  "flight": "RAVENS GAME DAY",
+  "flight": "NFL GAME DAY",
   "time": "1:00P",
   "gate": "EVERY TV",
   "type": "game",
   "family": true,
   "home": false,
-  "say": "Sunday, Ravens game day at 1"
- },
- {
-  "day": "SUN",
-  "flight": "COUNTRY JAM SESSION",
-  "time": "6:00P",
-  "gate": "HANGAR 1",
-  "type": "music",
-  "home": true,
-  "say": "Sunday, country jam session at 6"
+  "say": "Sunday, NFL game day at 1"
  }
 ]

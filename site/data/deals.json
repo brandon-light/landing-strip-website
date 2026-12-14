@@ -1,22 +1,37 @@
 [
  {
   "day": "Tue",
-  "deal": "$3 Coronas, $5 house margaritas and sangria, all day"
+  "name": "Taco Tuesday",
+  "item": "Coronas",
+  "extra": "$5 margaritas",
+  "price": "$3"
  },
  {
   "day": "Wed",
-  "deal": "$1 wings at 5 PM, $12 domestic buckets, $10 Natty Light and Busch Light buckets, Western Sons all day"
+  "name": "Wing Wednesday",
+  "item": "Wings, all day",
+  "extra": "$3 seltzers & teas",
+  "price": "$1"
  },
  {
   "day": "Thu",
-  "deal": "2-4-1 drinks all day"
+  "name": "Thirsty Thursday",
+  "item": "Drinks, all day",
+  "extra": "2 for 1",
+  "price": "241"
+ },
+ {
+  "day": "Fri",
+  "name": "Crab Cake Friday",
+  "item": "Crab cake + 2 sides",
+  "extra": "all day",
+  "price": "$20"
  },
  {
   "day": "Sun",
-  "deal": "$5 sangria and Orange Crushes all day"
- },
- {
-  "day": "Mon-Fri",
-  "deal": "Happy hour 11 AM to 6 PM"
+  "name": "Game day",
+  "item": "Wings",
+  "extra": "$12 domestic buckets",
+  "price": "$1"
  }
 ]

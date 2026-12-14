@@ -1,202 +1,434 @@
 {
+ "source": "Fall & Winter menu, posted by the bar on Instagram on 17 November 2026 (photos in docs/reference/). Prices exactly as printed.",
  "pf": [
   {
-   "name": "Bus’s Bad Ass Nachos",
-   "price": "$14 / $16",
-   "description": "Chicken chili, avocado cream, nacho cheese, jalapeños, lettuce, tomato."
+   "name": "Rockfish Bites",
+   "price": "$18",
+   "description": "Beer-battered rockfish with Sriracha ranch."
+  },
+  {
+   "name": "Onion Ring Tower",
+   "price": "$14",
+   "description": ""
   },
   {
    "name": "Crab Dip",
-   "price": "$14",
-   "description": "Melted cheddar on top, with veggies, toast and pretzels."
+   "price": "$17",
+   "description": "Traditional Maryland crab dip topped with melted cheddar jack cheese, served with carrots, celery and baguette."
   },
   {
    "name": "Warhawk Wings",
-   "price": "$14",
-   "description": "Jumbo wings, your choice of sauce, celery, carrots, bleu cheese."
-  },
-  {
-   "name": "Rockfish Bites",
-   "price": "$13",
-   "description": "Beer-battered rockfish, Sriracha ranch."
-  },
-  {
-   "name": "The Kick Ass Quesadilla",
    "price": "$15",
-   "description": "Blackened chicken, lump crab, jack cheese, sweet chili Sriracha."
+   "description": "1 pound of bone-in or boneless wings, choice of flavor: hot, mild, Old Bay, honey Old Bay, jerk or BBQ. Served with celery and carrots, and blue cheese or ranch dressing."
   },
   {
-   "name": "Texas Cheese Fries",
+   "name": "Cheesesteak Egg Rolls",
+   "price": "$15",
+   "description": "Philly cheesesteak with caramelized onions, green pepper and beer cheese, wrapped in egg roll skins, fried golden and served with chipotle aioli."
+  },
+  {
+   "name": "Mozzarella Sticks",
    "price": "$12",
-   "description": "Steak fries, cheddar, bacon, scallions, jalapeños, sour cream."
+   "description": "Italian breaded mozzarella sticks, deep fried, with house-made marinara."
   },
   {
-   "name": "Scatter Shot Shrimp",
-   "price": "Price TBD",
-   "description": "Jumbo shrimp in Old Bay butter on toast points, slaw, cocktail sauce."
+   "name": "Steamed Shrimp",
+   "price": "$16 / $24",
+   "description": "Half pound or full pound of Gulf shrimp steamed with sweet onions and Old Bay, with cocktail sauce."
   },
   {
-   "name": "Baja Tacos (3)",
-   "price": "Price TBD",
-   "description": "Rockfish, red cabbage, carrots, cilantro, chipotle aioli."
+   "name": "Seared Tuna",
+   "price": "$18",
+   "description": "Spicy jerk ahi tuna, pan seared medium rare and sliced thin, with flatbread crackers, mango salsa and teriyaki wasabi Sriracha sauce."
+  },
+  {
+   "name": "Big Pretzel",
+   "price": "$14",
+   "description": "A large soft pretzel with beer cheese and mustard. Add a crab dip $4."
+  },
+  {
+   "name": "Buffalo Chicken Egg Rolls",
+   "price": "$13",
+   "description": "Hand-rolled egg rolls stuffed with shredded buffalo chicken, blue cheese, cream cheese, celery, green onion and cabbage, with ranch dressing."
+  },
+  {
+   "name": "Bang Bang Shrimp",
+   "price": "$17",
+   "description": "Large fried shrimp tossed in bang bang sauce, with ranch dressing."
+  },
+  {
+   "name": "Hanger Nachos",
+   "price": "$14",
+   "description": "Corn tortilla chips with pepper jack cheese, tomato and onion, salsa and sour cream on the side. Add beef $7, chili $6, chicken $6, shrimp $10, crab meat $10."
+  },
+  {
+   "name": "Hot Honey Brussels Sprouts",
+   "price": "$13",
+   "description": "Crispy Brussels sprouts in a sweet and spicy honey Sriracha glaze."
+  },
+  {
+   "name": "Fried Green Beans",
+   "price": "$13",
+   "description": "Crispy, golden-fried green beans with a creamy, zesty Sriracha ranch."
+  },
+  {
+   "heading": "Flatbreads",
+   "note": ""
+  },
+  {
+   "name": "Cheese Flatbread",
+   "price": "$10",
+   "description": ""
   },
   {
    "name": "Pepperoni Flatbread",
-   "price": "$10",
-   "description": "Pepperoni, sauce, mozzarella."
+   "price": "$11",
+   "description": "Marinara, mozzarella cheese and pepperoni."
   },
   {
-   "name": "Fried Pickles",
-   "price": "$8",
-   "description": "Herb-breaded pickle chips, chipotle aioli."
+   "name": "Margherita Flatbread",
+   "price": "$11",
+   "description": "Tomato, fresh mozzarella and basil pesto."
   },
   {
-   "name": "Fried Mozzarella",
-   "price": "$8",
-   "description": "Breaded mozzarella, marinara."
+   "name": "Veggie Flatbread",
+   "price": "$11",
+   "description": "Pepper, onion and mushroom."
+  },
+  {
+   "name": "BBQ Chicken Flatbread",
+   "price": "$13",
+   "description": "Crispy BBQ chicken, red onion and shredded jack cheese."
+  },
+  {
+   "name": "Buffalo Chicken Flatbread",
+   "price": "$12",
+   "description": "Crispy buffalo chicken, red onion, celery, mozzarella and blue cheese crumbles."
+  },
+  {
+   "name": "Seafood Flatbread",
+   "price": "$15",
+   "description": "Crab dip, shredded jack cheese and grilled shrimp."
   }
  ],
  "ll": [
   {
-   "name": "Maryland Crab, Cream of Crab or Hangar Chili",
-   "price": "$6 / $8",
-   "description": "Cup or bowl."
+   "name": "Maryland Crab Soup",
+   "price": "Cup $7 / Bowl $9",
+   "description": ""
+  },
+  {
+   "name": "Cream of Crab",
+   "price": "Cup $7 / Bowl $9",
+   "description": ""
+  },
+  {
+   "name": "Half & Half",
+   "price": "Cup $7 / Bowl $9",
+   "description": ""
+  },
+  {
+   "name": "French Onion",
+   "price": "$7",
+   "description": ""
+  },
+  {
+   "name": "Chili",
+   "price": "$7",
+   "description": ""
   },
   {
    "name": "House Salad",
-   "price": "$10",
-   "description": "Baby lettuce, red onion, cherry tomatoes, carrots, cucumbers, croutons."
+   "price": "Lg $10 / Sm $7",
+   "description": "Mixed baby greens, red onion, cherry tomatoes, shredded carrots, cucumbers and croutons."
   },
   {
    "name": "Caesar Salad",
-   "price": "$10",
-   "description": "Romaine, parmesan, croutons."
+   "price": "Lg $10 / Sm $7",
+   "description": "Crisp chopped romaine, Parmesan cheese and croutons tossed with Caesar dressing."
   },
   {
-   "name": "Loaded Wedge Salad",
-   "price": "$10",
-   "description": "Iceberg wedge, bacon, red onion, tomato, bleu cheese."
+   "name": "Greek Salad",
+   "price": "Lg $13 / Sm $9",
+   "description": "Mixed baby greens, cherry tomatoes, red onions, European cucumbers, pepperoncini, kalamata olives and crumbled feta, with a yasou feta dressing and pita bread."
+  },
+  {
+   "name": "Italian Chef Salad",
+   "price": "$19",
+   "description": "Crispy romaine, red onion, tomato, cucumber, pepperoncini, hard-boiled egg, Italian meats and provolone, with Italian dressing."
+  },
+  {
+   "name": "Loaded Wedge",
+   "price": "$20",
+   "description": "A crisp iceberg wedge with crispy bacon, red onion, diced tomato and crumbled blue cheese, blue cheese dressing and a New York strip steak cooked to your liking."
+  },
+  {
+   "heading": "Dressings and add-ons",
+   "note": "Dressings: buttermilk ranch, chunky blue cheese, balsamic vinaigrette, honey mustard, Italian, pepper Parmesan, creamy Caesar, Thousand Island, cucumber wasabi, yasou. Add grilled or blackened chicken $7, grilled or blackened tuna $12, grilled shrimp $10, grilled salmon $12, mahi mahi $12, NY strip steak $12."
   }
  ],
+ "hg_note": "All handhelds come with house-made chips. Your choice of bread: white, rye, roll or wrap. Add hand-cut fries for $2.",
  "hg": [
   {
-   "name": "Stack Burger",
-   "price": "$12",
-   "description": "Angus patty, spicy mayo, pickles, fried onions, American cheese, brioche."
+   "name": "Smash Burger",
+   "price": "$17",
+   "description": "Double burgers, American cheese, spicy mayo and dill pickles on a brioche roll."
   },
   {
-   "name": "The Original Burger",
-   "price": "Price TBD",
-   "description": "Angus patty, lettuce, tomato, red onion. Extra toppings $1 each."
-  },
-  {
-   "name": "Cheesesteak",
-   "price": "$14",
-   "description": "Thin prime rib, mushrooms, onions, lettuce, tomato, mayo, sub roll."
+   "name": "The Strip Burger",
+   "price": "$16",
+   "description": "A half-pound Angus patty cooked to your liking, with American cheese, lettuce, tomato and mayo. Extra toppings $1 each; add bacon for $2."
   },
   {
    "name": "Crab Cake Sandwich",
-   "price": "Market",
-   "description": "Lump crab cake, brioche, lettuce, tomato, tartar."
+   "price": "Market price",
+   "description": "Single broiled jumbo lump crab cake on a toasted buttery brioche bun with lettuce, tomato and tartar sauce."
   },
   {
    "name": "Chesapeake Chicken Sandwich",
-   "price": "$14",
-   "description": "Cajun-spiced chicken breast, crab dip, cheddar."
+   "price": "$17",
+   "description": "Chicken breast blackened with Cajun spices, topped with crab dip and melted cheddar."
+  },
+  {
+   "name": "Cheesesteak",
+   "price": "$16",
+   "description": "Thin-sliced prime rib with sautéed mushrooms, sweet onions, lettuce, tomato, your choice of cheese and mayo on a fresh sub roll."
+  },
+  {
+   "name": "Chicken Cheesesteak",
+   "price": "$15",
+   "description": "Diced chicken breast on a toasted sub roll with sautéed green peppers and onions, lettuce, tomato, mayo and your choice of cheese."
+  },
+  {
+   "name": "Crispy Chicken BLT",
+   "price": "$15",
+   "description": "Crispy chicken, lettuce, tomato, bacon, shredded Jack cheese and honey mustard in a flour tortilla."
   },
   {
    "name": "Turkey Avocado Sandwich",
-   "price": "$13",
-   "description": "Roasted turkey, avocado, bacon, Sriracha ranch, toasted white."
+   "price": "$16",
+   "description": "Roasted turkey, avocado, applewood-smoked bacon and zesty Sriracha ranch with lettuce and tomato on toasted country white."
+  },
+  {
+   "name": "The Kick Ass Quesadilla",
+   "price": "$17",
+   "description": "Blackened chicken and our signature crab dip with shredded Jack cheese, scallions and tomatoes, with sweet chili Sriracha sauce."
   },
   {
    "name": "Chicken Caesar Wrap",
-   "price": "$12",
-   "description": "Fried chicken, romaine, parmesan, Caesar dressing."
+   "price": "$14",
+   "description": "Crispy or grilled chicken with romaine, Parmesan and creamy Caesar in a flour tortilla."
   },
   {
    "name": "Buffalo Chicken Wrap",
-   "price": "$12",
-   "description": "Fried chicken in buffalo sauce, romaine, bleu cheese, tomato."
+   "price": "$16",
+   "description": "Grilled or crispy chicken in buffalo sauce with romaine, blue cheese crumbles and diced tomatoes in a flour tortilla."
   },
   {
    "name": "Shrimp Salad",
-   "price": "$12",
-   "description": "Gulf shrimp, Chesapeake spice dressing, bun or wrap."
+   "price": "$17",
+   "description": "Gulf shrimp in our creamy Chesapeake spice blend with lettuce and tomato on a buttered brioche bun, or as a wrap."
   },
   {
-   "name": "Chicken Salad",
-   "price": "$12",
-   "description": "On a brioche bun or in a wrap."
+   "name": "Italian Cold Cut",
+   "price": "$16",
+   "description": "Mortadella, capicola, salami, lettuce, tomato, onions, banana peppers and basil pesto aioli on a sub roll with house vinaigrette."
   },
   {
-   "name": "Tuna Salad Wrap",
-   "price": "$12",
-   "description": "Albacore tuna, romaine, tomato."
+   "name": "Key West Mahi Mahi Sandwich",
+   "price": "$19",
+   "description": "Blackened mahi mahi with Swiss cheese, chipotle aioli, lettuce and tomato on a brioche bun."
+  },
+  {
+   "name": "The Rachel",
+   "price": "$16",
+   "description": "Sliced turkey, coleslaw, Swiss cheese and Thousand Island on toasted marble rye."
+  },
+  {
+   "name": "Blackened Tuna Wrap",
+   "price": "$18",
+   "description": "A blackened 6-ounce ahi tuna steak cooked to your liking, in a flour tortilla with lettuce, tomato, onion, avocado and wasabi ranch."
+  },
+  {
+   "name": "Baja Tacos (3)",
+   "price": "$18",
+   "description": "Seasoned rockfish in three warm flour tortillas with shredded red cabbage, carrots, cilantro and chipotle aioli."
+  },
+  {
+   "name": "Bang Bang Shrimp Taco",
+   "price": "$18",
+   "description": "Fried bang bang shrimp on a flour tortilla with lettuce and tomato. Tacos come without a side."
+  },
+  {
+   "name": "The Loaf of Love",
+   "price": "$17",
+   "description": "Homestyle meatloaf with melted Swiss and caramelized onions, grilled on buttery sourdough."
+  },
+  {
+   "name": "Italian Meatball Sub",
+   "price": "$18",
+   "description": "All-beef Italian meatballs in marinara with melted mozzarella on a toasted sub roll."
   }
  ],
  "mr": [
   {
+   "name": "Crab Cakes",
+   "price": "Market price",
+   "description": "Jumbo lump single or double broiled crab cakes, a Maryland favorite, with buttery mashed potatoes and the chef's choice of fresh vegetables."
+  },
+  {
    "name": "Landing Strip",
+   "price": "$30",
+   "description": "A hand-cut 12-ounce Black Angus New York strip cooked to your liking, with buttery mashed potatoes and the chef's daily vegetable."
+  },
+  {
+   "name": "Steak & Cake",
+   "price": "Market price",
+   "description": "A hand-cut Braveheart 12 oz New York strip cooked to your liking and our broiled 8 oz jumbo lump crab cake, with your choice of two sides."
+  },
+  {
+   "name": "Maryland Chicken",
+   "price": "$26",
+   "description": "Sautéed chicken breast, lump crab meat and Gulf shrimp in a creamy Parmesan sauce, with two sides of your choice."
+  },
+  {
+   "name": "Thai Chili Salmon & Shrimp",
+   "price": "$29",
+   "description": "Pan-seared salmon topped with large shrimp in a sweet and spicy Thai chili glaze with sesame seeds, over jasmine rice with fresh broccoli."
+  },
+  {
+   "name": "Peachy Heat Pork Chop",
+   "price": "$29",
+   "description": "A grilled thick-cut, bone-in pork chop in a sweet and spicy peach habanero glaze with caramelized peaches, creamy mashed potatoes and seasonal vegetables."
+  },
+  {
+   "name": "Surf & Turf Bowl",
+   "price": "$23",
+   "description": "Steak, shrimp and sautéed veggies in teriyaki sauce over white rice with a Sriracha mayo drizzle."
+  },
+  {
+   "name": "Blackened Chicken Alfredo",
+   "price": "$20",
+   "description": "Broccoli and penne in a homemade Alfredo, topped with blackened chicken, with garlic bread."
+  },
+  {
+   "name": "Spaghetti Bolognese",
+   "price": "$24",
+   "description": "Spaghetti in a slow-simmered sauce of seasoned ground beef, tomatoes, onion, celery and carrots, with Parmesan and garlic bread."
+  },
+  {
+   "name": "Spaghetti & Meatballs",
+   "price": "$23",
+   "description": "Homemade meatballs over spaghetti with marinara, ricotta and Parmesan, with garlic bread."
+  },
+  {
+   "name": "Pa's Pot Roast",
+   "price": "$25",
+   "description": "Tender slow-braised beef with carrots, onions and celery in a rich brown gravy, over creamy mashed potatoes."
+  },
+  {
+   "name": "Ma's Meatloaf",
    "price": "$22",
-   "description": "10 oz NY strip steak, mashed potatoes, vegetables."
+   "description": "Homemade meatloaf with a roasted tomato sauce, fresh green beans and buttery mashed potatoes."
   },
   {
-   "name": "Crab Cakes · Clipper",
-   "price": "Market",
-   "description": "Two lump crab cakes, mashed potatoes, vegetables."
+   "name": "Hot Turkey Dinner",
+   "price": "$22",
+   "description": "Roasted turkey with savory gravy over mashed potatoes, with fresh green beans and homemade cranberry sauce."
   },
   {
-   "name": "Korean BBQ Ribs",
+   "name": "Chicken Pot Pie",
    "price": "$21",
-   "description": "Baby back ribs, Korean BBQ glaze, fries, coleslaw."
+   "description": "Tender chicken, carrots, peas, celery and onions in a rich creamy sauce under a flaky puff pastry."
   },
   {
-   "name": "Land & Sea Vodka Pasta · Clipper",
-   "price": "$19",
-   "description": "Shrimp and chicken, mushrooms, spinach, vodka tomato basil sauce, penne, garlic toast."
-  },
-  {
-   "name": "Fish of the Day · Clipper",
-   "price": "Market",
-   "description": "Daily market fish. Ask your server."
+   "name": "Crispy Chicken Tenders",
+   "price": "$17",
+   "description": "Breaded chicken tenders with house-cut fries and honey mustard."
   }
  ],
  "cp": [
   {
-   "name": "Truffle Fries",
-   "price": "$6",
-   "description": ""
-  },
-  {
    "name": "Side Salad",
-   "price": "$5",
+   "price": "$7",
    "description": ""
   },
   {
-   "name": "Applesauce",
-   "price": "$4",
+   "name": "Side Caesar",
+   "price": "$7",
    "description": ""
   },
   {
    "name": "Buttery Mashed Potatoes",
-   "price": "$3",
+   "price": "$4",
    "description": ""
   },
   {
-   "name": "Vegetable of the Day",
-   "price": "$3",
+   "name": "Hand-Cut Fries",
+   "price": "$4",
    "description": ""
   },
   {
-   "name": "Fresh Cut Chips",
-   "price": "$2",
+   "name": "Waffle Fries",
+   "price": "$6",
    "description": ""
   },
   {
    "name": "Coleslaw",
-   "price": "$2",
+   "price": "$4",
+   "description": ""
+  },
+  {
+   "name": "Broccoli",
+   "price": "$4",
+   "description": ""
+  },
+  {
+   "name": "Sautéed Spinach",
+   "price": "$4",
+   "description": ""
+  },
+  {
+   "name": "Sautéed Mushrooms",
+   "price": "$4",
+   "description": ""
+  },
+  {
+   "name": "Buttery Corn",
+   "price": "$4",
+   "description": ""
+  },
+  {
+   "name": "Vegetable of the Day",
+   "price": "Market price",
+   "description": ""
+  },
+  {
+   "heading": "Desserts",
+   "note": "Chocolate lava cake, funnel fries, beignets and New York cheesecake."
+  }
+ ],
+ "kids": [
+  {
+   "name": "Chicken Tenders",
+   "price": "$8",
+   "description": "Two crispy chicken tenders and French fries with honey mustard."
+  },
+  {
+   "name": "Penne Pasta",
+   "price": "$6",
+   "description": "Buttered and tossed with Parmesan cheese."
+  },
+  {
+   "name": "Grilled Cheese",
+   "price": "$8",
+   "description": "Grilled white bread and American cheese with crispy fries."
+  },
+  {
+   "name": "Cheese Pizza",
+   "price": "$8",
    "description": ""
   }
- ]
+ ],
+ "kids_note": "Kids' meals come with a beverage."
 }

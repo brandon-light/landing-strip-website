@@ -65,7 +65,7 @@ In his words, paraphrased closely:
 Roughly in order of value:
 
 1. Confirm hours and missing prices with the owners (see "Open questions" at the end of `docs/website-brief.md`).
-2. Content editing for staff: weekly chef specials, events and flyers, one-off special menus. The brief covers what is needed. `site/data/*.json` is the starting shape.
+2. Content editing for staff: the pages now read `site/data/*.json` when they load (menu, weekly chef specials, deals, the board, hours, the holiday section), so staff edit those files rather than HTML. See `docs/editing-guide.md`. What is left: a friendlier editor than GitHub (Decap CMS is the simple option), and flyer uploads.
 3. Connect the private party form. Today it shows "Preview only: this form isn't connected yet, so nothing was sent."
 4. Replace AI or brand-guide food images with real photos where the owners can supply them.
 5. Shop: stays in preview mode until Brandon says otherwise. Cart and payments are planned for later.
@@ -74,7 +74,8 @@ Roughly in order of value:
 ## Facts on file
 
 - Carry-out phone: (443) 596-8942
-- Hours are unconfirmed. The site assumes bar 11 AM to 2 AM daily and kitchen until 10 PM. Yelp listed Thursday closing at 11 PM. The kitchen time is from the current menu.
+- Hours, from the bar's Instagram bio (13 Dec 2026): open 7 days 11 AM to 2 AM, Sunday from 10 AM for brunch (Brandon confirmed weekly Sunday brunch). Kitchen until 10 PM, per the bar's own event posts.
+- The menu, weekly specials, deals and events were refreshed from the bar's Instagram on 13 Dec 2026. Notes: `docs/instagram-notes_2026-12-13.md`.
 - Old site: https://landingstrip.wixsite.com/landingstriphome
 - The nearby airport is Martin State (KMTN), runway 15/33. The opening sequence lands on runway 15.
 
