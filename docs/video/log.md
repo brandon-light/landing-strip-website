@@ -66,3 +66,27 @@ Brandon asked for the 01 Squadron Patch on the eagle's jacket. Placed on the lef
 The site hero (`site/img/s-bar.jpg`) is not changed yet. Swap it for the patch version only when shot 8 is final, so the last video frame and the hero stay identical.
 
 Total spent so far: about $1.02. Balance: $32.46.
+
+### K2 in the logo style, facing forward (approved by Brandon in chat, quoted about $0.16 for two)
+
+Inputs: `keyframes/K2-c.jpg`, `frames/ref-eagle-icon.jpg`, `site/img/logo-mascot.png`; Nano Banana 3 Edit, 2k, thinking high.
+
+| File | Cost | Verdict |
+| --- | --- | --- |
+| K2-d.jpg | $0.105 | Goggles down with blue lenses, logo-style head and beak, facing forward along the cockpit. Closed canopy. |
+| K2-e.jpg | $0.156 | Same, with a friendlier smile. Closed canopy. |
+
+The pair cost $0.26 against the $0.16 quoted: thinking high and three references raised the price. Default thinking is used from here on. Both are superseded because of the open-cockpit rule below.
+
+### Open cockpit (Brandon, 13 Dec)
+
+The P-40 is flown with the canopy slid back: the eagle's head and shoulders are out in the air, as in `runway.jpg` and the logo. Added to the aircraft lock in `prompts.md` and to the checklist in `README.md`. Approved by Brandon in chat: fix the flight frame and redo K2.
+
+| File | Inputs | Cost | Verdict |
+| --- | --- | --- | --- |
+| frames/flight-open.jpg | `frames/upscaled/flight.jpg` + `frames/runway.jpg`, edit, 2k, default thinking | $0.072 | Use for shot 1. Canopy slid back, head and scarf out in the slipstream, everything else unchanged. |
+| keyframes/K2-f.jpg | `keyframes/K2-d.jpg` + `frames/ref-eagle-icon.jpg` + `frames/runway.jpg`, 2k, default thinking | $0.061 | Use for shot 2. Open cockpit with a small front windscreen, sky overhead, logo-style eagle with goggles down looking forward along the nose, scarf in the wind. Sky is bluer than shot 1, a few small numerals remain on the dials, the red spinner is hidden. |
+
+Total spent so far: $1.42. Balance: $32.06.
+
+Storyboard of the current frame for every shot: `docs/video/storyboard/` (also published as a private artifact).

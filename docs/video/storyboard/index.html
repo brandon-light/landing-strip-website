@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening sequence storyboard</title>
+<meta name="claude:search" content="A storyboard for a short opening film on a bar and grill website: a cartoon eagle pilot flies a shark-mouth P-40 at sunset, runs low on fuel, lands at dusk and refuels with food and a draft beer. Ten frames in shot order, each with its time on screen, the words shown over it and its status, plus a strip of thumbnails sized by duration and a toggle that previews the phone crop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF8F1,#0B1728);--ink:light-dark(#13294B,#F5EEDC);--soft:light-dark(#5a6478,#b9b2a2);
+--band:light-dark(#13294B,#13294B);--bandink:#F5EEDC;--tan:#C9A66B;--red:#C8202F;--gold:#E8B43A;
+--line:light-dark(#e6dfcf,#1f3350);--card:light-dark(#fff,#102240)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,32px)}
+header p{max-width:62ch;margin:14px 0 0;color:#d9d2c2}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:22px;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:17px}
+.facts b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1.1;color:var(--gold)}
+.strip{display:flex;gap:3px;margin-top:28px;height:clamp(64px,9vw,104px)}
+.strip a{position:relative;display:block;overflow:hidden;background:#000;text-decoration:none}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip span{position:absolute;left:4px;bottom:3px;font:600 13px "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+.strip a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px}
+button{font:600 16px "Barlow Condensed",sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--gold);background:transparent;color:var(--bandink);border-radius:2px;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#13294B}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tools small{color:#d9d2c2;font-size:14px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:clamp(28px,4vw,48px) clamp(20px,3vw,40px)}
+.shot{display:flex;flex-direction:column}
+.frame{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .bar{position:absolute;left:0;right:0;height:9%;background:#000}
+.frame .bar.t{top:0}.frame .bar.b{bottom:0}
+.frame .phone{position:absolute;top:0;bottom:0;left:50%;width:26%;transform:translateX(-50%);outline:2px solid var(--gold);box-shadow:0 0 0 999px rgba(11,23,40,.62);display:none}
+body.ph .frame .phone{display:block}
+.frame .num{position:absolute;top:12%;left:12px;font:400 22px Anton,Impact,sans-serif;color:#fff;text-shadow:0 1px 4px #000}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;flex-wrap:wrap}
+.meta h2{font-size:clamp(22px,2.6vw,28px)}
+.meta .t{font:800 18px "Barlow Condensed",sans-serif;color:var(--soft)}
+.shot p{margin:8px 0 0;max-width:68ch}
+.say{margin-top:10px;padding:10px 14px;border-left:3px solid var(--tan);background:var(--card);font:600 16px "Barlow Condensed",sans-serif}
+.say em{font-style:normal;color:var(--soft);font-weight:600}
+.st{display:inline-block;margin-top:10px;font:600 15px "Barlow Condensed",sans-serif;padding:2px 10px;border-radius:2px}
+.ok{background:#13294B;color:#F5EEDC}
+.fix{background:var(--red);color:#fff}
+.src{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
+.open{background:var(--band);color:var(--bandink)}
+.open ul{margin:16px 0 0;padding-left:20px;max-width:80ch}
+.open li{margin-top:8px}
+footer{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Opening sequence storyboard</h1>
+  <p>The Landing Strip Bar &amp; Grill home page opening. The eagle is out on an evening patrol, runs low on fuel, lands at dusk and refuels on food and a fresh draft beer, then raises his glass. These are the start frames each video clip will be made from, in order, cropped exactly as the page will show them.</p>
+  <div class="facts" id="facts"></div>
+  <div class="strip" id="strip" aria-label="All shots, sized by time on screen"></div>
+  <div class="tools">
+   <button id="ph" type="button" aria-pressed="false">Show phone crop</button>
+   <small>The gold box is what a 390px-wide phone keeps of each frame. Black bars are the film letterbox.</small>
+  </div>
+ </div>
+</header>
+
+<main class="band"><div class="wrap shots" id="shots"></div></main>
+
+<section class="band open">
+ <div class="wrap">
+  <h2>Before video generation</h2>
+  <ul id="open"></ul>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Frames are stills for review: motion, steam and the beer pour come from the video model. All words are added by the page on top of the video, never baked into it. Prices, hours and menu names are not shown here.</div></footer>
+
+<script>
+{
+const shots = [
+ {n:'1', id:'s1', name:'Evening patrol', sec:2.5, img:'img/01-flight.jpg', alt:'The eagle pilot in an open cockpit of the desert-tan shark-mouth P-40, flying left at sunset over a river', what:'Air-to-air beside the P-40 at sunset. The plane travels left, nose first; his scarf streams back in the open cockpit.', say:'Evening patrol · Over Middle River, Maryland', src:'frames/flight-open.jpg (open-cockpit edit of the brand guide frame)', ok:true},
+ {n:'2', id:'s2', name:'In the cockpit', sec:3.0, img:'img/02-cockpit.jpg', alt:'Over the eagle pilot’s shoulder in the open cockpit, looking forward along the nose at golden hour', what:'Over his shoulder in the open cockpit. Cloud rushes past, the plane banks right; the viewer is flying with him.', say:'', src:'keyframes/K2-f.jpg', ok:true},
+ {n:'3', id:'s3', name:'Low fuel', sec:2.5, img:'img/03-gauges.jpg', alt:'Close-up of a vintage instrument panel in warm light', what:'Instrument panel close-up, needles quivering and the altimeter unwinding.', say:'Low fuel · Tank: nearly empty. Pilot: hungry and thirsty. · Nearest refueling station: The Landing Strip Bar & Grill · Middle River, MD · Runway 15 · Turning inbound', src:'frames/upscaled/cockpit.jpg', ok:true},
+ {n:'4', id:'s4', name:'Final approach', sec:2.5, img:'img/04-approach.jpg', alt:'Pilot’s-eye view over the nose toward a lit runway at dusk', what:'Pilot’s-eye view down to the lit runway; the lights spread as he descends and flares.', say:'Final approach · Runway 15, then Cleared to land', src:'keyframes/K4-a.jpg', ok:true},
+ {n:'5', id:'s5', name:'Wheels down', sec:2.0, img:'img/05-runway.jpg', alt:'The P-40 stopped on a wet runway at dusk, the eagle giving a thumbs-up from the open cockpit', what:'He touches down and rolls out, traveling right; the clip ends on this frame.', say:'Wheels down', src:'frames/upscaled/runway.jpg (end frame)', ok:true},
+ {n:'6a', id:'s6a', name:'Refuel: crab dip', sec:0.7, img:'img/06a-crabdip.jpg', alt:'Crab dip in a skillet with pretzel bread', what:'Macro push-in, steam and bubbling cheese.', say:'Now refueling (fuel gauge climbs)', src:'frames/upscaled/f-crabdip.jpg', ok:true},
+ {n:'6b', id:'s6b', name:'Refuel: burger', sec:0.7, img:'img/06b-burger.jpg', alt:'A cheeseburger with chips on a board', what:'Macro push-in, a slow drip of sauce.', say:'Now refueling', src:'frames/upscaled/f-burger.jpg', ok:true},
+ {n:'6c', id:'s6c', name:'Refuel: ribs', sec:0.7, img:'img/06c-ribs.jpg', alt:'Glazed ribs with fries and slaw', what:'Macro push-in, glaze shining, a wisp of steam.', say:'Now refueling', src:'frames/upscaled/f-ribs.jpg', ok:true},
+ {n:'7', id:'s7', name:'Draft pour', sec:1.5, img:'img/07-pour.jpg', alt:'Golden lager pouring from a chrome draft tap into a pint glass', what:'The tap pours, the head rises to the rim.', say:'', src:'keyframes/K7-a.jpg', ok:true},
+ {n:'8', id:'s8', name:'Glasses up', sec:2.5, img:'img/08-toast.jpg', alt:'The eagle at the bar with a pint, wearing the squadron patch on his jacket', what:'He raises his pint toward camera and settles back; the clip starts and ends on this frame, which is also the home page hero.', say:'Wheels down, glasses up. · The Landing Strip · Bar & Grill · Middle River, MD', src:'frames/s-bar-patch.jpg', ok:false, note:'The sunglasses over his right eye need cleaning up (frame and lens pieces show where the lens is missing).'}
+];
+const total = shots.reduce((a,s)=>a+s.sec,0);
+const esc = t => String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.getElementById('facts').innerHTML = [
+ ['10','shots'],[total.toFixed(1)+'s','in the cut'],['18s','ceiling'],[shots.filter(s=>!s.ok).length,'frame to fix']
+].map(([b,l])=>'<div><b>'+esc(b)+'</b>'+esc(l)+'</div>').join('');
+
+document.getElementById('strip').innerHTML = shots.map(s=>
+ '<a href="#'+s.id+'" style="flex:'+s.sec+' 1 0" title="'+esc(s.n+' '+s.name+', '+s.sec+'s')+'"><img src="'+s.img+'" alt=""><span>'+esc(s.n)+'</span></a>').join('');
+
+document.getElementById('shots').innerHTML = shots.map(s=>
+ '<article class="shot" id="'+s.id+'">'+
+  '<div class="frame"><img src="'+s.img+'" alt="'+esc(s.alt)+'" loading="lazy"><div class="bar t"></div><div class="bar b"></div><div class="phone"></div><div class="num">'+esc(s.n)+'</div></div>'+
+  '<div class="meta"><h2>'+esc(s.name)+'</h2><span class="t">'+s.sec.toFixed(1)+'s</span></div>'+
+  '<p>'+esc(s.what)+'</p>'+
+  '<div class="say">'+(s.say?esc(s.say):'<em>No words over this shot</em>')+'</div>'+
+  '<span class="st '+(s.ok?'ok':'fix')+'">'+(s.ok?'Ready for a video draft':'Needs a fix: '+esc(s.note))+'</span>'+
+  '<span class="src">'+esc(s.src)+'</span>'+
+ '</article>').join('');
+
+const open = [
+ 'Shot 8: clean up the sunglasses over his right eye before it becomes the start and end frame (and the home page hero).',
+ 'Shots 6a, 6b, 6c and 8 are 3:2 pictures; the frames above show the 16:9 crop the video will use. Check nothing important is cut.',
+ 'Phone crop: the gold box shows the subject on a 390px screen. Where the eagle or the dish falls outside it, the page sets a different focus point for that shot.',
+ 'Video drafts: Seedance 2.5 at 480p, sound off. Quote and a yes from Brandon before anything runs.'
+];
+document.getElementById('open').innerHTML = open.map(t=>'<li>'+esc(t)+'</li>').join('');
+
+const b = document.getElementById('ph');
+b.addEventListener('click',()=>{const on=document.body.classList.toggle('ph');b.setAttribute('aria-pressed',on);b.textContent=on?'Hide phone crop':'Show phone crop';});
+}
+</script>
+</body>
+</html>

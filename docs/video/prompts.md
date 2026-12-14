@@ -20,7 +20,7 @@ Paste these into every video prompt.
 
 **Aircraft lock**
 
-> The aircraft is a WWII-era P-40 fighter in weathered desert-tan camouflage with a painted shark mouth, a red propeller spinner and white-star roundels. Keep its shape, paint and markings identical to the supplied frame. It is a peaceful flight: no gunfire, no smoke, no damage.
+> The aircraft is a WWII-era P-40 fighter in weathered desert-tan camouflage with a painted shark mouth, a red propeller spinner and white-star roundels. The cockpit is open: the canopy is slid all the way back, so the eagle's head and shoulders are out in the open air above the cockpit rim, behind a small front windscreen, as in `runway.jpg` and the logo. Never show glass or a canopy frame over or around his head. Keep its shape, paint and markings identical to the supplied frame. It is a peaceful flight: no gunfire, no smoke, no damage.
 
 **Avoid** (negative prompt)
 
