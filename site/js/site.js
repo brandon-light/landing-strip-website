@@ -18,7 +18,9 @@ function paintHours() {
   const get = (t) => (parts.find((p) => p.type === t) || {}).value || '';
   const h = Number(get('hour')) % 24, m = Number(get('minute')), wd = get('weekday').slice(0, 3).toLowerCase();
   const now = h + m / 60, c = S.barCloses, o = S.opens && S.opens[wd] != null ? S.opens[wd] : S.barOpens;
-  const open = c > o ? (now >= o && now < c) : (now >= o || now < c);
+  let open = c > o ? (now >= o && now < c) : (now >= o || now < c);
+  const shut = closureOn(dayStart());
+  if (shut && (shut.from == null || now >= shut.from)) open = false;
   const word = open ? 'OPEN NOW' : 'CLOSED';
   hoursEl.textContent = '';
   word.split('').forEach((ch, i) => { const t = document.createElement('span'); t.className = 'fl'; t.style.animationDelay = (0.2 + i * 0.03) + 's'; t.style.color = open ? '#E8B43A' : '#F5EEDC'; if (ch === ' ') t.style.background = '#111'; t.textContent = ch === ' ' ? '' : ch; hoursEl.appendChild(t); });
@@ -29,7 +31,6 @@ function paintHours() {
 const G = 'linear-gradient(#333 0 48%,#000 48% 52%,#222 52%)', GOLD = 'linear-gradient(#F2C552 0 48%,#8a6a12 48% 52%,#E0AC2E 52%)', RED = 'linear-gradient(#DA3443 0 48%,#7d0f1a 48% 52%,#C8202F 52%)';
 const pad = (s, n) => (s + ' '.repeat(n)).slice(0, n);
 const gateName = (g) => String(g).split(' ').map((w) => (w.length <= 2 ? w : w.charAt(0) + w.slice(1).toLowerCase())).join(' ');
-const today = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][new Date().getDay()];
 function drawBoard(el, rows) {
   el.textContent = '';
   let prev = null;
@@ -59,6 +60,8 @@ function upcoming(events) {
     let d;
     if (e.date) { d = ymd(e.date); if (!d || d < today || d - today > 21 * 864e5) return; }
     else { const want = DAYS.indexOf(String(e.day).slice(0, 3).toLowerCase()); if (want < 0) return; d = new Date(today); d.setDate(today.getDate() + ((want - today.getDay() + 7) % 7)); }
+    const shut = closureOn(d);
+    if (shut && (shut.from == null || (hourOf(e.time) != null && hourOf(e.time) >= shut.from))) return;
     out.push(Object.assign({}, e, { day: DAYS[d.getDay()].toUpperCase(), when: (d.getMonth() + 1) + '/' + d.getDate(), today: +d === +today, _t: +d, _i: i }));
   });
   return out.sort((a, b) => a._t - b._t || a._i - b._i);
@@ -81,7 +84,10 @@ function setupBoards() {
 /* ---------- content from site/data: staff edit those files, never the HTML ---------- */
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ymd = (str) => { const p = String(str || '').split('-').map(Number); return p.length === 3 ? new Date(p[0], p[1] - 1, p[2]) : null; };
-const dayStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+/* today's date in Maryland, so every visitor sees the same day roll over */
+const dayStart = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()); const g = (t) => Number((p.find((x) => x.type === t) || {}).value); return new Date(g('year'), g('month') - 1, g('day')); };
+const hourOf = (t) => { const m = String(t || '').match(/^(\d{1,2})(?::(\d{2}))?\s*(A|P)/i); if (!m) return null; let h = Number(m[1]) % 12; if (m[3].toUpperCase() === 'P') h += 12; return h + (Number(m[2] || 0) / 60); };
+const closureOn = (d) => ((DATA.settings && DATA.settings.closures) || []).find((c) => { const x = ymd(c.date); return x && +x === +d; });
 const LINE = 'border-bottom: 1px solid rgba(19,41,75,.4)';
 const flaps = (txt, size) => '<span style="display: flex; gap: 3px">' + String(txt).split('').map((ch) => '<span class="fl" style="' + (size ? 'width: 40px; height: 60px; font-size: 44px; ' : '') + 'color: #E8B43A">' + esc(ch) + '</span>').join('') + '</span>';
 
@@ -152,15 +158,18 @@ function renderTonight() {
   const el = $('[data-tonight]'), E = DATA.events || [];
   if (!el || !E.length) return;
   const names = { SUN: 'Sunday', MON: 'Monday', TUE: 'Tuesday', WED: 'Wednesday', THU: 'Thursday', FRI: 'Friday', SAT: 'Saturday' };
-  const t = new Date().getDay(), U = upcoming(E);
+  const t = dayStart().getDay(), U = upcoming(E);
   if (!U.length) return;
   const first = U[0], rows = U.filter((r) => r._t === first._t);
+  const shutToday = closureOn(dayStart());
   const label = (first.today ? 'Tonight · ' : 'Next up · ') + names[first.day] + ' ' + first.when;
   const deal = (DATA.deals || []).find((r) => r.day.toUpperCase() === DAYS[t].toUpperCase());
-  el.innerHTML = '<span class="st" style="font-size: 15px; color: #8A1C28">' + esc(label) + '</span>' +
+  el.innerHTML = (shutToday ? '<span class="st" style="font-size: 15px; color: #C8202F">Today</span><span class="d" style="font-size: 26px; margin-bottom: 14px">' + esc(shutToday.note) + '</span>' : '') + '<span class="st" style="font-size: 15px; color: #8A1C28">' + esc(label) + '</span>' +
     rows.map((r) => '<h3 class="h" style="font-size: 40px; margin-top: 6px">' + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span class="m">' + esc(r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
-    '<span class="st" style="font-size: 15px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span>' +
-    '<span class="d" style="font-size: 28px">' + esc(deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for 1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : 'Brunch from 10 AM')) + '</span>' +
+    (function () {
+      const txt = deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for 1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : '');
+      return txt ? '<span class="st" style="font-size: 15px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span><span class="d" style="font-size: 28px">' + esc(txt) + '</span>' : '';
+    }()) +
     '<a class="b r" href="happenings.html" style="align-self: flex-start; margin-top: auto">See the board</a>';
 }
 
