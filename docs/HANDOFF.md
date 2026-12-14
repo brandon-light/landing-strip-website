@@ -121,7 +121,8 @@ Brandon said the restyle had sanitized the site. What came back, home page first
   runway 15 in asphalt grey.
 - Sections rise in on scroll (off under reduced motion).
 
-Still to do: carry the same treatment to the menu, events, kids and private-parties pages
-(the shop hero already has it). `site/_mock-supply.html` is a local comparison page for the
+Inner pages (menu, events, kids, private parties, shop) end on a shared runway close,
+"Cleared to land", with the address, Call, Get directions and Hours. Events has a
+black-and-white hero and the stencilled Flight schedule; Private Parties has a grey info band. `site/_mock-supply.html` is a local comparison page for the
 Supply Co. background and is git-ignored. Stock originals are in `assets-src/stock/` (ignored);
 archive masters are in `assets-src/archive/loc/`.

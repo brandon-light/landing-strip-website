@@ -376,7 +376,7 @@ function intro() {
 }
 // sections arrive as they scroll into view; everything stays visible without this
 if (!reduced && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target._kids.forEach((k) => k.classList.add('in')); io.unobserve(e.target); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target._kids.forEach((k) => k.classList.add('in')); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
   $$('main section').slice(1).forEach((sec) => {
     const box = sec.classList.contains('w') ? sec : ($(':scope > .w', sec) || sec);
     sec._kids = Array.from(box.children).filter((k) => getComputedStyle(k).position !== 'absolute');

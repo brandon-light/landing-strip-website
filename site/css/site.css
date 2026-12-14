@@ -154,3 +154,11 @@ main:focus{outline:none;box-shadow:none}
 .hist .hist-lead{grid-row:1/3;aspect-ratio:5/4;object-position:50% 30%}
 .hist-cr{margin-top:14px;font-size:15px;max-width:720px}
 @media(max-width:720px){.hist{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.hist img,.hist .hist-lead{grid-row:auto;aspect-ratio:4/3;height:auto!important}}
+/* the runway close on inner pages */
+.fin-s{padding:clamp(40px,5vw,64px) 0 clamp(56px,7vw,96px)}
+.fin-row{display:flex;flex-wrap:wrap;align-items:center;gap:24px clamp(32px,6vw,96px);margin-top:clamp(28px,4vw,52px)}
+.fin-s .fin-no{flex:none;margin:0;font-size:clamp(132px,18vw,264px);text-align:left}
+.fin-tx{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px}
+@media(max-width:720px){.fin-s .fin-no{width:100%;text-align:center}}
+/* private parties hero on phones: the photo sits above the words, not behind them */
+@media(max-width:720px){.pp-hero{display:block!important;min-height:0!important;background:#1c0e07}.pp-hero .pp-img{position:relative!important;width:100%!important;height:auto!important;aspect-ratio:4/3;object-position:70% 50%}.pp-scrim{display:none}.pp-hero .pp-in{padding-top:32px!important}}
