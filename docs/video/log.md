@@ -90,3 +90,9 @@ The P-40 is flown with the canopy slid back: the eagle's head and shoulders are 
 Total spent so far: $1.42. Balance: $32.06.
 
 Storyboard of the current frame for every shot: `docs/video/storyboard/` (also published as a private artifact).
+
+### Hero eagle references
+
+Brandon sent the "Profile icon, upgraded" portraits from brand guide page 28. Found in the PDF as transparent images and saved as `frames/ref-eagle-ace.png` (1128x1146, the Ace: goggles up on the cap, open smile, scarf) and `frames/ref-eagle-wink.png` (1115x1138, the Wink). They are the target look for the eagle, and the Wink shows how his wink is drawn, which answers the broken sunglasses in shot 8.
+
+Storyboard published as a private artifact: https://claude.ai/artifact/Gi1PTbw12xDLSvC7DpuSGb. Phone-crop check: in shot 2 the eagle sits outside the 390px crop, so that shot needs its focus point moved right when it goes into the page.
