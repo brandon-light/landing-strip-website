@@ -35,3 +35,11 @@ Model `google/nano-banana-3/edit`, `aspect_ratio` 16:9, `resolution` 2k (output 
 `frames/ref-draft-pour.jpg` is a draft-tap photo found inside the brand guide PDF (1024x1536), used as the pour reference for K7.
 
 Total spent this round: about $0.83. Balance after: $32.65 available.
+
+### K2 redo (approved by Brandon in chat, quoted about $0.07)
+
+| File | References | Cost | Verdict |
+| --- | --- | --- | --- |
+| K2-b.jpg | `frames/flight.jpg`, `frames/s-bar.jpg` | $0.059 | The eagle is now on model: cartoon mascot with ink outlines, yellow beak, smile, cap and goggles, sheepskin collar, flag patch, white cartoon gloves. Still off: blue afternoon light rather than golden hour (shot 1 is sunset gold), invented lettering on the panel placards and numerals on the dials, the red spinner hidden behind the propeller blur, and a busy canopy frame across the view ahead. |
+
+Total spent so far: about $0.89.
