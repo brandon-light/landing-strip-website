@@ -44,7 +44,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .blist b.td{background:#C8202F;color:#fff}
 .blist span{font:800 24px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase}
 .blist small{display:block;font:400 13px/1.4 "B612 Mono",monospace;color:#E8B43A;text-transform:none}
-@media(max-width:720px){[data-board],.bh{display:none!important}.blist{display:block}
+@media(max-width:720px){
 .hero>img.c{right:0!important;width:100%!important;height:58%!important;bottom:auto!important;object-position:72% 30%!important}
 .hero>img:not(.c){display:none!important}
 .hero>div:nth-of-type(1){background:linear-gradient(180deg,rgba(11,23,40,0) 28%,#0B1728 56%)!important}
@@ -85,3 +85,9 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .tiles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1000px){.tiles4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.tiles4{grid-template-columns:minmax(0,1fr)}}
+
+.fbox{container-type:inline-size}
+.fboard{display:grid;grid-template-columns:repeat(42,minmax(0,27px));justify-content:center;gap:8px 2px}
+.fboard .fl{width:100%;height:min(42px,3.7cqi);font-size:min(30px,2.6cqi)}
+.bh.fboard{gap:0 2px}
+@media(max-width:900px){[data-board],.bh{display:none!important}.blist{display:block}}

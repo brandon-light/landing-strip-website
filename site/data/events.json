@@ -54,5 +54,25 @@
   "family": true,
   "home": false,
   "say": "Sunday, NFL game day at 1"
+ },
+ {
+  "date": "2026-12-14",
+  "day": "MON",
+  "flight": "PAINT NIGHT",
+  "time": "6:00P",
+  "gate": "HANGAR",
+  "type": "games",
+  "home": true,
+  "say": "Paint Night at 6, register with the bar"
+ },
+ {
+  "date": "2026-12-31",
+  "day": "THU",
+  "flight": "NEW YEAR'S EVE",
+  "time": "TBD",
+  "gate": "DJ RON",
+  "type": "music",
+  "home": true,
+  "say": "New Year's Eve party with DJ Ron"
  }
 ]

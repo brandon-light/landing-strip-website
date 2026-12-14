@@ -39,21 +39,33 @@ function drawBoard(el, rows) {
     t.textContent = ch === ' ' ? '' : ch; el.appendChild(t);
   });
   rows.forEach((r, i) => {
-    if (prev && prev !== r.day) { const s = document.createElement('span'); s.style.cssText = 'grid-column:1 / -1;height:2px;background:#5a5a5a;margin:7px 0'; el.appendChild(s); }
-    const same = prev === r.day, isToday = r.day === today, b = i * 0.12;
-    run(same ? '   ' : r.day, b, isToday ? '#fff' : '#13294B', isToday ? RED : GOLD); run(' ', b, '#fff');
-    run(pad(r.flight, 19) + ' ', b + 0.08, '#F5EEDC'); run(pad(r.time, 5) + ' ', b + 0.4, '#E8B43A'); run(pad(r.gate, 8), b + 0.5, '#C9A66B');
-    prev = r.day;
+    if (prev && prev !== r.when) { const s = document.createElement('span'); s.style.cssText = 'grid-column:1 / -1;height:2px;background:#5a5a5a;margin:7px 0'; el.appendChild(s); }
+    const same = prev === r.when, b = i * 0.12;
+    run(same ? '   ' : r.day, b, r.today ? '#fff' : '#13294B', r.today ? RED : GOLD); run(' ', b, '#fff');
+    run(pad(same ? '' : r.when, 5) + ' ', b + 0.04, '#E8B43A');
+    run(pad(r.flight, 17) + ' ', b + 0.08, '#F5EEDC'); run(pad(r.time, 5) + ' ', b + 0.4, '#E8B43A'); run(pad(r.gate, 8), b + 0.5, '#C9A66B');
+    prev = r.when;
   });
-  el.setAttribute('aria-label', 'This week: ' + rows.map((r) => r.say).join('. ') + '.');
+  el.setAttribute('aria-label', 'Flight schedule: ' + rows.map((r) => r.when + ', ' + r.say).join('. ') + '.');
   let list = el.parentElement.querySelector('.blist');
   if (!list) { list = document.createElement('div'); list.className = 'blist'; list.setAttribute('aria-hidden', 'true'); el.parentElement.appendChild(list); }
   list.textContent = '';
-  rows.forEach((r) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), sm = document.createElement('small'); b.textContent = r.day; if (r.day === today) b.className = 'td'; s.textContent = r.flight.replace('$1 WINGS', '+ $1 WINGS'); sm.textContent = r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate); s.appendChild(sm); d.appendChild(b); d.appendChild(s); list.appendChild(d); });
+  rows.forEach((r) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), sm = document.createElement('small'); b.textContent = r.day; if (r.today) b.className = 'td'; s.textContent = r.flight.replace('$1 WINGS', '+ $1 WINGS'); sm.textContent = r.when + ' · ' + r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate); s.appendChild(sm); d.appendChild(b); d.appendChild(s); list.appendChild(d); });
+}
+/* each recurring night on its next date, plus dated one-offs in the next three weeks, in date order */
+function upcoming(events) {
+  const today = dayStart(), out = [];
+  events.forEach((e, i) => {
+    let d;
+    if (e.date) { d = ymd(e.date); if (!d || d < today || d - today > 21 * 864e5) return; }
+    else { const want = DAYS.indexOf(String(e.day).slice(0, 3).toLowerCase()); if (want < 0) return; d = new Date(today); d.setDate(today.getDate() + ((want - today.getDay() + 7) % 7)); }
+    out.push(Object.assign({}, e, { day: DAYS[d.getDay()].toUpperCase(), when: (d.getMonth() + 1) + '/' + d.getDate(), today: +d === +today, _t: +d, _i: i }));
+  });
+  return out.sort((a, b) => a._t - b._t || a._i - b._i);
 }
 function setupBoards() {
   $$('[data-board]').forEach((el) => {
-    el._rows = (DATA.events || []).filter((r) => el.dataset.board !== 'home' || r.home);
+    el._rows = upcoming((DATA.events || []).filter((r) => el.dataset.board !== 'home' || r.home));
     drawBoard(el, el._rows);
     if (el.dataset.ready) return;
     el.dataset.ready = '1';
@@ -140,10 +152,10 @@ function renderTonight() {
   const el = $('[data-tonight]'), E = DATA.events || [];
   if (!el || !E.length) return;
   const names = { SUN: 'Sunday', MON: 'Monday', TUE: 'Tuesday', WED: 'Wednesday', THU: 'Thursday', FRI: 'Friday', SAT: 'Saturday' };
-  const t = new Date().getDay();
-  let day = null, label = '';
-  for (let k = 0; k < 7 && !day; k++) { const d = DAYS[(t + k) % 7].toUpperCase(); if (E.some((r) => r.day === d)) { day = d; label = k === 0 ? 'Tonight · ' + names[d] : 'Next up · ' + names[d]; } }
-  const rows = E.filter((r) => r.day === day);
+  const t = new Date().getDay(), U = upcoming(E);
+  if (!U.length) return;
+  const first = U[0], rows = U.filter((r) => r._t === first._t);
+  const label = (first.today ? 'Tonight · ' : 'Next up · ') + names[first.day] + ' ' + first.when;
   const deal = (DATA.deals || []).find((r) => r.day.toUpperCase() === DAYS[t].toUpperCase());
   el.innerHTML = '<span class="st" style="font-size: 15px; color: #8A1C28">' + esc(label) + '</span>' +
     rows.map((r) => '<h3 class="h" style="font-size: 40px; margin-top: 6px">' + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span class="m">' + esc(r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
