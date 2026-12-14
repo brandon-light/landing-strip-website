@@ -161,3 +161,11 @@ Total spent so far: $2.51. Balance: $30.97.
 Site images now use new file names so no cache serves the old ones: `f-crabdip-baguette.jpg`, `f-smashburger.jpg`, `f-crabcakes-hd.jpg`, and `s-bar-hd.jpg` (from the Topaz upscale) for the bar header on the menu.
 
 Total spent so far: about $2.57.
+
+### Eagle crab dip picture fixed (Brandon, 13 Dec)
+
+| File | Input | Cost | Verdict |
+| --- | --- | --- | --- |
+| frames/s-crabdip-baguette.jpg | `site/img/s-crabdip.jpg` (brand guide) + `frames/ref-eagle-ace.png`, Nano Banana 3 Edit, 2:3, 2k | about $0.06 | Pretzels gone; baguette slices, carrot and celery sticks; he scoops with a baguette slice. Eyes fixed: both look the same way, at the scoop, instead of one staring ahead (the googly look). Shirt lettering intact. On the home page as `site/img/s-crabdip-baguette.jpg`. |
+
+Total spent so far: $2.63. Balance: $30.85.

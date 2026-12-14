@@ -34,4 +34,4 @@ Seasonal cocktails and holiday dates. The section shows on the home, menu and Ha
 
 ## For the developer
 
-After editing data files, run `python3 tools/sync-site-data.py` to refresh the fallback copy inside each page.
+After editing data files, run `python3 tools/sync-site-data.py` to refresh the fallback copy inside each page. After changing `css/site.css` or `js/site.js`, bump the `?v=` date on their links in every page so browsers fetch the new file. When an image changes, give it a new file name rather than overwriting the old one.
