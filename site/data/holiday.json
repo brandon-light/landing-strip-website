@@ -1,0 +1,52 @@
+{
+ "title": "Holidays at the Strip",
+ "until": "2026-12-31",
+ "source": "Christmas Cocktails and December posts on the bar's Instagram, December 2026",
+ "cocktails": [
+  {
+   "name": "The Grinch Margarita",
+   "description": "Tequila, triple sec, sour mix and Midori with a Tajín rim."
+  },
+  {
+   "name": "Rudolf Spritz",
+   "description": "A festive blend of Aperol, champagne, cranberry and orange."
+  },
+  {
+   "name": "Christmas Cookie Martini",
+   "description": "Vanilla vodka, Irish cream, amaretto and cookie flavor."
+  },
+  {
+   "name": "Holiday Bubbly",
+   "description": "Champagne with a hint of holiday cheer."
+  }
+ ],
+ "photo": "img/x-holiday-drinks.jpg",
+ "photo_alt": "A Rudolf Spritz and a glass of Holiday Bubbly among holiday ornaments",
+ "dates": [
+  {
+   "date": "2026-12-14",
+   "label": "Mon 14 Dec",
+   "what": "Paint Night, 6 PM. Register with the bar."
+  },
+  {
+   "date": "2026-12-24",
+   "label": "Thu 24 Dec",
+   "what": "Christmas Eve: closing at 6 PM."
+  },
+  {
+   "date": "2026-12-25",
+   "label": "Fri 25 Dec",
+   "what": "Merry Christmas: closed all day."
+  },
+  {
+   "date": "2026-12-31",
+   "label": "Thu 31 Dec",
+   "what": "New Year's Eve party with DJ Ron."
+  },
+  {
+   "date": "2026-12-24",
+   "label": "To 24 Dec",
+   "what": "Gift card sale: a $50 card for $40, a $100 card for $80."
+  }
+ ]
+}

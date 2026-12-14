@@ -1,20 +1,39 @@
-[
- {
-  "name": "Bella Parmesan",
-  "price": 17,
-  "featured": true,
-  "photo": "img/f-parm.jpg"
- },
- {
-  "name": "Crabby Mac",
-  "price": 25
- },
- {
-  "name": "Crabby Pizza",
-  "price": 24
- },
- {
-  "name": "Loaded Cowboy Tots",
-  "price": 12
- }
-]
+{
+ "week_of": "2026-12-10",
+ "source": "Chef Specials post on Instagram, 10 December 2026",
+ "note": "New every Thursday. Replace the items each week; the section hides itself 9 days after week_of if nobody updates it.",
+ "items": [
+  {
+   "name": "The Hot Popper",
+   "price": "$17",
+   "description": "Crispy, golden-fried egg rolls stuffed with cream cheese, melted cheddar and pepper jack, smoky bacon and fresh jalapeños, with house-made chipotle ranch.",
+   "featured": true
+  },
+  {
+   "name": "Cheesesteak Quesadilla",
+   "price": "$15",
+   "description": "A grilled flour tortilla stuffed with tender shaved ribeye, caramelized onions, roasted peppers and melted mozzarella, with chipotle sour cream."
+  },
+  {
+   "name": "Cajun Kissed Salmon",
+   "price": "$18",
+   "description": "Blackened salmon, Cajun remoulade, crispy coleslaw and fresh tomato on a toasted brioche bun, with potato chips."
+  },
+  {
+   "name": "Steakhouse Penne Pasta",
+   "price": "$26",
+   "description": "Grilled steak over penne in a rich, creamy tomato vodka sauce with mushrooms, Parmesan, fresh herbs and garlic bread."
+  },
+  {
+   "name": "Coastal Citrus Cod",
+   "price": "$22",
+   "description": "Pan-seared Atlantic cod and sautéed spinach with a lemon butter caper sauce and steamed vegetables."
+  },
+  {
+   "name": "Honey Garlic Surf & Turf",
+   "price": "$26",
+   "description": "Golden-fried chicken and crispy shrimp in a sweet honey garlic glaze over jasmine rice with steamed broccoli."
+  }
+ ],
+ "dessert": "Chocolate lava cake, funnel fries, beignets, white chocolate brownie, NY cheesecake and peanut butter explosion."
+}

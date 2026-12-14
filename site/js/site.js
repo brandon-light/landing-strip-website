@@ -10,11 +10,14 @@ const hb = $('.hb'), nv = $('.nv');
 if (hb && nv) hb.addEventListener('click', () => { const o = nv.classList.toggle('open'); hb.setAttribute('aria-expanded', o ? 'true' : 'false'); });
 
 /* ---------- open / closed, from the hours in settings ---------- */
-const hoursEl = $('[data-open]');
-if (hoursEl && DATA.settings) {
-  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
-  const h = Number(parts.find((p) => p.type === 'hour').value) % 24, m = Number(parts.find((p) => p.type === 'minute').value);
-  const now = h + m / 60, o = DATA.settings.barOpens, c = DATA.settings.barCloses;
+const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+function paintHours() {
+  const hoursEl = $('[data-open]'), S = DATA.settings;
+  if (!hoursEl || !S) return;
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+  const get = (t) => (parts.find((p) => p.type === t) || {}).value || '';
+  const h = Number(get('hour')) % 24, m = Number(get('minute')), wd = get('weekday').slice(0, 3).toLowerCase();
+  const now = h + m / 60, c = S.barCloses, o = S.opens && S.opens[wd] != null ? S.opens[wd] : S.barOpens;
   const open = c > o ? (now >= o && now < c) : (now >= o || now < c);
   const word = open ? 'OPEN NOW' : 'CLOSED';
   hoursEl.textContent = '';
@@ -25,6 +28,7 @@ if (hoursEl && DATA.settings) {
 /* ---------- split-flap departures board ---------- */
 const G = 'linear-gradient(#333 0 48%,#000 48% 52%,#222 52%)', GOLD = 'linear-gradient(#F2C552 0 48%,#8a6a12 48% 52%,#E0AC2E 52%)', RED = 'linear-gradient(#DA3443 0 48%,#7d0f1a 48% 52%,#C8202F 52%)';
 const pad = (s, n) => (s + ' '.repeat(n)).slice(0, n);
+const gateName = (g) => String(g).split(' ').map((w) => (w.length <= 2 ? w : w.charAt(0) + w.slice(1).toLowerCase())).join(' ');
 const today = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][new Date().getDay()];
 function drawBoard(el, rows) {
   el.textContent = '';
@@ -45,19 +49,127 @@ function drawBoard(el, rows) {
   let list = el.parentElement.querySelector('.blist');
   if (!list) { list = document.createElement('div'); list.className = 'blist'; list.setAttribute('aria-hidden', 'true'); el.parentElement.appendChild(list); }
   list.textContent = '';
-  rows.forEach((r) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), sm = document.createElement('small'); b.textContent = r.day; if (r.day === today) b.className = 'td'; s.textContent = r.flight.replace('$1 WINGS', '+ $1 WINGS'); sm.textContent = r.time.replace('P', ' PM') + ' · ' + r.gate.charAt(0) + r.gate.slice(1).toLowerCase(); s.appendChild(sm); d.appendChild(b); d.appendChild(s); list.appendChild(d); });
+  rows.forEach((r) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), sm = document.createElement('small'); b.textContent = r.day; if (r.day === today) b.className = 'td'; s.textContent = r.flight.replace('$1 WINGS', '+ $1 WINGS'); sm.textContent = r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate); s.appendChild(sm); d.appendChild(b); d.appendChild(s); list.appendChild(d); });
 }
-$$('[data-board]').forEach((el) => {
-  const all = (DATA.events || []).filter((r) => el.dataset.board !== 'home' || r.home);
-  drawBoard(el, all);
-  const wrap = el.closest('section');
-  const btns = $$('[data-filter]', wrap);
-  btns.forEach((b) => b.addEventListener('click', () => {
-    const f = b.dataset.filter;
-    btns.forEach((x) => { const on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.style.background = on ? '#13294B' : 'transparent'; x.style.color = on ? '#F5EEDC' : '#13294B'; });
-    drawBoard(el, all.filter((r) => f === 'all' || r.type === f || (f === 'family' && r.family)));
-  }));
-});
+function setupBoards() {
+  $$('[data-board]').forEach((el) => {
+    el._rows = (DATA.events || []).filter((r) => el.dataset.board !== 'home' || r.home);
+    drawBoard(el, el._rows);
+    if (el.dataset.ready) return;
+    el.dataset.ready = '1';
+    const btns = $$('[data-filter]', el.closest('section'));
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      btns.forEach((x) => { const on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.style.background = on ? '#13294B' : 'transparent'; x.style.color = on ? '#F5EEDC' : '#13294B'; });
+      drawBoard(el, el._rows.filter((r) => f === 'all' || r.type === f || (f === 'family' && r.family)));
+    }));
+  });
+}
+
+/* ---------- content from site/data: staff edit those files, never the HTML ---------- */
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ymd = (str) => { const p = String(str || '').split('-').map(Number); return p.length === 3 ? new Date(p[0], p[1] - 1, p[2]) : null; };
+const dayStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const LINE = 'border-bottom: 1px solid rgba(19,41,75,.4)';
+const flaps = (txt, size) => '<span style="display: flex; gap: 3px">' + String(txt).split('').map((ch) => '<span class="fl" style="' + (size ? 'width: 40px; height: 60px; font-size: 44px; ' : '') + 'color: #E8B43A">' + esc(ch) + '</span>').join('') + '</span>';
+
+function renderMenu() {
+  const M = DATA.menu;
+  if (!M) return;
+  $$('[data-menu]').forEach((el) => {
+    const rows = M[el.dataset.menu] || [];
+    el.innerHTML = rows.map((r) => r.heading
+      ? '<div style="grid-column: 1 / -1; padding: 30px 0 6px"><h3 class="st" style="font-size: 20px; color: #8A1C28">' + esc(r.heading) + '</h3>' + (r.note ? '<p style="font-size: 16px; margin-top: 6px">' + esc(r.note) + '</p>' : '') + '</div>'
+      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 27px">' + esc(r.name) + '</h3><span class="h" style="font-size: 27px; color: #C8202F; text-align: right">' + esc(r.price) + '</span></div>' + (r.description ? '<p style="font-size: 16px">' + esc(r.description) + '</p>' : '') + '</div>').join('');
+  });
+  $$('[data-menu-note]').forEach((el) => { const t = M[el.dataset.menuNote + '_note']; if (t) el.textContent = t; });
+}
+
+function findItem(name) {
+  const M = DATA.menu || {};
+  for (const k of Object.keys(M)) if (Array.isArray(M[k])) { const hit = M[k].find((r) => r.name === name); if (hit) return hit; }
+  return null;
+}
+function renderPrices() { $$('[data-price-of]').forEach((el) => { const it = findItem(el.dataset.priceOf); if (it) el.textContent = it.price; }); }
+
+function renderSpecials() {
+  const S = DATA.specials;
+  if (!S) return;
+  const start = ymd(S.week_of), stale = !start || dayStart() - start > 9 * 864e5;
+  const items = S.items || [], feat = items.find((i) => i.featured) || items[0], rest = items.filter((i) => i !== feat);
+  const phone = (DATA.settings && DATA.settings.phone) || '';
+  $$('[data-specials="week"]').forEach((el) => {
+    el.textContent = stale ? 'New specials land every Thursday' : 'Week of ' + start.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + ' · new every Thursday';
+  });
+  $$('[data-specials="list"]').forEach((el) => {
+    const home = el.dataset.size === 'home';
+    if (stale) { el.innerHTML = '<p style="padding: 14px 0">This week’s specials are on their way. Call ' + esc(phone) + ' to hear them.</p>'; return; }
+    el.innerHTML = rest.map((r, i) => home
+      ? '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(19,41,75,.4)' + (i === rest.length - 1 ? '; ' + LINE : '') + '"><span class="d" style="font-size: 26px">' + esc(r.name) + '</span><span class="h" style="font-size: 28px; color: #C8202F">' + esc(r.price) + '</span></div>'
+      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 30px">' + esc(r.name) + '</h3><span class="h" style="font-size: 32px; color: #C8202F">' + esc(r.price) + '</span></div><p style="font-size: 16px">' + esc(r.description) + '</p></div>').join('');
+  });
+  $$('[data-specials="feature"]').forEach((el) => {
+    if (stale || !feat) { el.innerHTML = ''; return; }
+    const pic = feat.photo
+      ? '<div style="height: 330px; margin-top: -48px; border: 10px solid #fff; box-shadow: 0 16px 28px rgba(19,41,75,.3); transform: rotate(-2deg)"><img class="c" src="' + esc(feat.photo) + '" alt="' + esc(feat.name) + '"></div>'
+      : '<span class="st sp" style="align-self: flex-start; margin-top: 44px; font-size: 19px; color: #C8202F">Featured special</span>';
+    el.innerHTML = pic + '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 16px"><h3 class="h" style="font-size: clamp(40px, 4.4vw, 52px)">' + esc(feat.name) + '</h3><span class="h" style="font-size: 60px; color: #C8202F">' + esc(feat.price) + '</span></div><p style="font-size: 18px">' + esc(feat.description) + '</p>';
+  });
+  $$('[data-specials="dessert"]').forEach((el) => { el.textContent = stale || !S.dessert ? '' : 'Dessert: ' + S.dessert; });
+}
+
+function renderDeals() {
+  const D = DATA.deals;
+  if (!Array.isArray(D)) return;
+  $$('[data-deals]').forEach((el) => {
+    const home = el.dataset.deals === 'home';
+    el.innerHTML = D.map((r, i) => home
+      ? '<div style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid #2A4270' + (i === D.length - 1 ? '; border-bottom: 1px solid #2A4270' : '') + '"><span class="st" style="flex: 0 0 56px; font-size: 18px; color: #C9A66B">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 28px">' + esc(r.item) + (r.extra ? ' <span class="m" style="text-transform: none; font-weight: 400; color: #C9A66B">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</div>'
+      : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="st" style="font-size: 15px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(r.price) + '</div>').join('');
+  });
+}
+
+function renderTonight() {
+  const el = $('[data-tonight]'), E = DATA.events || [];
+  if (!el || !E.length) return;
+  const names = { SUN: 'Sunday', MON: 'Monday', TUE: 'Tuesday', WED: 'Wednesday', THU: 'Thursday', FRI: 'Friday', SAT: 'Saturday' };
+  const t = new Date().getDay();
+  let day = null, label = '';
+  for (let k = 0; k < 7 && !day; k++) { const d = DAYS[(t + k) % 7].toUpperCase(); if (E.some((r) => r.day === d)) { day = d; label = k === 0 ? 'Tonight · ' + names[d] : 'Next up · ' + names[d]; } }
+  const rows = E.filter((r) => r.day === day);
+  const deal = (DATA.deals || []).find((r) => r.day.toUpperCase() === DAYS[t].toUpperCase());
+  el.innerHTML = '<span class="st" style="font-size: 15px; color: #8A1C28">' + esc(label) + '</span>' +
+    rows.map((r) => '<h3 class="h" style="font-size: 40px; margin-top: 6px">' + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span class="m">' + esc(r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
+    '<span class="st" style="font-size: 15px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span>' +
+    '<span class="d" style="font-size: 28px">' + esc(deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for 1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : 'Brunch from 10 AM')) + '</span>' +
+    '<a class="b r" href="happenings.html" style="align-self: flex-start; margin-top: auto">See the board</a>';
+}
+
+function renderHoliday() {
+  const H = DATA.holiday;
+  $$('[data-holiday]').forEach((el) => {
+    const until = H && ymd(H.until);
+    if (!H || !until || dayStart() > until) { el.hidden = true; return; }
+    el.hidden = false;
+    const today = dayStart();
+    const dates = (H.dates || []).filter((d) => { const x = ymd(d.date); return x && x >= today; });
+    const drinks = (H.cocktails || []).map((c) => '<div style="padding: 14px 0; border-bottom: 1px solid #2A4270"><h4 class="d" style="font-size: 27px">' + esc(c.name) + '</h4><p style="font-size: 16px; color: #E9DFC6">' + esc(c.description) + '</p></div>').join('');
+    if (el.dataset.holiday === 'cocktails') { el.innerHTML = '<h3 class="st" style="grid-column: 1 / -1; font-size: 18px; color: #C9A66B; margin-bottom: 4px">Holiday cocktails, through ' + esc(until.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })) + '</h3>' + drinks; return; }
+    const slot = $('[data-holiday-body]', el);
+    if (!slot) return;
+    slot.innerHTML =
+      '<div style="flex: 1.2 1 340px; min-width: 0"><span class="s" style="font-size: 46px; color: #E8B43A">Christmas cocktails</span><div>' + drinks + '</div></div>' +
+      (dates.length ? '<div style="flex: 1 1 280px; min-width: 0"><span class="s" style="font-size: 46px; color: #E8B43A">On the calendar</span><div>' + dates.map((d) => '<div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2A4270"><span class="st" style="flex: 0 0 92px; font-size: 15px; color: #C9A66B; padding-top: 4px">' + esc(d.label) + '</span><span style="font-size: 17px">' + esc(d.what) + '</span></div>').join('') + '</div></div>' : '');
+    const img = $('[data-holiday-photo]', el);
+    if (img && H.photo) { img.src = H.photo; img.alt = H.photo_alt || ''; }
+  });
+}
+
+function renderContent() { paintHours(); setupBoards(); renderMenu(); renderPrices(); renderSpecials(); renderDeals(); renderTonight(); renderHoliday(); }
+renderContent();
+const FILES = ['settings', 'events', 'deals', 'specials', 'menu', 'holiday'];
+Promise.all(FILES.map((k) => fetch('data/' + k + '.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+  .then((res) => { let got = false; res.forEach((d, i) => { if (d) { DATA[FILES[i]] = d; got = true; } }); if (got) renderContent(); });
 
 /* ---------- shop: preview / live switch and cart ---------- */
 const shop = $('[data-shop]');
