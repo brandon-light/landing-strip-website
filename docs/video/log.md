@@ -43,3 +43,11 @@ Total spent this round: about $0.83. Balance after: $32.65 available.
 | K2-b.jpg | `frames/flight.jpg`, `frames/s-bar.jpg` | $0.059 | The eagle is now on model: cartoon mascot with ink outlines, yellow beak, smile, cap and goggles, sheepskin collar, flag patch, white cartoon gloves. Still off: blue afternoon light rather than golden hour (shot 1 is sunset gold), invented lettering on the panel placards and numerals on the dials, the red spinner hidden behind the propeller blur, and a busy canopy frame across the view ahead. |
 
 Total spent so far: about $0.89.
+
+### K2-b edit (approved by Brandon in chat, quoted about $0.07)
+
+| File | Input | Cost | Verdict |
+| --- | --- | --- | --- |
+| K2-c.jpg | `keyframes/K2-b.jpg`, edited | about $0.05 | Use this one for shot 2. Golden-hour light across sky, river, canopy, cap and collar; the main dials are plain. A few tiny labels remain at the bottom edge of the panel, mostly under the letterbox. The eagle is unchanged from K2-b. The right-hand sky is still a little cool. |
+
+Total spent so far: about $0.94. Balance: $32.54.
