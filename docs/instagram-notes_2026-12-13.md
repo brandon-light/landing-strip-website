@@ -23,7 +23,7 @@ Brandon says the crab dip is served with homemade pita chips; the printed menu s
 
 ## Hours
 
-Bio: "OPEN 7 days a week, 11am-2am. Sunday's open at 10 am for Brunch." The site assumes 11 AM to 2 AM daily, and its rules say brunch is an occasional event, not a permanent menu. The posts show a Sunday "Sip and Shop Brunch" menu. Confirm whether Sunday brunch is now weekly.
+Bio: "OPEN 7 days a week, 11am-2am. Sunday's open at 10 am for Brunch." The site assumes 11 AM to 2 AM daily, and its rules say brunch is an occasional event, not a permanent menu. The posts show a Sunday "Sip and Shop Brunch" menu. Brandon confirmed on 13 December: brunch is every Sunday at 10 AM. `CLAUDE.md` is updated; the site's hours and pages still need it.
 
 ## The weekly rhythm (from recurring posts)
 

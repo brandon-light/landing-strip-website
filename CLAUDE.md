@@ -31,7 +31,7 @@ Then open http://localhost:8000. To replay the opening sequence, use "Replay the
 - Guest photos from Yelp are reference only and never go on the site.
 - The home page lands on the eagle at the bar with a beer, never the building exterior.
 - The shop is "Eagle Squadron Supply Co." and stays in preview mode: no cart, no payments.
-- No permanent brunch menu. Brunch is an occasional special event.
+- Brunch is every Sunday from 10 AM (Brandon, 13 December 2026). It replaces the earlier rule that brunch was only an occasional event.
 
 ## Design system
 
