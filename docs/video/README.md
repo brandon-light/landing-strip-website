@@ -10,6 +10,8 @@ The eagle is out flying at sunset. He is hungry and thirsty and the tank is near
 
 Generate each clip at 5 seconds, 16:9, 1080p, 24 fps, no audio. The cut uses 1.5 to 3 seconds of each.
 
+Sound and the radio script (approved 13 December) are in `sound.md`: the clips stay silent, and one mixed audio track plays when the visitor taps Sound on. The radio lines also appear on screen as captions.
+
 | # | Shot | What we see | Source frame | In the cut |
 | --- | --- | --- | --- | --- |
 | 1 | Evening patrol | Air-to-air: the P-40 flying nose-first at sunset, eagle in the cockpit | `site/img/flight.jpg` | 2.5s |

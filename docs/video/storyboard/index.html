@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opening sequence storyboard</title>
-<meta name="claude:search" content="A storyboard for a short opening film on a bar and grill website: a cartoon eagle pilot flies a shark-mouth P-40 at sunset, runs low on fuel, lands at dusk and refuels with food and a draft beer. Ten frames in shot order, each with its time on screen, the words shown over it and its status, plus a strip of thumbnails sized by duration and a toggle that previews the phone crop.">
+<meta name="claude:search" content="A storyboard for a short opening film on a bar and grill website: a cartoon eagle pilot flies a shark-mouth P-40 at sunset, runs low on fuel, radios the tower, lands at dusk and refuels with food and a draft beer. Ten frames in shot order, each with its time on screen, the captions and radio lines over it and its status, plus a strip of thumbnails sized by duration and a toggle that previews the phone crop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -51,7 +51,9 @@ body.ph .frame .phone{display:block}
 .shot p{margin:8px 0 0;max-width:68ch}
 .say{margin-top:10px;padding:10px 14px;border-left:3px solid var(--tan);background:var(--card);font:600 16px "Barlow Condensed",sans-serif}
 .say em{font-style:normal;color:var(--soft);font-weight:600}
-.st{display:inline-block;margin-top:10px;font:600 15px/1.35 "Barlow Condensed",sans-serif;padding:7px 12px;border-radius:2px}
+.say.radio{border-left-color:var(--gold);margin-top:6px;font-weight:500;font-family:Barlow,sans-serif}
+.say.radio b{font-family:"Barlow Condensed",sans-serif;font-weight:800;margin-right:4px}
+.st{display:inline-block;align-self:flex-start;margin-top:10px;font:600 15px/1.35 "Barlow Condensed",sans-serif;padding:7px 12px;border-radius:2px}
 .ok{background:#13294B;color:#F5EEDC}
 .fix{background:var(--red);color:#fff}
 .src{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
@@ -78,7 +80,7 @@ footer{font-size:14px;color:var(--soft)}
   <div class="strip" id="strip" aria-label="All shots, sized by time on screen"></div>
   <div class="tools">
    <button id="ph" type="button" aria-pressed="false">Show phone crop</button>
-   <small>The gold box is what a 390px-wide phone keeps of each frame. Black bars are the film letterbox.</small>
+   <small>The gold box is what a 390px-wide phone keeps of each frame. Black bars are the film letterbox. Gold-edged lines are the radio exchange, spoken with sound on and shown as captions.</small>
   </div>
  </div>
 </header>
@@ -108,16 +110,16 @@ footer{font-size:14px;color:var(--soft)}
 <script>
 {
 const shots = [
- {n:'1', id:'s1', name:'Evening patrol', sec:2.5, img:'img/01-flight.jpg', alt:'The eagle pilot in an open cockpit of the desert-tan shark-mouth P-40, flying left at sunset over a river', what:'Air-to-air beside the P-40 at sunset. The plane travels left, nose first; his scarf streams back in the open cockpit.', say:'Evening patrol · Over Middle River, Maryland', src:'frames/flight-open.jpg (open-cockpit edit of the brand guide frame)', ok:true},
- {n:'2', id:'s2', name:'In the cockpit', sec:3.0, img:'img/02-cockpit.jpg', alt:'Over the eagle pilot’s shoulder in the open cockpit, looking forward along the nose at golden hour', what:'Over his shoulder in the open cockpit. Cloud rushes past, the plane banks right; the viewer is flying with him.', say:'', src:'keyframes/K2-f.jpg', ok:false, note:'He is drawn like the round logo (goggles down, beak closed), not the Ace (goggles up, open smile). Decide which look he flies in.'},
- {n:'3', id:'s3', name:'Low fuel', sec:2.5, img:'img/03-gauges.jpg', alt:'Close-up of a vintage instrument panel in warm light', what:'Instrument panel close-up, needles quivering and the altimeter unwinding.', say:'Low fuel · Tank: nearly empty. Pilot: hungry and thirsty. · Nearest refueling station: The Landing Strip Bar & Grill · Middle River, MD · Runway 15 · Turning inbound', src:'frames/upscaled/cockpit.jpg', ok:true},
- {n:'4', id:'s4', name:'Final approach', sec:2.5, img:'img/04-approach.jpg', alt:'Pilot’s-eye view over the nose toward a lit runway at dusk', what:'Pilot’s-eye view down to the lit runway; the lights spread as he descends and flares.', say:'Final approach · Runway 15, then Cleared to land', src:'keyframes/K4-a.jpg', ok:true},
+ {n:'1', id:'s1', name:'Evening patrol', sec:2.5, img:'img/01-flight.jpg', alt:'The eagle pilot in an open cockpit of the desert-tan shark-mouth P-40, flying left at sunset over a river', what:'Air-to-air beside the P-40 at sunset. The plane travels left, nose first; his scarf streams back in the open cockpit.', say:'Evening patrol · Over Middle River, Maryland', radio:[['Tower','Eagle One, Tower. Check your fuel, you\u2019re running low.']], src:'frames/flight-open.jpg (open-cockpit edit of the brand guide frame)', ok:true},
+ {n:'2', id:'s2', name:'In the cockpit', sec:3.0, img:'img/02-cockpit.jpg', alt:'Over the eagle pilot’s shoulder in the open cockpit, looking forward along the nose at golden hour', what:'Over his shoulder in the open cockpit. Cloud rushes past, the plane banks right; the viewer is flying with him.', say:'', radio:[['Eagle','Copy, Tower. Tank\u2019s near empty and I\u2019m hungry. Nearest refueling station?']], src:'keyframes/K2-f.jpg', ok:false, note:'He is drawn like the round logo (goggles down, beak closed), not the Ace (goggles up, open smile). Decide which look he flies in.'},
+ {n:'3', id:'s3', name:'Low fuel', sec:2.5, img:'img/03-gauges.jpg', alt:'Close-up of a vintage instrument panel in warm light', what:'Instrument panel close-up, needles quivering and the altimeter unwinding.', say:'Low fuel (the warning lamp)', radio:[['Tower','The Landing Strip Bar & Grill. Turn inbound, runway one-five.']], src:'frames/upscaled/cockpit.jpg', ok:true},
+ {n:'4', id:'s4', name:'Final approach', sec:2.5, img:'img/04-approach.jpg', alt:'Pilot’s-eye view over the nose toward a lit runway at dusk', what:'Pilot’s-eye view down to the lit runway; the lights spread as he descends and flares.', say:'Final approach · Runway 15, then Cleared to land', radio:[['Eagle','Wheels down in thirty. Over and out.']], src:'keyframes/K4-a.jpg', ok:true},
  {n:'5', id:'s5', name:'Wheels down', sec:2.0, img:'img/05-runway.jpg', alt:'The P-40 stopped on a wet runway at dusk, the eagle giving a thumbs-up from the open cockpit', what:'He touches down and rolls out, traveling right; the clip ends on this frame.', say:'Wheels down', src:'frames/upscaled/runway.jpg (end frame)', ok:true},
  {n:'6a', id:'s6a', name:'Refuel: crab dip', sec:0.7, img:'img/06a-crabdip.jpg', alt:'Crab dip in a skillet with pretzel bread', what:'Macro push-in, steam and bubbling cheese.', say:'Now refueling (fuel gauge climbs)', src:'frames/upscaled/f-crabdip.jpg', ok:true},
  {n:'6b', id:'s6b', name:'Refuel: burger', sec:0.7, img:'img/06b-burger.jpg', alt:'A cheeseburger with chips on a board', what:'Macro push-in, a slow drip of sauce.', say:'Now refueling', src:'frames/upscaled/f-burger.jpg', ok:true},
  {n:'6c', id:'s6c', name:'Refuel: ribs', sec:0.7, img:'img/06c-ribs.jpg', alt:'Glazed ribs with fries and slaw', what:'Macro push-in, glaze shining, a wisp of steam.', say:'Now refueling', src:'frames/upscaled/f-ribs.jpg', ok:true},
  {n:'7', id:'s7', name:'Draft pour', sec:1.5, img:'img/07-pour.jpg', alt:'Golden lager pouring from a chrome draft tap into a pint glass', what:'The tap pours, the head rises to the rim.', say:'', src:'keyframes/K7-a.jpg', ok:true},
- {n:'8', id:'s8', name:'Glasses up', sec:2.5, img:'img/08-toast.jpg', alt:'The eagle at the bar with a pint, wearing the squadron patch on his jacket', what:'He raises his pint toward camera and settles back; the clip starts and ends on this frame, which is also the home page hero.', say:'Wheels down, glasses up. · The Landing Strip · Bar & Grill · Middle River, MD', src:'frames/s-bar-patch.jpg', ok:false, note:'Redraw his face as the Wink: goggles up on the cap, one eye closed, no sunglasses (the current glasses break over his right eye).'}
+ {n:'8', id:'s8', name:'Glasses up', sec:2.5, img:'img/08-toast.jpg', alt:'The eagle at the bar with a pint, wearing the squadron patch on his jacket', what:'He raises his pint toward camera and settles back; the clip starts and ends on this frame, which is also the home page hero.', say:'Wheels down, glasses up. · The Landing Strip · Bar & Grill · Middle River, MD', radio:[['Eagle','Wheels down, glasses up.']], src:'frames/s-bar-patch.jpg', ok:false, note:'Redraw his face as the Wink: goggles up on the cap, one eye closed, no sunglasses (the current glasses break over his right eye).'}
 ];
 const total = shots.reduce((a,s)=>a+s.sec,0);
 const esc = t => String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -134,7 +136,8 @@ document.getElementById('shots').innerHTML = shots.map(s=>
   '<div class="frame"><img src="'+s.img+'" alt="'+esc(s.alt)+'" loading="lazy"><div class="bar t"></div><div class="bar b"></div><div class="phone"></div><div class="num">'+esc(s.n)+'</div></div>'+
   '<div class="meta"><h2>'+esc(s.name)+'</h2><span class="t">'+s.sec.toFixed(1)+'s</span></div>'+
   '<p>'+esc(s.what)+'</p>'+
-  '<div class="say">'+(s.say?esc(s.say):'<em>No words over this shot</em>')+'</div>'+
+  '<div class="say">'+(s.say?esc(s.say):'<em>No place caption</em>')+'</div>'+
+  (s.radio?s.radio.map(([w,l])=>'<div class="say radio"><b>'+esc(w)+'</b> \u201c'+esc(l)+'\u201d</div>').join(''):'')+
   '<span class="st '+(s.ok?'ok':'fix')+'">'+(s.ok?'Ready for a video draft':'Needs a fix: '+esc(s.note))+'</span>'+
   '<span class="src">'+esc(s.src)+'</span>'+
  '</article>').join('');
@@ -144,7 +147,8 @@ const open = [
  'Shot 2: choose the flying look, the round logo with goggles down or the Ace with goggles up, and match shot 1 to it.',
  'Shots 6a, 6b, 6c and 8 are 3:2 pictures; the frames above show the 16:9 crop the video will use. Check nothing important is cut.',
  'Phone crop: the gold box shows the subject on a 390px screen. Where the eagle or the dish falls outside it, the page sets a different focus point for that shot.',
- 'Video drafts: Seedance 2.5 at 480p, sound off. Quote and a yes from Brandon before anything runs.'
+ 'Video drafts: Seedance 2.5 at 480p, sound off. Quote and a yes from Brandon before anything runs.',
+ 'Sound: radio voices and effects matched to the cut come after the drafts are approved (plan in docs/video/sound.md, under $1). Words on screen carry the story with sound off.'
 ];
 document.getElementById('open').innerHTML = open.map(t=>'<li>'+esc(t)+'</li>').join('');
 
