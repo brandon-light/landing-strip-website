@@ -40,11 +40,12 @@ Then open http://localhost:8000. To replay the opening sequence, use "Replay the
 ## Design system
 
 - Logos: 02 Modern Mascot is primary. 01 Squadron Patch for badges and merch. 05 Aviator Wings for the Officers' Club and special awards.
-- Type (changed 14 December 2026): Anton for headlines (`.h`), Barlow Condensed for subheads and labels (`.d`, `.st`), Barlow for body. Yellowtail and Stardos Stencil are no longer loaded; Brandon found the cursive lead-ins machine-made. B612 Mono is used only inside the opening sequence.
+- Type (changed 14 December 2026): Anton for headlines (`.h`), Barlow Condensed for subheads (`.d`), Barlow for body, and Stardos Stencil for markings (`.st`): room names, day labels, the Supply Co. name. Brandon removed the cursive lead-ins as machine-made, then asked for the stencil back. Yellowtail is not loaded. B612 Mono is used only inside the opening sequence.
 - Color: Flight Navy `#13294B`, Tiger Desert Tan `#C9A66B`, Shark Red `#C8202F`, Wing Gold `#E8B43A`, Runway Cream `#F5EEDC`. Page base is warm white `#FBF8F1`, dark is `#0B1728`.
 - The owner asked for more white and lightness and less saturation. Tan and cream are the secondary colors. The header is one slim row on cream.
 - No small label above a heading, no numbered waypoint plates between sections, and no cursive lead-in with a two-tone headline. One headline, one colour, two lines at most (Brandon, 14 December 2026).
 - No steel, leather, graph-paper or grain textures and no rivets. Surfaces are flat fields of cream, tan, navy or red, and real photographs (Brandon, 14 December 2026).
+- Keep the aviation character. After the clean-up Brandon said the site felt sanitized (14 December 2026). It comes from a few large, real things, not small decorations: photographs of real aircraft, stencil markings, the split-flap board, aviation wording in headlines ("refueling station", "fuel prices"), and runway 15/33, which is Martin State Airport's real runway.
 - Corners are 4px or less. Nothing at rest has a shadow.
 - Quality bar: it should look like a top agency built it, and stay easy to use on a phone.
 

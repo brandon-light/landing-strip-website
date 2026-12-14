@@ -5,3 +5,6 @@ dist/
 .DS_Store
 # Raw video downloads stay out of the repository; encoded clips go in site/video/
 docs/video/raw/
+# Full-size stock downloads stay out of the repository; the web-sized copy goes in site/img/
+assets-src/stock/
+site/_mock-*
