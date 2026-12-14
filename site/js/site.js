@@ -49,7 +49,7 @@ function drawBoard(el, rows) {
   });
   el.setAttribute('aria-label', 'Flight schedule: ' + rows.map((r) => r.when + ', ' + r.say).join('. ') + '.');
   let list = el.parentElement.querySelector('.blist');
-  if (!list) { list = document.createElement('div'); list.className = 'blist'; list.setAttribute('aria-hidden', 'true'); el.parentElement.appendChild(list); }
+  if (!list) { list = document.createElement('div'); list.className = 'blist'; el.parentElement.appendChild(list); }
   list.textContent = '';
   rows.forEach((r) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), sm = document.createElement('small'); b.textContent = r.day; if (r.today) b.className = 'td'; s.textContent = r.flight.replace('$1 WINGS', '+ $1 WINGS'); sm.textContent = r.when + ' · ' + r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate); s.appendChild(sm); d.appendChild(b); d.appendChild(s); list.appendChild(d); });
 }
@@ -198,21 +198,6 @@ renderContent();
 const FILES = ['settings', 'events', 'deals', 'specials', 'menu', 'holiday'];
 Promise.all(FILES.map((k) => fetch('data/' + k + '.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
   .then((res) => { let got = false; res.forEach((d, i) => { if (d) { DATA[FILES[i]] = d; got = true; } }); if (got) renderContent(); });
-
-/* ---------- shop: preview / live switch and cart ---------- */
-const shop = $('[data-shop]');
-if (shop) {
-  let live = DATA.settings && DATA.settings.shopMode === 'live', cart = 0;
-  const paint = () => {
-    $('[data-shop-banner]').textContent = live ? 'Live mode: cart and checkout are on' : 'Preview mode: browse now, buy at the merch wall. Online checkout coming soon.';
-    $('[data-cart]').textContent = 'Cargo hold: ' + cart;
-    $$('[data-mode]').forEach((b) => { const on = (b.dataset.mode === 'live') === live; b.style.background = on ? '#13294B' : 'transparent'; b.style.color = on ? '#F5EEDC' : '#13294B'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    $$('[data-cta]').forEach((b) => { b.textContent = live ? 'Add to cart' : 'Coming soon'; b.style.background = live ? '#C8202F' : '#E6DCC2'; b.style.color = live ? '#fff' : '#13294B'; });
-  };
-  $$('[data-mode]').forEach((b) => b.addEventListener('click', () => { live = b.dataset.mode === 'live'; paint(); }));
-  $$('[data-cta]').forEach((b) => b.addEventListener('click', () => { if (live) { cart += 1; paint(); } }));
-  paint();
-}
 
 /* ---------- junior pilots: salute the cadets ---------- */
 const cadets = $$('[data-cadet]');

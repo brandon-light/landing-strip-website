@@ -24,6 +24,9 @@ Then open http://localhost:8000. To replay the opening sequence, use "Replay the
 ## Brand rules that always apply
 
 - Family-friendly, always. The name has an adult double meaning, so nothing suggestive, ever.
+- Menu item names are printed exactly as on the bar's latest posted menu, for example "The Kick Ass Quesadilla" (Brandon, 14 December 2026). The family-friendly rule covers our own copy and imagery, not the bar's dish names.
+- Voice: a local Maryland pub with bar food and a middle-income crowd. Plain and friendly, never upscale.
+- The bar does not take regular table reservations. Guests call. Private parties and special events are booked directly with the bar (Brandon, 14 December 2026).
 - Always pair "The Landing Strip" with "Bar & Grill" and the plane.
 - Never invent prices, hours or facts. Use "Price TBD" where a price is unknown.
 - "Wheels down, glasses up" appears only next to bar or nightlife content.
