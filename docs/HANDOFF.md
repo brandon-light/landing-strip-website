@@ -107,3 +107,21 @@ Roughly in order of value:
 - The building exterior as the landing image. He finds it uninteresting.
 - A two-row header with a dark background. He wanted it slimmer and lighter.
 - Heavy saturated color throughout. He asked for more white.
+
+
+## Aviation and vintage pass of 14 December 2026 (after the restyle)
+
+Brandon said the restyle had sanitized the site. What came back, home page first:
+
+- Stencil type for sign-sized markings only (Supply Co., Flight schedule, room names).
+- Aviation wording: "Middle River's refueling station", "Fuel prices, all week".
+- A black-and-white layer in the last third of the home page: Supply Co. on a greyscale propeller
+  photo with the real tees, "Middle River built bombers" with three 1942 Library of Congress
+  photographs, "The plane on the roof" beside silver aircraft skin, and Hours & directions as
+  runway 15 in asphalt grey.
+- Sections rise in on scroll (off under reduced motion).
+
+Still to do: carry the same treatment to the menu, events, kids and private-parties pages
+(the shop hero already has it). `site/_mock-supply.html` is a local comparison page for the
+Supply Co. background and is git-ignored. Stock originals are in `assets-src/stock/` (ignored);
+archive masters are in `assets-src/archive/loc/`.

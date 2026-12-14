@@ -48,6 +48,7 @@ Then open http://localhost:8000. To replay the opening sequence, use "Replay the
 - Keep the aviation character. After the clean-up Brandon said the site felt sanitized (14 December 2026). It comes from a few large, real things, not small decorations: photographs of real aircraft, stencil markings, the split-flap board, aviation wording in headlines ("refueling station", "fuel prices"), and runway 15/33, which is Martin State Airport's real runway.
 - Vintage landmark feel (Brandon, 14 December 2026): the bar should look like it has been around. Part of each page goes black and white: real aircraft photographs in greyscale, grey fields, the runway in asphalt. Colour stays for food, the eagle and the apparel.
 - Supply Co. shows the real apparel (tees on hangers, people wearing them), never just the logo art.
+- Archive photographs come from the Library of Congress (public domain, 1942 Office of War Information photos of the Glenn L. Martin plant). Cropped masters and their catalogue records are in `assets-src/archive/loc/SOURCES.md`. A caption says what the picture shows and credits the Library of Congress; an archive or stock photo is never presented as the bar's own plane, room or people.
 - Corners are 4px or less. Nothing at rest has a shadow.
 - Quality bar: it should look like a top agency built it, and stay easy to use on a phone.
 

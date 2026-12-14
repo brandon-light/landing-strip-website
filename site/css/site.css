@@ -145,3 +145,12 @@ main:focus{outline:none;box-shadow:none}
 .stub::before{top:-11px}
 .stub::after{bottom:-11px}
 @media(max-width:1010px){.stub::before,.stub::after{top:-11px;bottom:auto}.stub::after{left:auto;right:-11px}}
+/* archive photographs, Library of Congress */
+.hist-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 56px;margin-bottom:clamp(32px,4vw,56px)}
+.hist-hd h2{flex:1 1 420px;min-width:0}
+.hist-hd p{flex:1 1 360px;min-width:0}
+.hist{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.hist img{width:100%;height:100%!important;min-height:0;object-fit:cover;border-radius:4px;display:block}
+.hist .hist-lead{grid-row:1/3;aspect-ratio:5/4;object-position:50% 30%}
+.hist-cr{margin-top:14px;font-size:15px;max-width:720px}
+@media(max-width:720px){.hist{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.hist img,.hist .hist-lead{grid-row:auto;aspect-ratio:4/3;height:auto!important}}
