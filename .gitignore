@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.next/
+.env*
+.DS_Store
+# Raw video downloads stay out of the repository; encoded clips go in site/video/
+docs/video/raw/
