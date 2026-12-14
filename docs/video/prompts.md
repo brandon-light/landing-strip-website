@@ -2,6 +2,8 @@
 
 Read `README.md` in this folder first. These prompts are written for image-to-video models. Each one describes motion and camera, because the source frame already carries the look. Adapt the wording to the model you pick: some want one flowing paragraph, some want a separate negative prompt, some ignore negatives entirely. In that case fold the "avoid" list into the main prompt as plain statements.
 
+Source frames: wherever a shot names a file in `site/img/`, start from the larger copy with the same name in `docs/video/frames/`.
+
 Settings for every clip unless a shot says otherwise: 5 seconds, 16:9, 1080p, 24 fps, audio off, one continuous shot.
 
 ## Shared blocks
