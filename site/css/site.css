@@ -109,13 +109,39 @@ a:hover{opacity:1}.b{transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .
 .intro .glow{display:none}
 main:focus{outline:none;box-shadow:none}
 /* aviation details, 14 Dec 2026: real aircraft skin, the runway, the ticket stub */
-.skin{background:#8E8A45 url(../img/supply-bg-a.webp) 0 35%/215% auto no-repeat;color:#0B1728}
-@media(max-width:720px){.skin{background-position:46% 3%;background-size:auto 230%}}
-.rwy{display:flex;align-items:center;gap:clamp(14px,3vw,48px);height:clamp(76px,9vw,132px);padding:0 clamp(14px,3vw,48px);background:#0B1728;color:#F5EEDC;overflow:hidden}
-.rwy .th{flex:none;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,.55vw,8px);width:clamp(34px,7vw,104px)}
-.rwy .th i{display:block;height:clamp(5px,.6vw,9px);background:#F5EEDC}
-.rwy b{flex:none;font:400 clamp(34px,5vw,72px)/1 Anton,sans-serif;letter-spacing:.02em}
-.rwy .cl{flex:1;height:clamp(4px,.5vw,7px);background:repeating-linear-gradient(90deg,#F5EEDC 0 56px,rgba(245,238,220,0) 56px 96px)}
 .stub{position:relative}
-.stub::before{content:"";position:absolute;left:-7px;top:0;bottom:0;width:14px;background:radial-gradient(circle,#FBF8F1 0 5px,rgba(251,248,241,0) 5.5px) 50% 4px/14px 26px repeat-y}
-@media(max-width:1010px){.stub::before{left:0;right:0;top:-7px;bottom:auto;width:auto;height:14px;background:radial-gradient(circle,#FBF8F1 0 5px,rgba(251,248,241,0) 5.5px) 4px 50%/26px 14px repeat-x}}
+.lb{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;line-height:1.1}
+/* Supply Co.: real aircraft photo behind, real apparel in front */
+.sup{position:relative;overflow:hidden}
+.sup-ph{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}
+.sup-in{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:40px 64px;padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px)}
+.sup-tx{flex:1 1 340px;min-width:0;max-width:480px;display:flex;flex-direction:column;gap:16px}
+.sup-gear{flex:1.3 1 440px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sup-gear img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:4px}
+.sup-gear .sup-worn{grid-column:1/-1;aspect-ratio:16/9;object-position:50% 28%}
+.sup-navy{background:#13294B;color:#F5EEDC}
+.sup-navy .sup-ph{transform:scaleX(-1);opacity:.5;mix-blend-mode:luminosity;object-position:50% 40%}
+.sup-silver{background:#B4B9BE;color:#0B1728}
+.sup-silver .sup-ph{object-position:20% 30%;transform:scale(1.9);transform-origin:10% 30%}
+/* the runway: threshold stripes and the painted number, seen on approach */
+.fin{background:#2A2C2F;color:#F4F2EC;padding:clamp(40px,5vw,72px) 0 clamp(48px,6vw,80px)}
+.fin-th{display:flex;justify-content:center;gap:clamp(40px,9vw,150px)}
+.fin-th span{display:flex;gap:clamp(8px,1.5vw,22px)}
+.fin-th i{display:block;width:clamp(9px,1.5vw,22px);height:clamp(64px,9vw,132px);background:#F4F2EC}
+.fin-no{text-align:center;font:400 clamp(150px,25vw,380px)/.86 Anton,sans-serif;letter-spacing:.02em;margin:clamp(20px,3vw,44px) 0 clamp(28px,4vw,60px)}
+.fin-cl{display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3vw,40px);margin-top:clamp(48px,6vw,88px)}
+.fin-cl i{display:block;width:clamp(8px,1vw,14px);height:clamp(40px,5vw,72px);background:#F4F2EC}
+/* arrival */
+.rvl{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rvl.in{opacity:1;transform:none}
+.rvl:not(.in) .fl{animation:none}
+/* black and white: charcoal #17191C, asphalt #2A2C2F, hangar grey #D6D5D0, paint white #F4F2EC */
+.sup-bw{background:#17191C;color:#F4F2EC}
+.sup-bw .sup-ph{transform:scaleX(-1);opacity:.58;object-position:50% 40%}
+.gry{background:#D6D5D0;color:#17191C;padding:clamp(72px,9vw,128px) 0}
+.bw{filter:grayscale(1) contrast(1.08)}
+/* ticket stub: two notches where the stub tears off */
+.stub::before,.stub::after{content:"";position:absolute;left:-11px;width:22px;height:22px;border-radius:50%;background:#FBF8F1}
+.stub::before{top:-11px}
+.stub::after{bottom:-11px}
+@media(max-width:1010px){.stub::before,.stub::after{top:-11px;bottom:auto}.stub::after{left:auto;right:-11px}}

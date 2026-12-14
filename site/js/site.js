@@ -151,8 +151,8 @@ function renderDeals() {
   $$('[data-deals]').forEach((el) => {
     const home = el.dataset.deals === 'home';
     el.innerHTML = D.map((r, i) => home
-      ? '<div class="dl"' + (i === D.length - 1 ? ' style="border-bottom: 1px solid #2A4270"' : '') + '><span class="st dl-d">' + esc(r.day) + '</span><span class="dl-t"><span class="d">' + esc(r.item) + '</span>' + (r.extra ? '<small>' + esc(r.extra) + '</small>' : '') + '</span>' + flaps(dealPrice(r.price), true) + '</div>'
-      : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="st" style="font-size: 15px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(dealPrice(r.price)) + '</div>').join('');
+      ? '<div class="dl"' + (i === D.length - 1 ? ' style="border-bottom: 1px solid #2A4270"' : '') + '><span class="lb dl-d">' + esc(r.day) + '</span><span class="dl-t"><span class="d">' + esc(r.item) + '</span>' + (r.extra ? '<small>' + esc(r.extra) + '</small>' : '') + '</span>' + flaps(dealPrice(r.price), true) + '</div>'
+      : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="lb" style="font-size: 15px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(dealPrice(r.price)) + '</div>').join('');
   });
 }
 
@@ -165,7 +165,7 @@ function renderTonight() {
   const first = U[0], rows = U.filter((r) => r._t === first._t);
   const shutToday = closureOn(dayStart());
     const deal = (DATA.deals || []).find((r) => r.day.toUpperCase() === DAYS[t].toUpperCase());
-  el.innerHTML = (shutToday ? '<span class="st" style="font-size: 15px; color: #C8202F">Today</span><span class="d" style="font-size: 26px; margin-bottom: 14px">' + esc(shutToday.note) + '</span>' : '') + rows.map((r, i) => '<h3 class="h" style="font-size: 40px' + (i ? '; margin-top: 10px' : '') + '">' + (i ? '' : (first.today ? 'Tonight: ' : 'Next: ')) + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span>' + esc((i ? '' : names[first.day] + ' ' + first.when + ' · ') + r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
+  el.innerHTML = (shutToday ? '<span class="lb" style="font-size: 15px; color: #C8202F">Today</span><span class="d" style="font-size: 26px; margin-bottom: 14px">' + esc(shutToday.note) + '</span>' : '') + rows.map((r, i) => '<h3 class="h" style="font-size: 40px' + (i ? '; margin-top: 10px' : '') + '">' + (i ? '' : (first.today ? 'Tonight: ' : 'Next: ')) + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span>' + esc((i ? '' : names[first.day] + ' ' + first.when + ' · ') + r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
     (function () {
       const txt = deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for 1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : '');
       return txt ? '<span class="d" style="font-size: 28px; margin-top: 22px">Today’s deal: ' + esc(txt) + '</span>' : '';
@@ -182,12 +182,12 @@ function renderHoliday() {
     const today = dayStart();
     const dates = (H.dates || []).filter((d) => { const x = ymd(d.date); return x && x >= today; });
     const drinks = (H.cocktails || []).map((c) => '<div style="padding: 14px 0; border-bottom: 1px solid #2A4270"><h4 class="d" style="font-size: 27px">' + esc(c.name) + '</h4><p style="font-size: 16px; color: #E9DFC6">' + esc(c.description) + '</p></div>').join('');
-    if (el.dataset.holiday === 'cocktails') { el.innerHTML = '<h3 class="st" style="grid-column: 1 / -1; font-size: 18px; color: #C9A66B; margin-bottom: 4px">Holiday cocktails, through ' + esc(until.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })) + '</h3>' + drinks; return; }
+    if (el.dataset.holiday === 'cocktails') { el.innerHTML = '<h3 class="lb" style="grid-column: 1 / -1; font-size: 18px; color: #C9A66B; margin-bottom: 4px">Holiday cocktails, through ' + esc(until.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })) + '</h3>' + drinks; return; }
     const slot = $('[data-holiday-body]', el);
     if (!slot) return;
     slot.innerHTML =
       '<div style="flex: 1.2 1 340px; min-width: 0"><h3 class="d" style="font-size: 30px; color: #E8B43A">Christmas cocktails</h3><div>' + drinks + '</div></div>' +
-      (dates.length ? '<div style="flex: 1 1 280px; min-width: 0"><h3 class="d" style="font-size: 30px; color: #E8B43A">On the calendar</h3><div>' + dates.map((d) => '<div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2A4270"><span class="st" style="flex: 0 0 92px; font-size: 15px; color: #C9A66B; padding-top: 4px">' + esc(d.label) + '</span><span style="font-size: 17px">' + esc(d.what) + '</span></div>').join('') + '</div></div>' : '');
+      (dates.length ? '<div style="flex: 1 1 280px; min-width: 0"><h3 class="d" style="font-size: 30px; color: #E8B43A">On the calendar</h3><div>' + dates.map((d) => '<div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2A4270"><span class="lb" style="flex: 0 0 92px; font-size: 15px; color: #C9A66B; padding-top: 4px">' + esc(d.label) + '</span><span style="font-size: 17px">' + esc(d.what) + '</span></div>').join('') + '</div></div>' : '');
     const img = $('[data-holiday-photo]', el);
     if (img && H.photo) { img.src = H.photo; img.alt = H.photo_alt || ''; }
   });
@@ -372,6 +372,16 @@ function intro() {
   Promise.race([ready, wait]).then(() => {
     if (document.visibilityState === 'visible') go();
     else document.addEventListener('visibilitychange', function vis() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', vis); go(); } });
+  });
+}
+// sections arrive as they scroll into view; everything stays visible without this
+if (!reduced && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target._kids.forEach((k) => k.classList.add('in')); io.unobserve(e.target); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  $$('main section').slice(1).forEach((sec) => {
+    const box = sec.classList.contains('w') ? sec : ($(':scope > .w', sec) || sec);
+    sec._kids = Array.from(box.children).filter((k) => getComputedStyle(k).position !== 'absolute');
+    sec._kids.forEach((k, i) => { k.classList.add('rvl'); k.style.transitionDelay = Math.min(i, 4) * 80 + 'ms'; });
+    io.observe(sec);
   });
 }
 if (document.body.dataset.page === 'home') {
