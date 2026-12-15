@@ -16,6 +16,7 @@ PAGES = {
     'kids.html': ['settings', 'events'],
     'shop.html': ['settings', 'events'],
     'private-parties.html': ['settings', 'events'],
+    'history.html': ['settings', 'events'],
 }
 data = {p.stem: json.loads(p.read_text()) for p in (SITE / 'data').glob('*.json')}
 pat = re.compile(r'(<script id="site-data" type="application/json">)(.*?)(</script>)', re.S)

@@ -4,34 +4,71 @@
   "name": "Taco Tuesday",
   "item": "Coronas",
   "extra": "$5 margaritas",
-  "price": "$3"
+  "price": "$3",
+  "photo": "img/d-corona.webp",
+  "fit": "cut",
+  "alt": "A bottle of Corona Extra",
+  "tonight": "Tacos, fajitas and quesadillas all day, with $3 Coronas and $5 margaritas.",
+  "tonight_photo": "",
+  "tonight_placeholder": "_mock-ph/tacos.webp",
+  "tonight_alt": "Tacos at the bar"
  },
  {
   "day": "Wed",
   "name": "Wing Wednesday",
   "item": "Wings, all day",
   "extra": "$3 seltzers & teas",
-  "price": "$1"
+  "price": "$1",
+  "photo": "",
+  "placeholder": "_mock-ph/wings.webp",
+  "fit": "wht",
+  "alt": "A buffalo wing",
+  "tonight": "$1 wings all day, and Greg’s trivia at 8 PM in the Hangar.",
+  "tonight_photo": "",
+  "tonight_placeholder": "_mock-ph/wings2.webp",
+  "tonight_alt": "A basket of wings"
  },
  {
   "day": "Thu",
   "name": "Thirsty Thursday",
   "item": "Drinks, all day",
   "extra": "2 for 1",
-  "price": "241"
+  "price": "241",
+  "photo": "",
+  "placeholder": "_mock-ph/drinks.webp",
+  "fit": "",
+  "alt": "Cocktails at the bar",
+  "tonight": "2 for 1 drinks all day, live music at 6 and DJ Ron upstairs at 9.",
+  "tonight_photo": "",
+  "tonight_placeholder": "_mock-ph/drinks.webp",
+  "tonight_alt": "Cocktails at the bar"
  },
  {
   "day": "Fri",
   "name": "Crab Cake Friday",
   "item": "Crab cake + 2 sides",
   "extra": "all day",
-  "price": "$20"
+  "price": "$20",
+  "photo": "img/f-crabcakes-hd.webp",
+  "fit": "",
+  "alt": "Broiled jumbo lump crab cakes with mashed potatoes and vegetables",
+  "tonight": "A crab cake and two sides for $20 all day, and live music at 7.",
+  "tonight_photo": "img/f-crabcakes-hd.webp",
+  "tonight_alt": "Broiled crab cakes with sides"
  },
  {
   "day": "Sun",
   "name": "Game day",
   "item": "Wings",
   "extra": "$12 domestic buckets",
-  "price": "$1"
+  "price": "$1",
+  "photo": "",
+  "placeholder": "_mock-ph/wings2.webp",
+  "fit": "",
+  "alt": "A basket of wings",
+  "tonight": "Brunch from 10 AM, then Game Day on every TV with $1 wings.",
+  "tonight_photo": "",
+  "tonight_placeholder": "_mock-ph/wings2.webp",
+  "tonight_alt": "A basket of wings"
  }
 ]

@@ -34,7 +34,7 @@ Then open http://localhost:8000. To replay the opening sequence, use "Replay the
 - The eagle is the host. He never covers the food.
 - Guest photos from Yelp are reference only and never go on the site.
 - The home page lands on the eagle at the bar with a beer, never the building exterior.
-- The shop is "The Landing Strip Supply Co." (renamed from Eagle Squadron Supply Co. by Brandon, 15 December 2026; the live pages still say the old name until the redesign is built) and stays in preview mode: no cart, no payments.
+- The shop is "The Landing Strip Supply Co." (renamed from Eagle Squadron Supply Co. by Brandon, 15 December 2026) and stays in preview mode: no cart, no payments.
 - Brunch is every Sunday from 10 AM (Brandon, 13 December 2026). It replaces the earlier rule that brunch was only an occasional event.
 
 ## Design system

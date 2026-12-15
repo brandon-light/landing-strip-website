@@ -11,7 +11,8 @@ Keep the punctuation exactly as it is: every quote mark, comma and bracket matte
 - `week_of`: the date the specials start, written `2026-12-10` (year, month, day).
 - `items`: one entry per dish, each with a `name`, a `price` (written as it should appear, like `$17`) and a `description`.
 - Put `"featured": true` on the dish to show large on the home page. Add `"photo": "img/your-photo.jpg"` only if there is a real photo of that dish in `site/img/`.
-- `dessert`: one line.
+- `dessert`: one line. Add `"dessert_photo": "img/your-photo.jpg"` when there is a real photo of the desserts.
+- `placeholder` and `dessert_placeholder` point at stand-in photos that show only on the developer's computer, never on the live site. Leave them or delete them.
 
 If nobody updates the file, the specials hide themselves nine days after `week_of` and the site says new specials are on their way, so an old week never sits on the home page.
 
@@ -22,7 +23,8 @@ Sections: `pf` starters and flatbreads, `ll` soups and salads, `hg` handhelds, `
 ## Weekly deals (`deals.json`) and the board (`events.json`)
 
 - A deal has a `day` (Tue, Wed and so on), a `name`, an `item`, an `extra` and a `price`. The price is shown on flip tiles, so keep it short (`$3`, `$20`, `241` for 2 for 1).
-- An event on the board has a `day` (WED, THU), a `flight` (the name, up to 19 letters), a `time` (like `7:00P`, or `10AM`), a `gate` (where, up to 8 letters), a `type` (music, games, game, food) and `home: true` to show it on the home page too.
+- On the home page each deal also has a `photo` for the Fuel prices sign (`fit`: `cut` for a cut-out on grey, `wht` for a photo on white, empty for a full photo), an `alt` describing the photo, a `tonight` sentence and a `tonight_photo` for the Tonight panel in the specials card. Without a photo the sign and the panel simply show the words.
+- An event on the board has a `day` (WED, THU), a `flight` (the name, up to 19 letters), a `time` (like `7:00P`, or `10AM`), a `gate` (where, up to 8 letters), a `type` (music, games, game, food) and `home: true` to show it on the Happenings page's short board. The home page's white board now shows every event for the next seven days, plus the holiday closures from `settings.json`.
 
 ## Hours (`settings.json`)
 
@@ -30,7 +32,7 @@ Sections: `pf` starters and flatbreads, `ll` soups and salads, `hg` handhelds, `
 
 ## Holidays (`holiday.json`)
 
-Seasonal cocktails and holiday dates. The section shows on the home, menu and Happenings pages until the `until` date, then hides itself. Each date drops off once it has passed.
+Seasonal cocktails and holiday dates. The section shows on the home, menu and Happenings pages until the `until` date, then hides itself. Each date drops off once it has passed. On the home page each cocktail shows its `photo` beside its name, with snow falling behind; `blurb` is the line under the heading. The dates are not repeated there because the board shows them.
 
 ## For the developer
 

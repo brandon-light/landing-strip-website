@@ -7,7 +7,9 @@
    "name": "The Hot Popper",
    "price": "$17",
    "description": "Crispy, golden-fried egg rolls stuffed with cream cheese, melted cheddar and pepper jack, smoky bacon and fresh jalapeños, with house-made chipotle ranch.",
-   "featured": true
+   "featured": true,
+   "photo": "",
+   "placeholder": "_mock-ph/poppers.webp"
   },
   {
    "name": "Cheesesteak Quesadilla",
@@ -35,5 +37,7 @@
    "description": "Golden-fried chicken and crispy shrimp in a sweet honey garlic glaze over jasmine rice with steamed broccoli."
   }
  ],
- "dessert": "Chocolate lava cake, funnel fries, beignets, white chocolate brownie, NY cheesecake and peanut butter explosion."
+ "dessert": "Chocolate lava cake, funnel fries, beignets, white chocolate brownie, NY cheesecake and peanut butter explosion.",
+ "dessert_photo": "",
+ "dessert_placeholder": "_mock-ph/lava.webp"
 }

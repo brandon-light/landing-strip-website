@@ -32,7 +32,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .nv{display:flex}
 .hb{display:none;width:48px;height:48px;border:2px solid #13294B;border-radius:3px;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .hb span{display:block;width:22px;height:2px;background:#13294B}
-@media(max-width:1020px){.hb{display:flex}.nv{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch!important;gap:0!important;background:#FBF8F1;padding:8px 24px 18px;border-bottom:3px solid #13294B}.nv.open{display:flex}.nv.open a:not(.b){display:block;padding:12px 0;font-size:24px;border-bottom:1px solid rgba(19,41,75,.2)}.nv .b{margin-top:14px;justify-content:center}}
+@media(max-width:1020px){.hb{display:flex}.nv{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch!important;gap:0!important;background:#FBF8F1;padding:8px 24px 18px;border-bottom:3px solid #13294B}.nv.open{display:flex}.nv.open a:not(.b){display:block;padding:12px 0;font-size:22px!important;border-bottom:1px solid rgba(19,41,75,.2)}.nv .b{margin-top:14px;justify-content:center}}
 .mb{display:none}
 @media(max-width:720px){.mb{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(5,minmax(0,1fr));background:#0B1728;border-top:2px solid #E8B43A}.mb a{min-height:56px;display:flex;align-items:center;justify-content:center;color:#F5EEDC;text-decoration:none}.mb .call{background:#C8202F;color:#fff}body{padding-bottom:58px}}
 .err{color:#C8202F;font-weight:600;font-size:15px}
@@ -49,7 +49,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .mw{min-height:1040px!important}.mi{width:100%!important;height:44%!important;top:auto!important;bottom:0!important}.ml{width:100%!important;box-sizing:border-box}
 .mg{background:linear-gradient(180deg,#0B1728 54%,rgba(11,23,40,0) 72%)!important}
 .sk{margin-top:70px}}
-@media(max-width:520px){.hd header>a{display:grid!important;grid-template-columns:auto auto;column-gap:10px!important;row-gap:2px!important;align-items:center}.hd header>a img{grid-row:1/3;width:52px!important}.hd .h{font-size:22px!important;line-height:1;align-self:end}.bg{font-size:12px!important;line-height:1;padding:0!important;align-self:start!important;letter-spacing:.1em;text-transform:uppercase}}
+
 .map iframe{filter:saturate(.75) sepia(.1)}
 .intro{position:fixed;inset:0;z-index:100;background:#000;color:#F5EEDC;overflow:hidden;transition:opacity .7s;--bh:11vh}
 .intro.out{opacity:0;pointer-events:none}
@@ -162,3 +162,208 @@ main:focus{outline:none;box-shadow:none}
 @media(max-width:720px){.fin-s .fin-no{width:100%;text-align:center}}
 /* private parties hero on phones: the photo sits above the words, not behind them */
 @media(max-width:720px){.pp-hero{display:block!important;min-height:0!important;background:#1c0e07}.pp-hero .pp-img{position:relative!important;width:100%!important;height:auto!important;aspect-ratio:4/3;object-position:70% 50%}.pp-scrim{display:none}.pp-hero .pp-in{padding-top:32px!important}}
+
+/* ---- Home redesign, 15 December 2026 (from mock-up v2): buttons, header, specials card, holiday drinks, fuel sign, white board, rooms, history, hangar ---- */
+:root{--paper:#F4F2EC;--card:#FBFAF6;--ink:#17191C;--muted:#45484C;--grey:#D6D5D0;--asphalt:#2A2C2F;--char:#17191C;--red:#C8202F;--red-d:#A91A27;--gold:#E8B43A;--navy:#13294B;--dark:#0B1728;--m:clamp(16px,2.6vw,40px);--in:clamp(10px,1.4vw,20px)}
+[data-page=home] .w{max-width:1520px;padding:0 var(--m)}
+.ins{margin-inline:var(--in);border-radius:3px;overflow:hidden}
+/* buttons: sentence case in the body face, one shape */
+.b{font:600 17px/1 Barlow,system-ui,sans-serif;letter-spacing:.005em;text-transform:none;min-height:52px;padding:0 24px;border-radius:2px;gap:10px;transition:background-color .2s,color .2s,transform .12s}
+.b.r:hover{background:var(--red-d);filter:none}
+.b.o{border:2px solid currentColor}
+.b.o:hover{background:#F5EEDC;color:var(--dark);border-color:#F5EEDC;filter:none}
+.b.k{background:var(--ink);color:var(--paper)}.b.k:hover{background:#000;filter:none}
+.b.ol{border:2px solid var(--ink);color:var(--ink)}.b.ol:hover{background:var(--ink);color:var(--paper);filter:none}
+.mk{position:absolute;right:10px;top:10px;z-index:3;background:#FFE58A;color:#17191C;font:600 13px/1 Barlow,sans-serif;padding:6px 8px;border-radius:2px}
+/* .mk tags a placeholder photo; site.js shows placeholders only on this computer (localhost), never on the live site */
+
+/* header, 15 Dec 2026: the full logo, the name with Bar & Grill under it; sticky on cream */
+.hd{position:sticky;top:0}
+.hd header{min-height:76px!important}
+.brand{display:flex!important;align-items:center;gap:14px!important;text-decoration:none;margin-right:auto}
+.brand img{width:70px!important;height:auto}
+.brand b{display:block;font-size:27px!important;line-height:.95}
+.brand-t>span{display:block;font:800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8202F;margin-top:5px}
+.hd .nv a:not(.b){font:600 17px/1 Barlow,system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.hd .nv a:not(.b):hover{text-decoration:underline}
+.hd .nv .b{min-height:46px!important;padding:0 18px!important}
+@media(max-width:520px){.brand img{width:54px!important}.brand b{font-size:21px!important}.brand-t>span{font-size:12px}}
+/* hero */
+[data-page=home] .hero h1{font-size:clamp(42px,6.3vw,96px)}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:14px;font-size:17px}
+.gr{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#F5EEDC}
+.gr b{font:400 30px/1 Anton,sans-serif}
+.gr svg{display:block}
+.gr u{text-decoration:none;border-bottom:1.5px solid rgba(245,238,220,.5)}
+.gr:hover u{border-color:#F5EEDC}
+.opn{display:inline-flex;align-items:center;gap:10px}
+.opn i{width:10px;height:10px;border-radius:50%;background:#3DBE6B;display:block;flex:none}
+.opn.cl i{background:#C8202F}
+
+/* chef specials: a white card floating over a real photograph of flight */
+.spx{position:relative;background:#D6D5D0;padding:0 0 clamp(40px,5vw,80px)}
+.spx-bg{display:block;width:100%;height:clamp(300px,40vw,600px)!important;object-fit:cover;object-position:30% 66%;filter:grayscale(1) contrast(1.05)}
+.spx-card{position:relative;background:var(--card);color:var(--ink);border-radius:3px;max-width:1360px;margin:clamp(-240px,-14vw,-60px) clamp(12px,4vw,72px) 0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.1fr) minmax(0,.85fr)}
+.spx-a,.spx-b{padding:clamp(28px,3.2vw,52px)}
+.spx-a{display:flex;flex-direction:column;gap:18px}
+.spx-a h2{font-size:clamp(40px,3.8vw,58px);color:var(--navy)}
+.spx-a .wk{font-size:16px;color:var(--muted)}
+.ph{position:relative;border-radius:2px;overflow:hidden;background:var(--grey)}
+.ph img{width:100%;height:100%!important;object-fit:cover}
+.fe .ph{aspect-ratio:4/3}
+.nmrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.nmrow .d{font-size:26px;color:var(--navy)}
+.nmrow .pr{font:800 24px/1 "Barlow Condensed",sans-serif;color:var(--red);white-space:nowrap}
+.fe p{margin-top:6px;font-size:17px}
+.spx-b{padding-left:0;display:flex;flex-direction:column;gap:20px}
+.sp-it .d{font-size:22px}
+.sp-it .pr{font-size:21px}
+.sp-it p{font-size:16px;margin-top:4px;color:#33363A}
+.des{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;margin-top:auto;padding-top:22px;border-top:3px solid var(--grey)}
+.des .ph{aspect-ratio:1}
+.des h3{font-size:22px;color:var(--navy)}
+.des p{font-size:16px;margin-top:6px}
+.spx-c{background:#EBE8E0;padding:clamp(24px,2.6vw,40px);display:flex;flex-direction:column;gap:16px}
+.spx-c .ph{aspect-ratio:4/5}
+.spx-c h3{font-size:clamp(34px,2.8vw,44px);color:var(--ink)}
+.spx-c .st{font-size:20px;color:var(--red)}
+.spx-c p{font-size:17px}
+.spx-c .b{align-self:flex-start;margin-top:auto}
+.spx-ft{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:20px clamp(28px,3.2vw,52px);background:var(--paper)}
+.spx-ft span{font-size:15px;color:var(--muted)}
+
+/* holiday drinks: snow on navy, each drink beside its name */
+.hol{position:relative;background:#0B1728;color:#F5EEDC;padding:clamp(56px,7vw,104px) clamp(20px,4vw,72px)}
+.hol canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hol-in{position:relative;max-width:1360px;margin:0 auto}
+.hol-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;margin-bottom:clamp(36px,4vw,64px)}
+.hol-hd h2{font-size:clamp(44px,5vw,76px)}
+.hol-hd p{font-size:19px;max-width:30em}
+.drinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,44px)}
+.drink{display:flex;flex-direction:column;gap:16px}
+.drink .ph{aspect-ratio:3/4;background:#1a2638}
+.drink h3{font-size:clamp(26px,2.2vw,34px);color:#F5EEDC}
+.drink p{font-size:17px;color:#E9DFC6;max-width:24ch}
+.hol .lgl{margin-top:clamp(32px,4vw,56px);color:#C9A66B;font-size:15px}
+
+/* fuel prices: the landmark mock's sign, with the real thing for each day */
+.fuel-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,88px);align-items:center}
+.fuel h2{font-size:clamp(48px,5vw,72px);margin-bottom:28px;color:var(--navy)}
+.days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.days button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:4.4em minmax(0,1fr) auto;align-items:baseline;gap:16px;width:100%;padding:15px 0;border-top:2px solid var(--grey)}
+.days li:last-child button{border-bottom:2px solid var(--grey)}
+.days .dd{font:700 28px/1 "Stardos Stencil",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.days .nn{font-weight:600;font-size:19px}
+.days .pp{font:800 24px/1 "Barlow Condensed",sans-serif}
+.days button[aria-pressed=true] .dd,.days button[aria-pressed=true] .pp{color:var(--red)}
+.days button:hover .nn{text-decoration:underline}
+.days button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fuel-note{margin-top:18px;font-size:15px;color:var(--muted)}
+.sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border-radius:3px;overflow:hidden;min-height:min(62vh,560px)}
+.sign-ph{position:relative;background:#E4E2DC;overflow:hidden}
+.sign-ph img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;transition:opacity .35s}
+.sign-ph img.cut{object-fit:contain;padding:8% 0}
+.sign-ph img.wht{object-fit:contain;padding:10%;mix-blend-mode:multiply}
+.sign-in{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(24px,3vw,44px)}
+.sign .day{font:700 26px/1 "Stardos Stencil",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
+.sign .price{font:400 clamp(110px,12vw,200px)/.85 Anton,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.sign .what{font:800 clamp(26px,2.3vw,34px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.sign .also{font-size:18px;color:var(--muted);margin-top:6px}
+
+/* flight schedule: a white split-flap board */
+.brd{background:var(--paper);padding:clamp(48px,6vw,96px) clamp(16px,3vw,48px)}
+.brd-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;max-width:1400px;margin:0 auto 32px}
+.brd-hd h2{font:700 clamp(40px,5vw,72px)/1 "Stardos Stencil",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.brd-hd p{font-size:17px;color:var(--muted)}
+.fb{max-width:1400px;margin:0 auto;background:#E3E1DA;border-radius:3px;padding:clamp(14px,1.6vw,26px);container-type:inline-size}
+.fb-row{display:flex;justify-content:center;gap:calc(var(--t)*.55);padding:5px 0;--t:min(28px,2.12cqi)}
+.fb-c{display:flex;gap:2px}
+.tl{position:relative;width:var(--t);height:calc(var(--t)*1.48);background:#FFFFFF;color:var(--ink);border-radius:2px;display:flex;align-items:center;justify-content:center;font:800 calc(var(--t)*1.02)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;overflow:hidden}
+.tl::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#E3E1DA}
+.fb-row .day .tl{background:var(--ink);color:#fff}
+.fb-row.today .day .tl{background:var(--red)}
+.fb-row .day .tl::after,.fb-row.today .day .tl::after{background:rgba(0,0,0,.35)}
+.fb-row .tm .tl{color:var(--red)}
+.fb-list{display:none;list-style:none;margin:0;padding:0}
+.fb-list li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0}
+.fb-list li+li{border-top:2px solid #D6D5D0}
+.fb-list b{background:var(--ink);color:#fff;text-align:center;padding:9px 0;border-radius:2px;font:800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.fb-list li.today b{background:var(--red)}
+.fb-list span{font:800 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.fb-list small{display:block;font:500 15px/1.4 Barlow,sans-serif;color:var(--muted);text-transform:none;margin-top:2px}
+.brd-ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;max-width:1400px;margin:24px auto 0;font-size:15px;color:var(--muted)}
+@media(max-width:900px){.fb-row{display:none}.fb-list{display:block}.fb{padding:6px 18px}}
+
+/* three rooms, one roof: one frame, the picture changes with the room */
+.rooms-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:center}
+.frame{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:var(--grey)}
+.frame img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;opacity:0;transition:opacity .8s}
+.frame img.on{opacity:1}
+.rooms h2{font-size:clamp(48px,5vw,76px);margin-bottom:36px;color:var(--navy)}
+.rl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rl button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:18px 0 18px 22px;border-left:4px solid var(--grey)}
+.rl button[aria-pressed=true]{border-left-color:var(--red)}
+.rl .st{font-size:clamp(30px,2.6vw,40px);color:var(--navy);display:block;margin-bottom:6px}
+.rl button[aria-pressed=true] .st{color:var(--red)}
+.rl p{max-width:40ch;font-size:17px}
+.rl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rooms .lnk{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* history: one inset panel, wider to the edges */
+.his{background:var(--char);color:#F4F2EC}
+.his-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(24px,2.6vw,40px)}
+.his-ph img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1) contrast(1.08);border-radius:2px}
+.his-ph p{margin-top:12px;font-size:14px;color:#BDBBB5}
+.his-tx{display:flex;flex-direction:column;gap:20px;padding:clamp(8px,2vw,32px) clamp(0px,2vw,32px) clamp(8px,2vw,32px) 0}
+.his-tx h2{font-size:clamp(44px,4.6vw,70px)}
+.his-tx p{font-size:19px;max-width:34em}
+.his-tx .b{align-self:flex-start}
+
+/* hours and directions: set into the face of a hangar */
+.vst{background:var(--grey);color:var(--ink);padding-top:clamp(56px,7vw,104px)}
+.vst-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;margin-bottom:clamp(32px,4vw,56px)}
+.vst-hd h2{font-size:clamp(48px,5.4vw,80px);color:var(--ink)}
+.vst-hd p{font-size:20px;max-width:30em}
+.hgr{margin-inline:var(--in);background:#2A2C2F;color:#F4F2EC;border-radius:50% 50% 0 0 / clamp(48px,9vw,150px) clamp(48px,9vw,150px) 0 0;padding:clamp(56px,7vw,110px) clamp(14px,2vw,28px) 0}
+.hgr-sign{text-align:center;font:700 clamp(30px,4.6vw,72px)/1 "Stardos Stencil",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F4F2EC;margin-bottom:clamp(28px,3.4vw,52px)}
+.hgr-sign small{display:block;font:500 clamp(16px,1.3vw,19px)/1.3 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:#BDBBB5;margin-top:14px}
+.track{height:12px;background:#1B1D1F;margin:0 -2px}
+.doors{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.5fr) minmax(0,.95fr);gap:0;background:#1B1D1F}
+.door{background:#3A3D41;padding:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;gap:18px}
+.door+.opening,.opening+.door{margin-left:0}
+.plate{background:#F4F2EC;color:var(--ink);border-radius:2px;padding:22px 24px}
+.plate .st{font-size:21px;color:var(--navy);display:block;margin-bottom:12px}
+.hrs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:16px}
+.hrs dt{font-weight:700}
+.hrs dd{margin:0;font-variant-numeric:tabular-nums}
+.hrs .now{color:var(--red)}
+.plate .hol2{margin-top:14px;padding-top:12px;border-top:2px solid var(--grey);font-size:15px}
+.opening{position:relative;min-height:clamp(380px,36vw,560px);background:#111}
+.opening iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+.door .ad{font-size:19px}
+.door .ad b{display:block;font:400 30px/1 Anton,sans-serif;text-transform:uppercase;margin-bottom:10px}
+.door .b{align-self:flex-start}
+.door .b.o{color:#F4F2EC}
+.door .b.o:hover{background:#F4F2EC;color:#2A2C2F}
+.apron{height:clamp(28px,3vw,44px);background:#2A2C2F;margin-inline:var(--in)}
+
+/* phones */
+@media(max-width:1100px){.spx-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.spx-c{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}.spx-c .ph{grid-row:1/6;aspect-ratio:1}}
+@media(max-width:900px){.fuel-g,.rooms-g,.his-g{grid-template-columns:minmax(0,1fr)}.drinks{grid-template-columns:repeat(2,minmax(0,1fr))}.doors{grid-template-columns:minmax(0,1fr)}.opening{min-height:320px}.rooms-g>div:first-child{order:-1}.frame{aspect-ratio:4/3}}
+@media(max-width:720px){
+  .spx-card{grid-template-columns:minmax(0,1fr)}
+  .spx-b{padding:0 24px 28px}
+  .spx-c{display:flex}.spx-c .ph{aspect-ratio:4/3}
+  .sign{grid-template-columns:minmax(0,1fr);min-height:0}.sign-ph{aspect-ratio:4/3}
+  .sign .price{font-size:30vw}
+  .hol{padding:48px 20px}
+  .drinks{gap:28px 16px}.drink h3{font-size:23px}.drink p{font-size:16px}
+  .his-tx{padding:0 4px 8px}
+  .vst-hd h2{font-size:12vw}
+  .hgr-sign{letter-spacing:.08em}
+  [data-page=home] .hero h1{font-size:10.4vw}
+  #supply h2{font-size:9vw!important}
+}
+@media(prefers-reduced-motion:reduce){.frame img,.sign-ph img{transition:none}}
+#supply .sup-tx{max-width:600px;flex-basis:460px}
+footer .m{max-width:78ch}

@@ -25,16 +25,17 @@ Still open: the party form does not send (waiting for the bar's email address), 
 
 ## What exists
 
-Six pages in `site/`:
+Seven pages in `site/`:
 
 | File | Page |
 | --- | --- |
 | `index.html` | Home, opening sequence, this week's chef specials |
 | `menu.html` | Menu |
 | `happenings.html` | Events and live music, with a departures-board schedule |
-| `shop.html` | Eagle Squadron Supply Co. (preview mode) |
+| `shop.html` | The Landing Strip Supply Co. (preview mode) |
 | `private-parties.html` | Private parties and the Officers' Club |
 | `kids.html` | Junior Pilots kids menu |
+| `history.html` | History: the Martin bomber plant, the plane on the roof, the A-10s at Martin State (15 December) |
 
 Checked on 13 December at 1440px and 390px: no script errors, no horizontal scrolling, opening sequence plays and ends cleanly, replay works, reduced-motion does not auto-play.
 
