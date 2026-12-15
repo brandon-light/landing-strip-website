@@ -98,3 +98,18 @@ Each option gets much stronger with **one real photograph of the bar and the pla
 
 - The inspector reports are in `.taste-skill/review-1215/` (one folder per page, with screenshots at 1440, 768 and 390). That folder is not published.
 - To search UXKIN as well, run `/mcp`, sign in to UXKIN again, and ask for the search; Inspo was used this time.
+
+## Type options (added the same day)
+
+The site uses four typefaces today. These three options each use one or two, and all are free Google Fonts under the Open Font License, so they can be self-hosted. The specimen is `site/_mock-type.html` (local only, not published). Each option sets the same hero, menu card, buttons and markings on the vintage palette.
+
+![The four type systems side by side](screens/type-options.jpg)
+
+| Option | Faces | Where the look comes from | Strength | Watch out for |
+|---|---|---|---|---|
+| Today | Anton, Barlow Condensed, Barlow, Stardos Stencil | Poster and menu-board condensed type | Loud and readable | Four faces and 35 sizes; it reads as a menu board rather than a landmark |
+| **A. Fuselage** | Archivo only (wide for headlines, normal width for text) | The wide block capitals painted on American military aircraft and airfield signs | The most refined and the calmest. One family does everything, and the menu reads cleanly | The wide capitals take a lot of room, so on phones the headlines switch to normal width |
+| B. Field stencil | Big Shoulders Stencil and Public Sans | Stencilled crates, hangar doors and hull numbers. Big Shoulders was drawn for the City of Chicago; Public Sans is the US government's own typeface | The most military, and the stencil carries the room names and markings well | Heavy in long headlines; best kept to headlines and signs |
+| C. Home front | Alfa Slab One and Libre Franklin | Slab-serif wartime posters and old crab-house signs; Libre Franklin is based on Franklin Gothic (1902) | The warmest and most family-friendly. It suits seafood and home-style food | The least aviation of the three; it needs the photographs to carry the theme |
+
+**Recommendation: A, with Big Shoulders Stencil kept for markings only** (room names, day labels, "Runway 15/33"). That is two typefaces instead of four. It keeps the stencil you asked to bring back, and it fits the landmark direction (B) in the review above.
