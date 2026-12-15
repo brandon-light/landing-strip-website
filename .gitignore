@@ -8,3 +8,4 @@ docs/video/raw/
 # Full-size stock downloads stay out of the repository; the web-sized copy goes in site/img/
 assets-src/stock/
 site/_mock-*
+.taste-skill/
