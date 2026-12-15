@@ -113,3 +113,25 @@ The site uses four typefaces today. These three options each use one or two, and
 | C. Home front | Alfa Slab One and Libre Franklin | Slab-serif wartime posters and old crab-house signs; Libre Franklin is based on Franklin Gothic (1902) | The warmest and most family-friendly. It suits seafood and home-style food | The least aviation of the three; it needs the photographs to carry the theme |
 
 **Recommendation: A, with Big Shoulders Stencil kept for markings only** (room names, day labels, "Runway 15/33"). That is two typefaces instead of four. It keeps the stencil you asked to bring back, and it fits the landmark direction (B) in the review above.
+
+## UXKIN restaurant references (added the same day)
+
+UXKIN's website library has only a few restaurants. Searches for "restaurant", "burger", "seafood" and "hospitality" return nothing. These three were the useful finds, each with a design system on uxkin.com:
+
+| Site | What UXKIN records | What we can take |
+|---|---|---|
+| Roberta's Pizza (Brooklyn) | A full-bleed video hero; a near-monochrome system (white and charcoal) with one loud red for actions; condensed display type; three plain actions on the first screen (Order frozen, Book a table, Order catering); diner-signage details | One moving picture of the real bar on the first screen, one red for every action, and the first screen's buttons named for what people come to do (Call, Menu, Events) |
+| sweetgreen | A cream canvas with deep green and one lime action colour; saturated overhead food photographs treated as the heroes; oversized type; spare components | Food photographs shot from above on real surfaces, large, with nothing laid over them |
+| Amrit Palace | A real photograph of the dining room as the hero; one warm accent; sharp corners; **the Google rating shown on the first screen** | Put our real 4.4 rating from 300 Google reviews on the first screen, not halfway down the page |
+
+All three point the same way as the Inspo references: a real photograph or film of the place leads, one action colour, and few sections.
+
+## What the bar's own printed menu uses
+
+The Fall & Winter menu posted on Instagram on 17 November (`docs/reference/menu-2026-fall-winter-*.png`) uses, as far as a photo of the menu allows me to tell:
+- **Section headings** ("APPETIZERS", "SOUPS & SALADS", "ENTRÉES"): a heavy, rounded geometric sans in yellow and white, close to Museo Sans 900.
+- **Dish names**: heavy slab-serif capitals, very likely **Museo Slab** (900). The prices and portions ("CUP $7 | BOWL $9") are in a lighter weight of the same slab.
+- **Descriptions**: a condensed sans, close to Myriad Pro Condensed.
+- **The logo**: hand-drawn cartoon lettering, part of the logo artwork rather than a font.
+
+Museo Slab is a commercial family (by exljbris, also on Adobe Fonts). The bar's own menu is slab serif, which makes option C (Home front) the closest match to what guests already see on the table. The menu designer or printer can confirm the exact fonts.
