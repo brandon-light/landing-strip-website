@@ -61,7 +61,7 @@ function upcoming(events) {
     if (e.date) { d = ymd(e.date); if (!d || d < today || d - today > 21 * 864e5) return; }
     else { const want = DAYS.indexOf(String(e.day).slice(0, 3).toLowerCase()); if (want < 0) return; d = new Date(today); d.setDate(today.getDate() + ((want - today.getDay() + 7) % 7)); }
     const shut = closureOn(d);
-    if (shut && (shut.from == null || (hourOf(e.time) != null && hourOf(e.time) >= shut.from))) return;
+    if (shut && !e.closure && (shut.from == null || (hourOf(e.time) != null && hourOf(e.time) >= shut.from))) return;
     out.push(Object.assign({}, e, { day: DAYS[d.getDay()].toUpperCase(), when: (d.getMonth() + 1) + '/' + d.getDate(), today: +d === +today, _t: +d, _i: i }));
   });
   return out.sort((a, b) => a._t - b._t || a._i - b._i);
@@ -170,7 +170,7 @@ function renderTonight() {
       const txt = deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for 1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : '');
       return txt ? '<span class="st" style="font-size: 15px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span><span class="d" style="font-size: 28px">' + esc(txt) + '</span>' : '';
     }()) +
-    '<a class="b r" href="happenings.html" style="align-self: flex-start; margin-top: auto">See the board</a>';
+    '<a class="b r" href="happenings.html" style="align-self: flex-start; margin-top: auto">See all events</a>';
 }
 
 function renderHoliday() {
@@ -185,17 +185,50 @@ function renderHoliday() {
     if (el.dataset.holiday === 'cocktails') { el.innerHTML = '<h3 class="st" style="grid-column: 1 / -1; font-size: 18px; color: #C9A66B; margin-bottom: 4px">Holiday cocktails, through ' + esc(until.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })) + '</h3>' + drinks; return; }
     const slot = $('[data-holiday-body]', el);
     if (!slot) return;
-    slot.innerHTML =
-      '<div style="flex: 1.2 1 340px; min-width: 0"><span class="s" style="font-size: 46px; color: #E8B43A">Christmas cocktails</span><div>' + drinks + '</div></div>' +
-      (dates.length ? '<div style="flex: 1 1 280px; min-width: 0"><span class="s" style="font-size: 46px; color: #E8B43A">On the calendar</span><div>' + dates.map((d) => '<div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2A4270"><span class="st" style="flex: 0 0 92px; font-size: 15px; color: #C9A66B; padding-top: 4px">' + esc(d.label) + '</span><span style="font-size: 17px">' + esc(d.what) + '</span></div>').join('') + '</div></div>' : '');
-    const img = $('[data-holiday-photo]', el);
-    if (img && H.photo) { img.src = H.photo; img.alt = H.photo_alt || ''; }
+    const blurb = $('[data-holiday-blurb]', el); if (blurb && H.blurb) blurb.textContent = H.blurb;
+    slot.innerHTML = (H.cocktails || []).map((c) => '<figure>' + (c.photo ? '<img loading="lazy" src="' + esc(c.photo) + '" alt="' + esc(c.alt || c.name) + '">' : '') + '<h3 class="d">' + esc(c.name) + '</h3><p>' + esc(c.description) + '</p></figure>').join('');
+    startSnow($('[data-snow]', el));
   });
 }
 
-function renderContent() { paintHours(); setupBoards(); renderMenu(); renderPrices(); renderSpecials(); renderDeals(); renderTonight(); renderHoliday(); }
+/* falling snow behind the holiday drinks; off under reduced motion */
+function startSnow(cv) {
+  if (!cv || cv.dataset.on || reduced || !('IntersectionObserver' in window)) return;
+  cv.dataset.on = '1';
+  const cx = cv.getContext('2d'), fl = [], dpr = Math.min(2, window.devicePixelRatio || 1); let W = 0, H = 0, run = false;
+  const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const mk = (y) => { const big = Math.random() < 0.12; return { x: Math.random() * W, y: y == null ? Math.random() * H : y, r: big ? 5 + Math.random() * 5 : 0.8 + Math.random() * 2.2, s: big ? 0.35 + Math.random() * 0.3 : 0.25 + Math.random() * 0.6, w: Math.random() * 6.28, big, a: big ? 0.55 : 0.35 + Math.random() * 0.5, rot: Math.random() * 6.28 }; };
+  const flake = (f) => { cx.save(); cx.translate(f.x, f.y); cx.rotate(f.rot); cx.strokeStyle = 'rgba(244,242,236,' + f.a + ')'; cx.lineWidth = 1.2; cx.beginPath(); for (let i = 0; i < 6; i++) { cx.moveTo(0, 0); cx.lineTo(0, -f.r); cx.moveTo(0, -f.r * 0.55); cx.lineTo(f.r * 0.28, -f.r * 0.8); cx.moveTo(0, -f.r * 0.55); cx.lineTo(-f.r * 0.28, -f.r * 0.8); cx.rotate(Math.PI / 3); } cx.stroke(); cx.restore(); };
+  const tick = () => { if (!run) return; cx.clearRect(0, 0, W, H); fl.forEach((f) => { f.w += 0.01; f.y += f.s; f.x += Math.sin(f.w) * 0.35; f.rot += 0.003; if (f.y > H + 10) Object.assign(f, mk(-10)); if (f.big) flake(f); else { cx.fillStyle = 'rgba(244,242,236,' + f.a + ')'; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill(); } }); requestAnimationFrame(tick); };
+  size(); for (let i = 0; i < Math.round((W * H) / 9000); i++) fl.push(mk());
+  addEventListener('resize', size);
+  new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v && !run) { run = true; tick(); } else if (!v) run = false; }).observe(cv);
+}
+
+/* Google rating in the hero and the reviews section, from data/reviews.json */
+function renderReviews() {
+  const R = DATA.reviews;
+  if (!R || !R.rating) return;
+  const r = Math.max(0, Math.min(5, Number(R.rating)));
+  $$('[data-rate]').forEach((el) => {
+    $('[data-rate-n]', el).textContent = r.toFixed(1);
+    $('[data-rate-c]', el).textContent = R.count + ' Google reviews';
+    const clip = $('[data-rate-clip]', el); if (clip) clip.setAttribute('width', String(Math.floor(r) * 23 + (r - Math.floor(r)) * 20));
+    el.setAttribute('aria-label', 'Rated ' + r.toFixed(1) + ' out of 5 from ' + R.count + ' Google reviews');
+  });
+  const el = $('[data-reviews]');
+  if (!el || !(R.quotes || []).length) return;
+  el.hidden = false;
+  $('[data-reviews-rating]', el).textContent = r.toFixed(1);
+  $('[data-reviews-count]', el).textContent = 'out of 5, from ' + R.count + ' Google reviews';
+  $('[data-reviews-topics]', el).textContent = (R.topics || []).length ? 'People mention the ' + R.topics.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : '';
+  if (R.url) $('[data-reviews-link]', el).href = R.url;
+  $('[data-reviews-quotes]', el).innerHTML = R.quotes.map((q) => '<blockquote><p>“' + esc(q.text) + '”</p><cite class="d">' + esc(q.name) + ' · Google review</cite></blockquote>').join('');
+}
+
+function renderContent() { paintHours(); setupBoards(); renderMenu(); renderPrices(); renderSpecials(); renderDeals(); renderTonight(); renderHoliday(); renderReviews(); }
 renderContent();
-const FILES = ['settings', 'events', 'deals', 'specials', 'menu', 'holiday'];
+const FILES = ['settings', 'events', 'deals', 'specials', 'menu', 'holiday', 'reviews'];
 Promise.all(FILES.map((k) => fetch('data/' + k + '.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
   .then((res) => { let got = false; res.forEach((d, i) => { if (d) { DATA[FILES[i]] = d; got = true; } }); if (got) renderContent(); });
 
@@ -221,7 +254,7 @@ $$('form').forEach((form) => {
     let ok = true;
     $$('.err', form).forEach((n) => n.remove());
     $$('[data-required]', form).forEach((inp) => {
-      if (!inp.value.trim()) { ok = false; const n = document.createElement('span'); n.className = 'err'; n.textContent = 'Needed so we can confirm: ' + inp.dataset.required; inp.insertAdjacentElement('afterend', n); }
+      if (!inp.value.trim()) { ok = false; const n = document.createElement('span'); n.className = 'err'; n.textContent = 'Please add ' + inp.dataset.required + ' so we can confirm.'; inp.insertAdjacentElement('afterend', n); }
     });
     const done = $('[data-if="sent"]', form);
     if (done) done.hidden = !ok;

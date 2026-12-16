@@ -5,22 +5,30 @@
  "cocktails": [
   {
    "name": "The Grinch Margarita",
-   "description": "Tequila, triple sec, sour mix and Midori with a Tajín rim."
+   "description": "Tequila, triple sec, sour mix and Midori with a Tajín rim.",
+   "photo": "img/x-grinch.webp",
+   "alt": "The Grinch Margarita, bright green with a Tajín rim and a lime"
   },
   {
    "name": "Rudolf Spritz",
-   "description": "A festive blend of Aperol, champagne, cranberry and orange."
+   "description": "A festive blend of Aperol, champagne, cranberry and orange.",
+   "photo": "img/x-rudolf.webp",
+   "alt": "The Rudolf Spritz with cranberries and rosemary"
   },
   {
    "name": "Christmas Cookie Martini",
-   "description": "Vanilla vodka, Irish cream, amaretto and cookie flavor."
+   "description": "Vanilla vodka, Irish cream, amaretto and cookie flavor.",
+   "photo": "img/x-cookie.webp",
+   "alt": "The Christmas Cookie Martini with whipped cream and a red sugar rim"
   },
   {
    "name": "Holiday Bubbly",
-   "description": "Champagne with a hint of holiday cheer."
+   "description": "Champagne with a hint of holiday cheer.",
+   "photo": "img/x-bubbly.webp",
+   "alt": "A flute of Holiday Bubbly"
   }
  ],
- "photo": "img/x-holiday-drinks.jpg",
+ "photo": "img/x-holiday-drinks.webp",
  "photo_alt": "A Rudolf Spritz and a glass of Holiday Bubbly among holiday ornaments",
  "dates": [
   {
@@ -48,5 +56,6 @@
    "label": "To 24 Dec",
    "what": "Gift card sale: a $50 card for $40, a $100 card for $80."
   }
- ]
+ ],
+ "blurb": "Four Christmas cocktails at the bar, all through December."
 }

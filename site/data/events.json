@@ -5,7 +5,7 @@
   "time": "11AM",
   "gate": "MESS",
   "type": "food",
-  "home": false,
+  "home": true,
   "say": "Tuesday, Taco Tuesday all day: $3 Coronas, $5 margaritas"
  },
  {
@@ -14,7 +14,7 @@
   "time": "11AM",
   "gate": "MESS",
   "type": "food",
-  "home": false,
+  "home": true,
   "say": "Wednesday, Wing Wednesday: $1 wings all day"
  },
  {
@@ -50,7 +50,7 @@
   "time": "9:00P",
   "gate": "UPSTAIRS",
   "type": "music",
-  "home": false,
+  "home": true,
   "say": "Thursday, DJ Ron upstairs at 9"
  },
  {
@@ -110,5 +110,27 @@
   "type": "music",
   "home": true,
   "say": "New Year's Eve party with DJ Ron"
+ },
+ {
+  "date": "2026-12-24",
+  "day": "THU",
+  "flight": "CHRISTMAS EVE",
+  "time": "6:00P",
+  "gate": "CLOSING",
+  "type": "closure",
+  "closure": true,
+  "home": true,
+  "say": "Christmas Eve: closing at 6 PM"
+ },
+ {
+  "date": "2026-12-25",
+  "day": "FRI",
+  "flight": "MERRY CHRISTMAS",
+  "time": "CLOSED",
+  "gate": "ALL DAY",
+  "type": "closure",
+  "closure": true,
+  "home": true,
+  "say": "Merry Christmas: closed all day"
  }
 ]

@@ -92,3 +92,14 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .fboard .fl{width:100%;height:min(42px,3.7cqi);font-size:min(30px,2.6cqi)}
 .bh.fboard{gap:0 2px}
 @media(max-width:900px){[data-board],.bh{display:none!important}.blist{display:block}}
+
+/* holiday drinks, 16 Dec 2026: each drink beside its name, snow behind */
+.hdrinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.hdrinks figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.hdrinks img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#1a2638}
+.hdrinks h3{font-size:clamp(24px,2vw,30px)}
+.hdrinks p{font-size:16px;color:#E9DFC6}
+@media(max-width:900px){.hdrinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
+.rq blockquote{margin:0;display:flex;flex-direction:column;gap:10px}
+.rq p{font:500 24px/1.3 Barlow,system-ui,sans-serif}
+.rq cite{font-style:normal;font-size:17px;letter-spacing:.04em;color:#8A1C28}
