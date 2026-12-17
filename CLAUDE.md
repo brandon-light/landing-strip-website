@@ -10,7 +10,8 @@ Read `docs/HANDOFF.md` before starting work. It has the current state and the ne
 - `site/` is the public website and the source of truth. Plain HTML, CSS and JS, no build step. Edit these files directly.
 - `site/js/site.js` holds all behavior, including the opening sequence (`intro()`).
 - `site/css/site.css` holds all styles. Pages also carry inline styles from the design export.
-- `site/data/*.json` mirrors the content most likely to change. The pages do not read these files yet.
+- `site/data/*.json` holds the content most likely to change. `site/js/site.js` reads it, with a copy embedded in each page; run `python3 tools/sync-site-data.py` after editing a data file.
+- `site/img/` holds WebP files only. The original JPG and PNG files are in `assets-src/img/` and are not published.
 - `docs/` is working material and is not published: the full brief, brand guide text, handoff notes, video plan.
 - `tools/legacy-generator/` is reference only. Do not run it. See its README.
 - `netlify.toml` publishes `site/` with no build command.
@@ -33,16 +34,24 @@ Then open http://localhost:8000. To replay the opening sequence, use "Replay the
 - The eagle is the host. He never covers the food.
 - Guest photos from Yelp are reference only and never go on the site.
 - The home page lands on the eagle at the bar with a beer, never the building exterior.
-- The shop is "Eagle Squadron Supply Co." and stays in preview mode: no cart, no payments.
+- The shop is "The Landing Strip Supply Co." (renamed from Eagle Squadron Supply Co. by Brandon, 15 December 2026) and stays in preview mode: no cart, no payments.
 - Brunch is every Sunday from 10 AM (Brandon, 13 December 2026). It replaces the earlier rule that brunch was only an occasional event.
 
 ## Design system
 
-- Logos: 02 Modern Mascot is primary. 01 Squadron Patch for badges and merch. 05 Aviator Wings for the Officers' Club and special awards.
-- Type: Anton (headlines, class `.h`), Yellowtail (script accent, `.s`), Stardos Stencil (signs, `.st`), B612 Mono (data only, `.m`), Barlow and Barlow Condensed (body and subheads, `.d`).
-- Color: Flight Navy `#13294B`, Tiger Desert Tan `#C9A66B`, Shark Red `#C8202F`, Wing Gold `#E8B43A`, Runway Cream `#F5EEDC`. Page base is warm white `#FBF8F1`, dark is `#0B1728`.
-- The owner asked for more white and lightness and less saturation. Tan and cream are the secondary colors. The header is one slim row on cream.
-- Do not put a mono eyebrow label over every heading. It reads as machine-made.
+The classic look is the one we take forward (Brandon, 17 December 2026). It is the 13 December design, which he found more cohesive than the 14 and 15 December restyles, carrying the current content. It lives on branch `classic-content-refresh`. The earlier restyle rules (no cursive lead-ins, no waypoint plates, no drawn textures, no shadows at rest) are retired for this look.
+
+- Logos: 02 Modern Mascot is primary and sits in the header with "The Landing Strip" and "Bar & Grill" under it. 01 Squadron Patch for badges and merch. 05 Aviator Wings for the Officers' Club and special awards.
+- Type: Anton for headlines (`.h`), Yellowtail for the script lead-in over a headline (`.s`), Stardos Stencil for signs and markings (`.st`), B612 Mono for small data lines (`.m`), Barlow Condensed for subheads and buttons (`.d`, `.b`), Barlow for body.
+- One headline pattern on every section: a Yellowtail lead-in in red or gold over an Anton line, for example "Fuel prices, / all week" or "Three rooms, / one roof".
+- Color: Flight Navy `#13294B`, Tiger Desert Tan `#C9A66B`, Shark Red `#C8202F`, Wing Gold `#E8B43A`, Runway Cream `#F5EEDC`. Page base is warm white `#FBF8F1`, dark is `#0B1728`. Hangar grey `#D6D5D0` and asphalt `#2A2C2F` for the board frame and the hangar.
+- The materials, used again and again rather than adding new ones: blueprint paper (`.bp`), brushed aluminium plates with rivet strips (`.al`, `.rv`), leather for the Officers' Club (`.lt`), white-bordered photo prints, split-flap tiles (`.fl`), navy caption bars on photos.
+- The home page runs as a flight: the altitude rail on the left, and a WPT plate before each section, numbered in page order. Keep the rail links and the plate numbers in step when a section is added.
+- Archive and aircraft photographs are shown in black and white. Colour stays for food, drinks, the eagle and the apparel.
+- Keep the aviation character: real aircraft photographs, stencil markings, the split-flap board, aviation wording in headlines ("refueling station", "fuel prices"), and runway 15/33, which is Martin State Airport's real runway.
+- Archive photographs come from the Library of Congress (public domain, 1942 Office of War Information photos of the Glenn L. Martin plant). Cropped masters and their catalogue records are in `assets-src/archive/loc/SOURCES.md`. A caption says what the picture shows and credits the source; an archive or stock photo is never presented as the bar's own plane, room or people. Photo credits sit in the footer.
+- Placeholder photos live in `site/_mock-ph/` (not published) and show only on localhost, tagged "Placeholder photo". Real photos go in the data files' `photo` fields.
+- Corners are 4px or less. Shadows only on the floating cards and plates.
 - Quality bar: it should look like a top agency built it, and stay easy to use on a phone.
 
 ## Working rules

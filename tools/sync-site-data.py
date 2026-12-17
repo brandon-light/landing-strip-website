@@ -16,6 +16,7 @@ PAGES = {
     'kids.html': ['settings', 'events'],
     'shop.html': ['settings', 'events'],
     'private-parties.html': ['settings', 'events'],
+    'history.html': ['settings', 'events'],
 }
 data = {p.stem: json.loads(p.read_text()) for p in (SITE / 'data').glob('*.json')}
 pat = re.compile(r'(<script id="site-data" type="application/json">)(.*?)(</script>)', re.S)
@@ -25,7 +26,7 @@ for page, keys in PAGES.items():
     m = pat.search(html)
     cur = json.loads(m.group(2))
     for k in keys:
-        cur[k] = {x: y for x, y in data[k].items() if not x.startswith('_')} if k == 'reviews' else data[k]
+        cur[k] = {x: y for x, y in data[k].items() if not x.startswith('_')} if isinstance(data[k], dict) and k == 'reviews' else data[k]
     blob = json.dumps(cur, ensure_ascii=False).replace('</', '<\\/')
     path.write_text(html[:m.start(2)] + blob + html[m.end(2):])
     print('synced', page, ', '.join(keys))

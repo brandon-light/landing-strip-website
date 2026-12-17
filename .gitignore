@@ -5,3 +5,5 @@ dist/
 .DS_Store
 # Raw video downloads stay out of the repository; encoded clips go in site/video/
 docs/video/raw/
+site/_mock-*
+.taste-skill/

@@ -1,5 +1,7 @@
 # Handoff notes
 
+**17 December 2026:** the classic look is the one we take forward, on branch `classic-content-refresh`. Read `docs/session-handoff_2026-12-17.md` first; it supersedes the state below.
+
 Written 13 December 2026, when the project moved from the Claude app to Claude Code.
 
 ## Start here
@@ -17,7 +19,8 @@ Six pages in `site/`:
 | `index.html` | Home, opening sequence, this week's chef specials |
 | `menu.html` | Menu |
 | `happenings.html` | Events and live music, with a departures-board schedule |
-| `shop.html` | Eagle Squadron Supply Co. (preview mode) |
+| `shop.html` | The Landing Strip Supply Co. (preview mode) |
+| `history.html` | Our history: the Martin plant, the plane on the roof, the field next door |
 | `private-parties.html` | Private parties and the Officers' Club |
 | `kids.html` | Junior Pilots kids menu |
 

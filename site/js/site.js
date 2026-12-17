@@ -3,6 +3,13 @@ const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const DATA = JSON.parse(($('#site-data') || { textContent: '{}' }).textContent);
 const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* placeholder photos (site/_mock-ph, not published) show only on this computer, never on the live site */
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const pick = (o, k, pk) => (o && o[k]) || (LOCAL && o && o[pk]) || '';
+const isPh = (o, k) => !(o && o[k]);
+const mkTag = '<span class="mk">Placeholder photo</span>';
+if (LOCAL) document.querySelectorAll('img[data-ph]').forEach((im) => { im.src = im.dataset.ph; if (im.dataset.phAlt) im.alt = im.dataset.phAlt; });
+const ampm = (h) => (h % 12 || 12) + (h % 24 >= 12 ? ' PM' : ' AM');
 const store = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
 
 /* ---------- phone navigation ---------- */
@@ -24,27 +31,41 @@ function paintHours() {
   const word = open ? 'OPEN NOW' : 'CLOSED';
   hoursEl.textContent = '';
   word.split('').forEach((ch, i) => { const t = document.createElement('span'); t.className = 'fl'; t.style.animationDelay = (0.2 + i * 0.03) + 's'; t.style.color = open ? '#E8B43A' : '#F5EEDC'; if (ch === ' ') t.style.background = '#111'; t.textContent = ch === ' ' ? '' : ch; hoursEl.appendChild(t); });
-  hoursEl.parentElement.setAttribute('aria-label', (open ? 'Open now. ' : 'Closed right now. ') + 'Kitchen until 10, bar until 2.');
+  const k = S.kitchenCloses, early = shut && shut.from != null;
+  const line = open
+    ? (early ? 'Closing at ' + ampm(shut.from) + ' today' : (now >= o && now < k ? 'Kitchen until ' + ampm(k) + ' · ' : '') + 'Bar until ' + ampm(c))
+    : (shut && shut.from == null ? (shut.note || 'Closed today') : (now < o ? 'Opens at ' + ampm(o) : 'Opens tomorrow'));
+  const tEl = $('[data-open-t]'); if (tEl) tEl.textContent = line;
+  hoursEl.parentElement.setAttribute('aria-label', (open ? 'Open now. ' : 'Closed right now. ') + line + '.');
 }
 
 /* ---------- split-flap departures board ---------- */
 const G = 'linear-gradient(#333 0 48%,#000 48% 52%,#222 52%)', GOLD = 'linear-gradient(#F2C552 0 48%,#8a6a12 48% 52%,#E0AC2E 52%)', RED = 'linear-gradient(#DA3443 0 48%,#7d0f1a 48% 52%,#C8202F 52%)';
 const pad = (s, n) => (s + ' '.repeat(n)).slice(0, n);
 const gateName = (g) => String(g).split(' ').map((w) => (w.length <= 2 ? w : w.charAt(0) + w.slice(1).toLowerCase())).join(' ');
+/* the home board uses white tiles (data-theme="white"); the events page keeps the black board */
+const WT = 'linear-gradient(#FFFFFF 0 48%,#B9B7B0 48% 52%,#F4F2EC 52%)', WB = 'linear-gradient(#E9E7E1 0 48%,#C9C7C0 48% 52%,#E2E0DA 52%)', NV = 'linear-gradient(#1F3A68 0 48%,#0A1830 48% 52%,#13294B 52%)';
 function drawBoard(el, rows) {
   el.textContent = '';
   let prev = null;
+  const white = el.dataset.theme === 'white';
   const run = (s, base, ink, bg) => s.split('').forEach((ch, i) => {
     const t = document.createElement('span'); t.className = 'fl';
-    t.style.cssText = 'animation-delay:' + (base + i * 0.025).toFixed(2) + 's;color:' + ink + ';background:' + (ch === ' ' ? '#111' : (bg || G));
+    t.style.cssText = 'animation-delay:' + (base + i * 0.025).toFixed(2) + 's;color:' + ink + ';background:' + (ch === ' ' ? (white ? WB : '#111') : (bg || (white ? WT : G)));
     t.textContent = ch === ' ' ? '' : ch; el.appendChild(t);
   });
   rows.forEach((r, i) => {
-    if (prev && prev !== r.when) { const s = document.createElement('span'); s.style.cssText = 'grid-column:1 / -1;height:2px;background:#5a5a5a;margin:7px 0'; el.appendChild(s); }
+    if (prev && prev !== r.when) { const s = document.createElement('span'); s.style.cssText = 'grid-column:1 / -1;height:2px;background:' + (white ? '#A9A7A0' : '#5a5a5a') + ';margin:7px 0'; el.appendChild(s); }
     const same = prev === r.when, b = i * 0.12;
+    if (white) {
+      run(same ? '   ' : r.day, b, r.today ? '#fff' : '#F5EEDC', r.today ? RED : (same ? WB : NV)); run(' ', b, '#fff');
+      run(pad(same ? '' : r.when, 5) + ' ', b + 0.04, '#13294B');
+      run(pad(r.flight, 16) + ' ', b + 0.08, r.closure ? '#C8202F' : '#13294B'); run(pad(r.time, 6) + ' ', b + 0.4, '#C8202F'); run(pad(r.gate, 8), b + 0.5, '#5A6475');
+      prev = r.when; return;
+    }
     run(same ? '   ' : r.day, b, r.today ? '#fff' : '#13294B', r.today ? RED : GOLD); run(' ', b, '#fff');
     run(pad(same ? '' : r.when, 5) + ' ', b + 0.04, '#E8B43A');
-    run(pad(r.flight, 17) + ' ', b + 0.08, '#F5EEDC'); run(pad(r.time, 5) + ' ', b + 0.4, '#E8B43A'); run(pad(r.gate, 8), b + 0.5, '#C9A66B');
+    run(pad(r.flight, 16) + ' ', b + 0.08, '#F5EEDC'); run(pad(r.time, 6) + ' ', b + 0.4, '#E8B43A'); run(pad(r.gate, 8), b + 0.5, '#C9A66B');
     prev = r.when;
   });
   el.setAttribute('aria-label', 'Flight schedule: ' + rows.map((r) => r.when + ', ' + r.say).join('. ') + '.');
@@ -135,12 +156,19 @@ function renderSpecials() {
   });
   $$('[data-specials="feature"]').forEach((el) => {
     if (stale || !feat) { el.innerHTML = ''; return; }
-    const pic = feat.photo
-      ? '<div style="height: 330px; margin-top: -48px; border: 10px solid #fff; box-shadow: 0 16px 28px rgba(19,41,75,.3); transform: rotate(-2deg)"><img class="c" src="' + esc(feat.photo) + '" alt="' + esc(feat.name) + '"></div>'
+    const fp = pick(feat, 'photo', 'placeholder');
+    const pic = fp
+      ? '<div class="pol" style="height: 330px; margin-top: -48px; transform: rotate(-2deg)">' + (isPh(feat, 'photo') ? mkTag : '') + '<img class="c" src="' + esc(fp) + '" alt="' + esc(feat.name) + '"></div>'
       : '<span class="st sp" style="align-self: flex-start; margin-top: 44px; font-size: 19px; color: #C8202F">Featured special</span>';
     el.innerHTML = pic + '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 16px"><h3 class="h" style="font-size: clamp(40px, 4.4vw, 52px)">' + esc(feat.name) + '</h3><span class="h" style="font-size: 60px; color: #C8202F">' + esc(feat.price) + '</span></div><p style="font-size: 18px">' + esc(feat.description) + '</p>';
   });
   $$('[data-specials="dessert"]').forEach((el) => { el.textContent = stale || !S.dessert ? '' : 'Dessert: ' + S.dessert; });
+  $$('[data-specials="dessert-row"]').forEach((el) => {
+    if (stale || !S.dessert) { el.hidden = true; return; }
+    const dp = pick(S, 'dessert_photo', 'dessert_placeholder');
+    el.hidden = false; el.style.gridTemplateColumns = dp ? '' : 'minmax(0,1fr)';
+    el.innerHTML = (dp ? '<div class="pol">' + (isPh(S, 'dessert_photo') ? '<span class="mk">Placeholder</span>' : '') + '<img src="' + esc(dp) + '" alt="Dessert"></div>' : '') + '<div><span class="st" style="font-size: 15px; color: #8A1C28">Dessert specials</span><p>' + esc(S.dessert.replace(/\.$/, '')) + '.</p></div>';
+  });
 }
 
 function renderDeals() {
@@ -149,9 +177,54 @@ function renderDeals() {
   $$('[data-deals]').forEach((el) => {
     const home = el.dataset.deals === 'home';
     el.innerHTML = D.map((r, i) => home
-      ? '<div style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid #2A4270' + (i === D.length - 1 ? '; border-bottom: 1px solid #2A4270' : '') + '"><span class="st" style="flex: 0 0 56px; font-size: 18px; color: #C9A66B">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 28px">' + esc(r.item) + (r.extra ? ' <span class="m" style="text-transform: none; font-weight: 400; color: #C9A66B">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</div>'
+      ? '<button type="button" aria-pressed="false"><span class="st" style="flex: 0 0 56px; font-size: 18px; color: #C9A66B">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 28px">' + esc(r.item) + (r.extra ? ' <span class="m" style="text-transform: none; font-weight: 400; color: #C9A66B">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</button>'
       : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="st" style="font-size: 15px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(r.price) + '</div>').join('');
   });
+}
+
+const DAYNAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+function setupFuel() {
+  const D = DATA.deals, host = $('[data-deals="home"]'), img = $('[data-fu-img]');
+  if (!Array.isArray(D) || !host || !img) return;
+  const bs = $$('button', host), t = dayStart().getDay();
+  const show = (i) => {
+    const r = D[i], full = DAYNAME.find((d) => d.startsWith(r.day)) || r.day;
+    bs.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+    $('[data-fu-day]').textContent = (DAYNAME[t] === full ? 'Today · ' : full + ' · ') + r.name;
+    $('[data-fu-p]').textContent = String(r.price).replace('241', '2 for 1');
+    $('[data-fu-w]').textContent = r.item;
+    $('[data-fu-a]').textContent = r.extra === '2 for 1' ? 'Two drinks for the price of one' : (r.extra ? r.extra.charAt(0).toUpperCase() + r.extra.slice(1) : '');
+    const p = pick(r, 'photo', 'placeholder'), box = img.parentNode, old = $('.mk', box);
+    if (old) old.remove();
+    img.hidden = !p;
+    if (p) { img.src = p; img.alt = r.alt || r.item; img.className = r.fit || ''; if (isPh(r, 'photo')) box.insertAdjacentHTML('afterbegin', mkTag); }
+  };
+  bs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  let start = 0;
+  for (let k = 0; k < 7; k++) { const nm = DAYNAME[(t + k) % 7], hit = D.findIndex((r) => nm.startsWith(r.day)); if (hit >= 0) { start = hit; break; } }
+  show(start);
+}
+
+/* three rooms: the frame shows the chosen room and turns to the next every few seconds */
+function setupRooms() {
+  const bs = $$('[data-rooms] button'), im = $$('[data-frame] > img'), cap = $('[data-frame-cap]');
+  if (!bs.length || bs[0].dataset.ready) return;
+  let cur = 0, tm;
+  const go = (i) => { cur = i; bs.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false')); im.forEach((m, j) => m.classList.toggle('on', j === i)); if (cap) { $('.d', cap).textContent = $('.st', bs[i]).textContent; $('.m', cap).textContent = bs[i].dataset.cap; } };
+  bs.forEach((b, i) => { b.dataset.ready = '1'; b.addEventListener('click', () => { clearInterval(tm); go(i); }); });
+  if (!reduced) tm = setInterval(() => go((cur + 1) % bs.length), 4500);
+}
+
+/* hangar hours: mark today's row and list the holiday closures in the next month */
+function renderVisit() {
+  const S = DATA.settings, wd = dayStart().getDay();
+  const r = $(wd === 0 ? '[data-r=su]' : '[data-r=ms]');
+  if (r && !r.classList.contains('now')) { r.classList.add('now'); r.previousElementSibling.classList.add('now'); }
+  const el = $('[data-closures]');
+  if (!el || !S) return;
+  const today = dayStart(), up = (S.closures || []).filter((c) => { const d = ymd(c.date); return d && d >= today && d - today <= 30 * 864e5; });
+  el.hidden = !up.length;
+  el.innerHTML = up.length ? '<b>Holidays:</b> ' + up.map((c) => esc(c.note.replace(/:\s*/, ': ').replace(/^./, (m) => m.toUpperCase())) + '.').join(' ').replace(/\.\./g, '.') : '';
 }
 
 function renderTonight() {
@@ -169,6 +242,10 @@ function renderTonight() {
     (function () {
       const txt = deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for 1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : '');
       return txt ? '<span class="st" style="font-size: 15px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span><span class="d" style="font-size: 28px">' + esc(txt) + '</span>' : '';
+    }()) +
+    (function () {
+      const tp = deal && !shutToday ? pick(deal, 'tonight_photo', 'tonight_placeholder') : '';
+      return tp ? '<div class="pol" style="height: 220px; margin: 18px 0 6px; transform: rotate(1.5deg)">' + (isPh(deal, 'tonight_photo') ? mkTag : '') + '<img class="c" src="' + esc(tp) + '" alt="' + esc(deal.tonight_alt || deal.name) + '"></div>' : '';
     }()) +
     '<a class="b r" href="happenings.html" style="align-self: flex-start; margin-top: auto">See all events</a>';
 }
@@ -226,7 +303,7 @@ function renderReviews() {
   $('[data-reviews-quotes]', el).innerHTML = R.quotes.map((q) => '<blockquote><p>“' + esc(q.text) + '”</p><cite class="d">' + esc(q.name) + ' · Google review</cite></blockquote>').join('');
 }
 
-function renderContent() { paintHours(); setupBoards(); renderMenu(); renderPrices(); renderSpecials(); renderDeals(); renderTonight(); renderHoliday(); renderReviews(); }
+function renderContent() { paintHours(); setupBoards(); renderMenu(); renderPrices(); renderSpecials(); renderDeals(); renderTonight(); renderHoliday(); renderReviews(); setupFuel(); setupRooms(); renderVisit(); }
 renderContent();
 const FILES = ['settings', 'events', 'deals', 'specials', 'menu', 'holiday', 'reviews'];
 Promise.all(FILES.map((k) => fetch('data/' + k + '.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))

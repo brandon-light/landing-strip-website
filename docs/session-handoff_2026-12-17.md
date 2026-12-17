@@ -1,0 +1,37 @@
+# Session handoff, 17 December 2026
+
+## Decision
+
+Brandon chose the classic look (the 13 December design) as the one we take forward. All work continues on branch `classic-content-refresh` (worktree `../landing-strip-1acaaa2`, preview on port 8002). The 15 December redesign stays on `redesign-landmark` for reference; `main` is untouched. `CLAUDE.md` on this branch now describes the classic design system.
+
+## Done today
+
+Everything new from the 15 December redesign was rebuilt in the classic look:
+
+- **Header** on every page: the mascot logo with "The Landing Strip" and "Bar & Grill" under it.
+- **Chef specials**: the blueprint card now floats over a black-and-white 1942 photo of a Martin B-26, with photo prints for the featured dish, the dessert specials and tonight's deal.
+- **Fuel prices**: each day is a button. The picture beside the list follows the day (Corona cut-out, wings, drinks, crab cake, wings) with the price on an aluminium pump plate. Today's deal is chosen when the page opens.
+- **Flight schedule**: white split-flap tiles, navy day tiles, red for today and for the Christmas closures, in the same aluminium frame. The events page keeps the black board.
+- **Three rooms, one roof**: one photo frame that turns to the next room every 4.5 seconds (paused under reduced motion), with the rooms as plates beside it. The Officers' Club plate is leather.
+- **Built and flown in Middle River**: an aluminium card with the A-10 photo and a "Learn the history" link, after the logbook section.
+- **Hours and directions**: set into a hangar face ("Hangar 3030") with the hours on an aluminium plate (today's row in red, holiday closures listed), the map in the doorway, and call, directions and party buttons.
+- **history.html**: new page in the classic look: the B-26 hero, the three 1942 plant photos as prints, the plane on the roof, the field next door.
+- Open sign line under the hero follows the holiday closures.
+- Photo credits in the footer.
+- The rail and WPT plates now run 01 to 09 in page order.
+
+Checked: all 7 pages at 1440 and 390 wide, no sideways scroll, no console errors.
+
+## Kept as the classic had it, on purpose
+
+- Buttons stay uppercase Barlow Condensed (the 15 Dec sentence-case buttons are not used).
+- The Supply Co. keeps the original logo-art layout, as Brandon asked.
+- Page width stays 1240px; the wider landmark margins would crowd the rail.
+
+## Still open
+
+- Real photos: Hot Popper, desserts, wings, drinks and the Pilots' Bar close-up (placeholders show only on localhost).
+- Confirm the Maryland Air National Guard still flies A-10s from Martin State before launch.
+- "#1 refueling station" is Brandon's call to keep.
+- Party form email, Monday closing time, video production quote, Netlify linking.
+- Decide when this branch replaces `main`.
