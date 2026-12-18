@@ -35,3 +35,8 @@ Checked: all 7 pages at 1440 and 390 wide, no sideways scroll, no console errors
 - "#1 refueling station" is Brandon's call to keep.
 - Party form email, Monday closing time, video production quote, Netlify linking.
 - Decide when this branch replaces `main`.
+
+## 18 December 2026
+
+- Lead-ins: Brandon looked at ten options (mock-up `site/_mock-leadins.html`, local only) and chose to try Stardos Stencil. Every `.s` lead-in is now the stencil in capitals, at about 0.64 of the old script size, with no tilt. Grand Hotel was the runner-up script; switching back is the `.s` rule in `site/css/site.css` plus the inline sizes.
+- Home hero is now version C of three (mock-up `site/_mock-hero.html`): the headline, paragraph and buttons at the top left, and a navy arrivals strip along the foot of the photo with the Open now tiles, tonight's hours and the Google rating. Styles are the `.hx` block at the end of `site/css/site.css`.
