@@ -18,3 +18,8 @@ confirms they match, or real photos replace them.
 
 ## ../cutouts/
 - The merch shots with the background removed on this Mac (Apple Vision subject lifting, free).
+
+## food-2026-12-19/
+- shrimp-a.jpg, shrimp-b.png: Coconut Shrimp for the 17 December specials, made by editing
+  marble-popper-4 so the table, room and light match (Nano Banana Pro Edit, $0.14 each). A is used:
+  site/_mock-ph/shrimp-marble.webp.

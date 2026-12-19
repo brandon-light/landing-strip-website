@@ -105,11 +105,11 @@
   "date": "2026-12-31",
   "day": "THU",
   "flight": "NEW YEAR'S EVE",
-  "time": "TBD",
+  "time": "8:00P",
   "gate": "DJ RON",
   "type": "music",
   "home": true,
-  "say": "New Year's Eve party with DJ Ron"
+  "say": "New Year's Eve with DJ Ron, 8 PM to close"
  },
  {
   "date": "2026-12-24",

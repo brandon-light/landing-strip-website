@@ -47,3 +47,8 @@ Checked: all 7 pages at 1440 and 390 wide, no sideways scroll, no console errors
 - Food placeholders: the Hot Popper and the chocolate lava cake now use generated photos on the bar's real table style (white marble-look tops, grey walls, black stools with red seats). Brandon picked 4 and 7. They show only on localhost, like every placeholder. The yellow "Placeholder photo" tag is hidden (`.mk{display:none}` in site.css) at Brandon's request.
 - Image spend on 18 December: about $1.89 on Atlas Cloud (balance about $28.40). Masters and costs are in `assets-src/generated/SOURCES.md`.
 - Mock-ups on this computer only (git-ignored): `_mock-food.html`, `_mock-supply.html`.
+
+### 19 December 2026
+- Specials updated from the 17 December Chef Specials post. Coconut Shrimp is featured (Brandon), with a generated placeholder (`_mock-ph/shrimp-marble.webp`, $0.28 for two versions). The 10 December set is filed in `docs/specials-archive/`.
+- New Year's Eve from the 18 December post: DJ Ron, 8 PM to close. Events and the holiday panel updated.
+- Brandon may want a funnel fries photo for the desserts later; the lava cake stays for now.

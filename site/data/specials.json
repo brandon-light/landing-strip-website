@@ -1,43 +1,48 @@
 {
- "week_of": "2026-12-10",
- "source": "Chef Specials post on Instagram, 10 December 2026",
- "note": "New every Thursday. Replace the items each week; the section hides itself 9 days after week_of if nobody updates it.",
+ "week_of": "2026-12-17",
+ "source": "Chef Specials post on Instagram, 17 December 2026",
+ "note": "New every Thursday. Replace the items each week; the section hides itself 9 days after week_of if nobody updates it. File the old week in docs/specials-archive first.",
  "items": [
   {
-   "name": "The Hot Popper",
-   "price": "$17",
-   "description": "Crispy, golden-fried egg rolls stuffed with cream cheese, melted cheddar and pepper jack, smoky bacon and fresh jalapeños, with house-made chipotle ranch.",
+   "name": "Coconut Shrimp",
+   "price": "$14",
+   "description": "Jumbo shrimp coated in a golden, crispy coconut breading and served with Thai chili sauce.",
    "featured": true,
    "photo": "",
-   "placeholder": "_mock-ph/popper-marble.webp"
+   "placeholder": "_mock-ph/shrimp-marble.webp"
   },
   {
-   "name": "Cheesesteak Quesadilla",
-   "price": "$15",
-   "description": "A grilled flour tortilla stuffed with tender shaved ribeye, caramelized onions, roasted peppers and melted mozzarella, with chipotle sour cream."
+   "name": "Korean BBQ Chicken Sandwich",
+   "price": "$19",
+   "description": "Crispy chicken breast tossed in a sweet and savory Korean BBQ glaze, topped with Asian slaw and pickles, and served on a toasted brioche bun. Accompanied by waffle fries."
   },
   {
-   "name": "Cajun Kissed Salmon",
-   "price": "$18",
-   "description": "Blackened salmon, Cajun remoulade, crispy coleslaw and fresh tomato on a toasted brioche bun, with potato chips."
+   "name": "Garlic Parmesan Dinner Rolls",
+   "price": "$8",
+   "description": "Warm, fluffy dinner rolls brushed with savory garlic butter, topped with freshly grated Parmesan cheese and fresh parsley, then baked to golden perfection. Served with marinara sauce."
   },
   {
-   "name": "Steakhouse Penne Pasta",
-   "price": "$26",
-   "description": "Grilled steak over penne in a rich, creamy tomato vodka sauce with mushrooms, Parmesan, fresh herbs and garlic bread."
+   "name": "Teriyaki Chicken Potstickers",
+   "price": "$13",
+   "description": "Golden, crispy dumplings filled with savory teriyaki chicken and fresh vegetables, drizzled with sweet chili sauce and finished with toasted sesame seeds. Served with a side of ginger soy sauce."
   },
   {
-   "name": "Coastal Citrus Cod",
+   "name": "Shrimp Fried Rice",
+   "price": "$23",
+   "description": "Wok-fried jasmine rice tossed with jumbo shrimp, scrambled eggs, fresh vegetables, garlic and ginger in a savory Asian sauce."
+  },
+  {
+   "name": "New Orleans Mahi-Mahi",
+   "price": "$25",
+   "description": "Blackened mahi-mahi topped with a rich, flavorful sauté of shrimp, onions, bell peppers and celery, seasoned with bold Cajun spices. Served over a bed of jasmine rice."
+  },
+  {
+   "name": "Nashville Hot Honey Chicken",
    "price": "$22",
-   "description": "Pan-seared Atlantic cod and sautéed spinach with a lemon butter caper sauce and steamed vegetables."
-  },
-  {
-   "name": "Honey Garlic Surf & Turf",
-   "price": "$26",
-   "description": "Golden-fried chicken and crispy shrimp in a sweet honey garlic glaze over jasmine rice with steamed broccoli."
+   "description": "Crispy fried chicken breast tossed with Nashville hot honey, served with creamy macaroni and cheese and Asian coleslaw."
   }
  ],
- "dessert": "Chocolate lava cake, funnel fries, beignets, white chocolate brownie, NY cheesecake and peanut butter explosion.",
+ "dessert": "Dessert Trio: lava cake, funnel fries, beignets, white chocolate brownie, New York cheesecake and peanut butter explosion.",
  "dessert_photo": "",
  "dessert_placeholder": "_mock-ph/lava-marble.webp"
 }
