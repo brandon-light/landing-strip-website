@@ -230,3 +230,8 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .hx-strip .fl{width:24px;height:38px;font-size:26px}
 .hx-rate{display:inline-flex;align-items:center;gap:10px;color:#F5EEDC;text-decoration:none;margin-left:auto}
 @media(max-width:720px){.hx{min-height:980px}.hx-in{justify-content:flex-end;padding-top:0;padding-bottom:180px;gap:18px}.hx-rate{margin-left:0}.hx>img.c{height:56%!important}.hx>div:nth-of-type(1){background:linear-gradient(180deg,rgba(11,23,40,0) 28%,#0B1728 52%)!important}}
+/* replay button: a small plain icon with small text (Brandon, 18 Dec 2026) */
+.hx-replay{position:absolute;right:16px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;background:none;border:0;color:rgba(245,238,220,.72);font:600 13px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:color .2s ease}
+.hx-replay:hover,.hx-replay:focus-visible{color:#F5EEDC}
+.hx-replay:focus-visible{outline:2px solid #E8B43A;outline-offset:2px}
+.hx-replay svg{flex:none}
