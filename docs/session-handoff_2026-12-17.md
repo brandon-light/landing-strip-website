@@ -40,3 +40,10 @@ Checked: all 7 pages at 1440 and 390 wide, no sideways scroll, no console errors
 
 - Lead-ins: Brandon looked at ten options (mock-up `site/_mock-leadins.html`, local only) and chose to try Stardos Stencil. Every `.s` lead-in is now the stencil in capitals, at about 0.64 of the old script size, with no tilt. Grand Hotel was the runner-up script; switching back is the `.s` rule in `site/css/site.css` plus the inline sizes.
 - Home hero is now version C of three (mock-up `site/_mock-hero.html`): the headline, paragraph and buttons at the top left, and a navy arrivals strip along the foot of the photo with the Open now tiles, tonight's hours and the Google rating. Styles are the `.hx` block at the end of `site/css/site.css`.
+
+### Later on 18 December 2026
+- Replay button on the home hero is a small plain icon with small text, top right.
+- Supply Co. on the home page is version A, "floating rack" (Brandon picked it): the five tees and the trucker hat as cut-outs floating on the aluminium panel, 3 × 2 on desktop and 2 across on a phone. They drift slowly (off under reduced motion) and lift on hover; no shadows. The line above the title is now "Stationed in Middle River, Maryland" (it replaced "Property of the Landing Strip Bar & Grill"). The cut-outs are `site/img/sc-*.webp`, made from AI product shots of the existing tee and hat photos (Nano Banana Pro Edit, $0.14 each) and cut out on this Mac.
+- Food placeholders: the Hot Popper and the chocolate lava cake now use generated photos on the bar's real table style (white marble-look tops, grey walls, black stools with red seats). Brandon picked 4 and 7. They show only on localhost, like every placeholder. The yellow "Placeholder photo" tag is hidden (`.mk{display:none}` in site.css) at Brandon's request.
+- Image spend on 18 December: about $1.89 on Atlas Cloud (balance about $28.40). Masters and costs are in `assets-src/generated/SOURCES.md`.
+- Mock-ups on this computer only (git-ignored): `_mock-food.html`, `_mock-supply.html`.

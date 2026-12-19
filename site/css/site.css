@@ -110,8 +110,8 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .brand b{display:block;font-size:27px;font-weight:400}
 .brand-t>span{display:block;font:800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A1C28;margin-top:5px}
 @media(max-width:520px){.brand{gap:10px}.brand img{width:56px}.brand b{font-size:21px}.brand-t>span{font-size:12px}}
-/* .mk tags a placeholder photo; site.js shows placeholders only on this computer (localhost), never on the live site */
-.mk{position:absolute;right:10px;top:10px;z-index:3;background:#FFE58A;color:#13294B;font:600 13px/1 Barlow,sans-serif;padding:6px 8px;border-radius:2px;transform:none}
+/* .mk tags a placeholder photo; site.js shows placeholders only on this computer (localhost), never on the live site. The tag is hidden (Brandon, 18 Dec 2026); remove display:none to show it again. */
+.mk{display:none!important;position:absolute;right:10px;top:10px;z-index:3;background:#FFE58A;color:#13294B;font:600 13px/1 Barlow,sans-serif;padding:6px 8px;border-radius:2px;transform:none}
 
 /* chef specials: the blueprint card floats over a 1942 photograph of a Martin B-26 */
 .spc-ph{position:relative;margin:0;height:clamp(300px,36vw,520px);border-radius:4px;overflow:hidden;background:#2A2C2F}
@@ -235,3 +235,17 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .hx-replay:hover,.hx-replay:focus-visible{color:#F5EEDC}
 .hx-replay:focus-visible{outline:2px solid #E8B43A;outline-offset:2px}
 .hx-replay svg{flex:none}
+/* Supply Co. on the home page: floating tees and hat, version A (Brandon, 18 Dec 2026). No shadows at rest. */
+.sc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding:44px}
+.sc-t{display:flex;flex-direction:column;gap:12px}
+.sc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.sc-i{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;color:#13294B;text-decoration:none}
+.sc-ph{display:block;position:relative;width:100%;aspect-ratio:1/1;animation:sc-float 6s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
+.sc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.sc-i:hover .sc-ph img,.sc-i:focus-visible .sc-ph img{transform:translateY(-8px) scale(1.03)}
+.sc-i:focus-visible{outline:2px solid #C8202F;outline-offset:6px}
+.sc-k{font-size:12px;color:#8A1C28;margin-top:10px}
+.sc-n{font-size:20px;line-height:1.1}
+@keyframes sc-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.sc-ph{animation:none}.sc-ph img{transition:none}}
+@media(max-width:900px){.sc{grid-template-columns:1fr;padding:28px 22px 32px}.sc-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.sc-n{font-size:18px}}
