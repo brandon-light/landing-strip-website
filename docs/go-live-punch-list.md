@@ -38,6 +38,11 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [ ] **Favicon.** Optional eagle-head version.
 - [ ] **Logo art.** Optional paid clean-up of the master files.
 
+- [ ] **WPT tags.** Pick a version from `site/_mock-wpt.html` (A to F). E (brushed aluminium, corner rivets) is recommended; it needs one stock photo bought.
+- [ ] **Fuel section colours and the button system.** Approve or change the Proposed view of `site/_mock-cohesion.html`, then build it. The bottom half of the page has no navy-and-gold section; decide whether one should return there.
+- [ ] **Thursday deal tiles.** Brandon marked them "should just be $1". The bar posts 2 for 1 drinks. Confirm what the tiles should say.
+- [ ] **Generated drink and wings pictures.** On localhost only. Approve publishing them, or replace with the bar's own photos.
+
 ## 4. Review and scoring (planned after Brandon's next changes)
 
 - [ ] Design review of every page, scored, with fixes ranked.

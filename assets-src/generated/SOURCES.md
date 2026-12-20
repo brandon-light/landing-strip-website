@@ -23,3 +23,24 @@ confirms they match, or real photos replace them.
 - shrimp-a.jpg, shrimp-b.png: Coconut Shrimp for the 17 December specials, made by editing
   marble-popper-4 so the table, room and light match (Nano Banana Pro Edit, $0.14 each). A is used:
   site/_mock-ph/shrimp-marble.webp.
+
+## drinks-2026-12-20/
+- Holiday drinks reshoot for "Holidays at the Strip". `base/` holds each drink cropped from the bar's own
+  Christmas Cocktails flyer (`docs/reference/christmas-cocktails-flyer.png`); every take keeps that glass,
+  colour and garnish and puts it on the bar's marble-look top in an evening room. Nano Banana Pro Edit on
+  Atlas Cloud, $0.14 each: two takes of each drink, 8 pictures, $1.12 (Brandon approved "8 for $1.12").
+- Brandon chose take 2 of the Grinch Margarita, Rudolf Spritz and Christmas Cookie Martini.
+- Holiday Bubbly: he read the clear ornament bottle as a light bulb, so it was redone with a clear glass
+  bauble (crown cap, red bow), pine garland and mistletoe: bubbly-3 and bubbly-4, $0.14 each. bubbly-3 is
+  in use until he picks.
+- In use as `site/_mock-ph/drinks/x-*.webp` through the `reshoot` field in `site/data/holiday.json`:
+  shown on localhost only. The published site keeps the flyer crops until Brandon approves publishing.
+- `pick-sheet.jpg` is the sheet he chose from.
+
+## food-2026-12-20/
+- wings-a.png, wings-b.png: buffalo wings on a round plate with blue cheese, carrots and celery on the
+  marble-look table, made from shrimp-a as the table and room reference. Nano Banana Pro Edit, $0.14 each
+  (approved with the Bubbly redo: "4 for $0.56"). B, mirrored and cropped so the fuel sign clears the
+  plate, is `site/_mock-ph/wings-marble-b.webp` (Wednesday and Sunday deals, localhost only).
+- Two requests were blocked by the model's content filter and cost under one cent together. Spend for
+  20 December: $1.69 (Atlas balance $27.79 to $26.10).

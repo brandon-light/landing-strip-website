@@ -54,7 +54,8 @@ The classic look is the one we take forward (Brandon, 17 December 2026). It is t
 - Archive and aircraft photographs are shown in black and white. Colour stays for food, drinks, the eagle and the apparel.
 - Keep the aviation character: real aircraft photographs, stencil markings, the split-flap board, aviation wording in headlines ("refueling station", "fuel prices"), and runway 15/33, which is Martin State Airport's real runway.
 - Archive photographs come from the Library of Congress (public domain, 1942 Office of War Information photos of the Glenn L. Martin plant). Cropped masters and their catalogue records are in `assets-src/archive/loc/SOURCES.md`. A caption says what the picture shows and credits the source; an archive or stock photo is never presented as the bar's own plane, room or people. Photo credits sit in the footer.
-- Placeholder photos live in `site/_mock-ph/` (not published) and show only on localhost, tagged "Placeholder photo". Real photos go in the data files' `photo` fields.
+- Placeholder photos live in `site/_mock-ph/` (not published) and show only on localhost, tagged "Placeholder photo". Real photos go in the data files' `photo` fields. A `reshoot` field in `holiday.json` works the same way for a drink that already has a real photo: localhost shows the reshoot, the published site keeps `photo`.
+- The flight schedule board stays as it is (Brandon, 20 December 2026, after two remodels). The fuel sign puts the deal name beside the price ("$1 WINGS").
 - Corners are 4px or less. Shadows only on the floating cards and plates.
 - Quality bar: it should look like a top agency built it, and stay easy to use on a phone.
 

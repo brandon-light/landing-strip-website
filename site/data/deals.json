@@ -20,13 +20,13 @@
   "extra": "$3 seltzers & teas",
   "price": "$1",
   "photo": "",
-  "placeholder": "_mock-ph/wings.webp",
-  "fit": "wht",
-  "alt": "A buffalo wing",
+  "placeholder": "_mock-ph/wings-marble-b.webp",
+  "fit": "",
+  "alt": "A plate of buffalo wings with blue cheese, carrots and celery",
   "tonight": "$1 wings all day, and Greg’s trivia at 8 PM in the Hangar.",
   "tonight_photo": "",
-  "tonight_placeholder": "_mock-ph/wings2.webp",
-  "tonight_alt": "A basket of wings"
+  "tonight_placeholder": "_mock-ph/wings-marble-b.webp",
+  "tonight_alt": "A plate of buffalo wings"
  },
  {
   "day": "Thu",
@@ -63,12 +63,12 @@
   "extra": "$12 domestic buckets",
   "price": "$1",
   "photo": "",
-  "placeholder": "_mock-ph/wings2.webp",
+  "placeholder": "_mock-ph/wings-marble-b.webp",
   "fit": "",
-  "alt": "A basket of wings",
+  "alt": "A plate of buffalo wings with blue cheese, carrots and celery",
   "tonight": "Brunch from 10 AM, then Game Day on every TV with $1 wings.",
   "tonight_photo": "",
-  "tonight_placeholder": "_mock-ph/wings2.webp",
-  "tonight_alt": "A basket of wings"
+  "tonight_placeholder": "_mock-ph/wings-marble-b.webp",
+  "tonight_alt": "A plate of buffalo wings"
  }
 ]

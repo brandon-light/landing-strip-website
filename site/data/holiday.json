@@ -7,25 +7,29 @@
    "name": "The Grinch Margarita",
    "description": "Tequila, triple sec, sour mix and Midori with a Tajín rim.",
    "photo": "img/x-grinch.webp",
+   "reshoot": "_mock-ph/drinks/x-grinch-2.webp",
    "alt": "The Grinch Margarita, bright green with a Tajín rim and a lime"
   },
   {
    "name": "Rudolf Spritz",
    "description": "A festive blend of Aperol, champagne, cranberry and orange.",
    "photo": "img/x-rudolf.webp",
+   "reshoot": "_mock-ph/drinks/x-rudolf-2.webp",
    "alt": "The Rudolf Spritz with cranberries and rosemary"
   },
   {
    "name": "Christmas Cookie Martini",
    "description": "Vanilla vodka, Irish cream, amaretto and cookie flavor.",
    "photo": "img/x-cookie.webp",
+   "reshoot": "_mock-ph/drinks/x-cookie-2.webp",
    "alt": "The Christmas Cookie Martini with whipped cream and a red sugar rim"
   },
   {
    "name": "Holiday Bubbly",
    "description": "Champagne with a hint of holiday cheer.",
    "photo": "img/x-bubbly.webp",
-   "alt": "A flute of Holiday Bubbly"
+   "reshoot": "_mock-ph/drinks/x-bubbly-3.webp",
+   "alt": "A flute of Holiday Bubbly with a clear Christmas ornament on top"
   }
  ],
  "photo": "img/x-holiday-drinks.webp",

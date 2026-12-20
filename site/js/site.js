@@ -110,7 +110,12 @@ const dayStart = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 
 const hourOf = (t) => { const m = String(t || '').match(/^(\d{1,2})(?::(\d{2}))?\s*(A|P)/i); if (!m) return null; let h = Number(m[1]) % 12; if (m[3].toUpperCase() === 'P') h += 12; return h + (Number(m[2] || 0) / 60); };
 const closureOn = (d) => ((DATA.settings && DATA.settings.closures) || []).find((c) => { const x = ymd(c.date); return x && +x === +d; });
 const LINE = 'border-bottom: 1px solid rgba(19,41,75,.4)';
-const flaps = (txt, size) => '<span style="display: flex; gap: 3px">' + String(txt).split('').map((ch) => '<span class="fl" style="' + (size ? 'width: 40px; height: 60px; font-size: 44px; ' : '') + 'color: #E8B43A">' + esc(ch) + '</span>').join('') + '</span>';
+const flaps = (txt, size) => {
+  const tile = (ch) => '<span class="fl" style="' + (size ? 'width: 40px; height: 60px; font-size: 44px; ' : '') + 'color: #E8B43A">' + esc(ch) + '</span>';
+  /* "241" in the data is the bar's 2 for 1: two tiles with the word between them, so nobody reads it as a price */
+  const tiles = String(txt) === '241' ? tile('2') + '<span class="st fl-for">for</span>' + tile('1') : String(txt).split('').map(tile).join('');
+  return '<span class="fl-row" style="display: flex; align-items: center; gap: 3px">' + tiles + '</span>';
+};
 
 function renderMenu() {
   const M = DATA.menu;
@@ -192,6 +197,7 @@ function setupFuel() {
     bs.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
     $('[data-fu-day]').textContent = (DAYNAME[t] === full ? 'Today · ' : full + ' · ') + r.name;
     $('[data-fu-p]').textContent = String(r.price).replace('241', '2 for 1');
+    const sign = $('.fu-sign'); if (sign) sign.classList.toggle('stk', String(r.price) === '241');
     $('[data-fu-w]').textContent = r.item;
     $('[data-fu-a]').textContent = r.extra === '2 for 1' ? 'Two drinks for the price of one' : (r.extra ? r.extra.charAt(0).toUpperCase() + r.extra.slice(1) : '');
     const p = pick(r, 'photo', 'placeholder'), box = img.parentNode, old = $('.mk', box);
@@ -263,7 +269,7 @@ function renderHoliday() {
     const slot = $('[data-holiday-body]', el);
     if (!slot) return;
     const blurb = $('[data-holiday-blurb]', el); if (blurb && H.blurb) blurb.textContent = H.blurb;
-    slot.innerHTML = (H.cocktails || []).map((c) => '<figure>' + (c.photo ? '<img loading="lazy" src="' + esc(c.photo) + '" alt="' + esc(c.alt || c.name) + '">' : '') + '<h3 class="d">' + esc(c.name) + '</h3><p>' + esc(c.description) + '</p></figure>').join('');
+    slot.innerHTML = (H.cocktails || []).map((c) => '<figure>' + (c.photo ? '<img loading="lazy" src="' + esc((LOCAL && c.reshoot) || c.photo) + '" alt="' + esc(c.alt || c.name) + '">' : '') + '<h3 class="d">' + esc(c.name) + '</h3><p>' + esc(c.description) + '</p></figure>').join('');
     startSnow($('[data-snow]', el));
   });
 }
