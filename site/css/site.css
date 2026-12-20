@@ -376,3 +376,9 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 .lg a{text-decoration-color:#C8202F;text-decoration-thickness:2px;text-underline-offset:3px}
 /* menu cards on phones: less side padding so the dish rows stay inside the card */
 @media(max-width:560px){.bp.mcd{padding:30px 22px 36px!important}}
+/* kids page sky: three flat clouds kept clear of the text (Brandon, 20 Dec 2026: the old rounded bars read as pill buttons) */
+.kc{position:absolute;height:auto;fill:#fff;opacity:.78;pointer-events:none}
+.kc1{right:3%;top:30px;width:170px}
+.kc2{left:47%;top:20px;width:88px;opacity:.6}
+.kc3{left:59%;bottom:24px;width:132px}
+@media(max-width:860px){.kc1{right:-22px;top:10px;width:86px}.kc2{left:-26px;top:auto;bottom:250px;width:120px;opacity:.78}.kc3{left:auto;right:-14px;bottom:36px;width:112px}}
