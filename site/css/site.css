@@ -24,7 +24,6 @@ h1,h2,h3,p{margin:0}
 @keyframes fp{from{transform:rotateX(-88deg);opacity:.2}to{transform:none;opacity:1}}
 .sp{display:inline-block;border:4px double currentColor;padding:8px 14px 5px;transform:rotate(-6deg)}
 .wp{box-sizing:border-box;width:max-content;max-width:90%;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;border-radius:3px;box-shadow:0 3px 0 rgba(0,0,0,.45)}
-@media(max-width:1340px){.rail{display:none}}
 @media(max-width:1020px){.nv a:not(.b){display:none}}
 @media(prefers-reduced-motion:reduce){.fl{animation:none}}
 

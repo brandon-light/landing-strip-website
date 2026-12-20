@@ -3,7 +3,7 @@
 Website for The Landing Strip Bar & Grill, 3030 Eastern Blvd, Middle River, MD 21220.
 Built by Brandon (GitHub `brandon-light`) for his cousin's bar. It replaces an old Wix site.
 
-Read `docs/HANDOFF.md` before starting work. It has the current state and the next jobs.
+Read `docs/HANDOFF.md` before starting work. It has the current state and the next jobs. `docs/go-live-punch-list.md` lists what must be done before the site goes live; keep it current.
 
 ## Layout
 
@@ -50,7 +50,7 @@ The classic look is the one we take forward (Brandon, 17 December 2026). It is t
 - One headline pattern on every section: a stencil lead-in in red or gold over an Anton line, for example "Fuel prices, / all week" or "Three rooms, / one roof".
 - Color: Flight Navy `#13294B`, Tiger Desert Tan `#C9A66B`, Shark Red `#C8202F`, Wing Gold `#E8B43A`, Runway Cream `#F5EEDC`. Page base is warm white `#FBF8F1`, dark is `#0B1728`. Hangar grey `#D6D5D0` and asphalt `#2A2C2F` for the board frame and the hangar.
 - The materials, used again and again rather than adding new ones: blueprint paper (`.bp`), brushed aluminium plates with rivet strips (`.al`, `.rv`), leather for the Officers' Club (`.lt`), white-bordered photo prints, split-flap tiles (`.fl`), navy caption bars on photos.
-- The home page runs as a flight: the altitude rail on the left, and a WPT plate before each section, numbered in page order. Keep the rail links and the plate numbers in step when a section is added.
+- The home page runs as a flight: a WPT plate before each section, numbered in page order. Keep the plate numbers in step when a section is added. The altitude rail on the left was removed (Brandon, 20 December 2026); do not bring it back without a mock-up he has approved.
 - Archive and aircraft photographs are shown in black and white. Colour stays for food, drinks, the eagle and the apparel.
 - Keep the aviation character: real aircraft photographs, stencil markings, the split-flap board, aviation wording in headlines ("refueling station", "fuel prices"), and runway 15/33, which is Martin State Airport's real runway.
 - Archive photographs come from the Library of Congress (public domain, 1942 Office of War Information photos of the Glenn L. Martin plant). Cropped masters and their catalogue records are in `assets-src/archive/loc/SOURCES.md`. A caption says what the picture shows and credits the source; an archive or stock photo is never presented as the bar's own plane, room or people. Photo credits sit in the footer.

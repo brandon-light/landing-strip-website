@@ -1,0 +1,47 @@
+# Go-live punch list
+
+The Landing Strip Bar & Grill website. Started 20 December 2026. Branch: `classic-content-refresh`.
+
+Tick an item when it is done and add the date. New items go at the end of their group.
+
+## 1. Must be done before the site goes live
+
+- [ ] **Food and drink photos.** The Hot Popper, desserts, wings, drinks and the Pilots' Bar close-up are placeholders that show only on localhost. Each needs a real photo from the bar, or Brandon's approval to publish a generated one.
+- [ ] **Private party form.** It checks the fields but sends nothing. It needs an email address at the bar to send to, then a test.
+- [ ] **Privacy Policy and Terms of Use.** Both are drafts. The owner or a lawyer reads them. Lines that are the owner's call: "we do not sell or rent your information", the under-13 line, the Maryland governing-law line, the private party wording.
+- [ ] **Stock photo licence.** Confirm the licence for the propeller photo and the aircraft-skin photos covers a business website.
+- [ ] **Web address.** Decide the live address. Then add `sitemap.xml`, `robots.txt`, canonical links, and the business details for search engines (name, address, phone, hours) on every page; today they are on the home page only.
+- [ ] **Hosting.** Link the repository to Netlify.
+- [ ] **Which version goes live.** `classic-content-refresh` replaces `main` only on Brandon's yes.
+- [ ] **Holiday content.** Christmas closures and the holiday cocktails run through 31 December 2026. Replace or remove them before or at launch, whichever comes first.
+
+## 2. Facts for the bar to confirm
+
+- [ ] Monday closing time.
+- [ ] The Maryland Air National Guard still flies A-10s from Martin State Airport.
+- [ ] The B-26 sentence on the About page.
+- [ ] "Middle River's #1 refueling station": keep the "#1" or reword.
+- [ ] The Instagram handle `@thelandingstrip.middleriver`.
+- [ ] Hours in the footer match `site/data/settings.json` (the footer hours are typed by hand).
+
+## 3. Design items to settle
+
+- [ ] **Altimeter.** The side strip was removed on 20 December 2026. Mock up a round vintage dial (black face, white numerals, needles, square bezel with screws) with a needle that moves on scroll, then decide whether it goes on the site. A photographed or generated dial face costs money and needs a quote first.
+- [ ] **Waypoint plates** ("WPT 01" to "WPT 09" between sections). They numbered the stops on the removed strip. Keep, rename or drop.
+- [ ] **Fly-by loop.** Brandon has not yet said whether the loop stays or the plane should just glide across.
+- [ ] **About page order.** Brandon plans to reorder the sections.
+- [ ] **Hangar picture.** Slightly soft on sharp screens. A paid upscale (about $0.01 to $0.09) needs a yes.
+- [ ] **Funnel fries image.** Needs a yes before generating.
+- [ ] **Opening video.** Production quote still open.
+- [ ] **Favicon.** Optional eagle-head version.
+- [ ] **Logo art.** Optional paid clean-up of the master files.
+
+## 4. Review and scoring (planned after Brandon's next changes)
+
+- [ ] Design review of every page, scored, with fixes ranked.
+- [ ] Accessibility check: contrast, keyboard use, focus, alt text, reduced motion (including the fly-by and propeller).
+- [ ] Speed check on a phone connection: image sizes, the Motion file, fonts.
+- [ ] Search check: titles, descriptions, headings, link text, local business details.
+- [ ] Full sweep of all nine pages at 1440 and 390 wide: no sideways scroll, no console errors.
+- [ ] Read every page for the brand rules: family-friendly, dish names exactly as on the posted menu, no invented prices or facts, no table reservations.
+- [ ] Test on a real iPhone and a real Android phone.
