@@ -19,6 +19,7 @@ Read `docs/HANDOFF.md` before starting work. It has the current state and the ne
 - The runway centre line shows only between sections, never through a section's content. A block that straddles the page centre gets a solid background (`.rm`, `.vh-hd` on phones). The one exception is the heading of "Look for the plane" on wide screens, where the line runs between the heading and the address line (Brandon, 20 December 2026).
 - The "About" tab in the header is `site/history.html`.
 - `netlify.toml` publishes `site/` with no build command.
+- Preview site (created 20 December 2026): Netlify project `landing-strip-bar-grill`, https://landing-strip-bar-grill.netlify.app, site id `c70c8061-badd-4810-9139-8bd1280bd53a`. It is not linked to GitHub. To publish, export a clean copy (`git archive HEAD site netlify.toml | tar -x -C <empty folder>`) and upload that folder with the Netlify deploy tool, so the git-ignored `site/_mock-*` files never go up. It sends a noindex header and asks visitors for a Netlify team login until Brandon decides otherwise.
 
 ## Preview
 

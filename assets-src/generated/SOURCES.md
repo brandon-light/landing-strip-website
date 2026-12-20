@@ -46,3 +46,11 @@ confirms they match, or real photos replace them.
   plate, is `site/_mock-ph/wings-marble-b.webp` (Wednesday and Sunday deals, localhost only).
 - Two requests were blocked by the model's content filter and cost under one cent together. Spend for
   20 December: $1.69 (Atlas balance $27.79 to $26.10).
+
+## kids-2026-12-20/
+- The Junior Pilots eaglet. `base-eaglet.jpg` is the only copy the project had (330 x 520, cut off on
+  both sides). eaglet-a.png (3:4) and eaglet-b.png (1:1) redraw the same character as a whole figure:
+  Nano Banana Pro Edit on Atlas Cloud, $0.14 each, $0.28 (Brandon approved "2 takes for $0.28",
+  20 December 2026). Take A, cut out from its sky-blue background, is `site/img/eaglet.webp` on the
+  kids page and the menu page banner. Take B is in `site/_mock-ph/eaglet-b.webp`. `pick-sheet-eaglet.jpg`
+  shows both beside the old picture.

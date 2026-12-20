@@ -43,7 +43,9 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [x] **WPT tags.** Brandon chose B on 20 Dec: the current steel with a rivet in each corner and a soft drop shadow. Built on the home and history pages.
 - [x] **Fuel section colours and the button system.** Built 20 Dec ("Build both"). Still open: the bottom half of the page has no navy-and-gold section; decide whether one should return there.
 - [x] **Thursday deal tiles.** Brandon confirmed "Two for $1" on 20 Dec; the site says 2 for $1 everywhere. The bar's own Instagram post says "2-for-1 drinks all day", so have the bar confirm the price before launch.
-- [ ] **Junior Pilots eaglet picture.** The only file (330 x 520) is cut off on both sides and soft on phones. Needs a new full-figure picture (quoted: 2 takes, Nano Banana Pro Edit on Atlas Cloud, $0.28) or the original art from the bar.
+- [x] **Junior Pilots eaglet picture.** Redrawn as a whole figure on 20 Dec ($0.28); take A is in use, take B is the alternative.
+- [ ] **Food photos to reshoot.** Brandon, 20 Dec: cream of crab, crab cakes, smash burger and Landing Strip steak "look too AI". Reshoot in the plain marble-table style of the shrimp and wings pictures. Needs his yes on the cost first.
+- [ ] **Netlify visitor access.** The preview asks for a Netlify team login. Decide whether to open the link to anyone who has it (so the bar can see it) or keep it team-only.
 - [ ] **Generated wings picture.** On localhost only. Approve publishing it, or replace with the bar's own photo. (The four holiday drink pictures were approved and published on 20 Dec; the bar should still see them, since they are generated from its flyer, not photographed.)
 
 ## 4. Review and scoring (planned after Brandon's next changes)

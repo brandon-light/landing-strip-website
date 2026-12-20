@@ -110,4 +110,7 @@ Checked: all 7 pages at 1440 and 390 wide, no sideways scroll, no console errors
 - **Sticky header (Brandon, 20 Dec):** the header stays on screen while scrolling at 721px and wider, on all nine pages.
 - **Menu page on phones:** dish rows stuck out of their cards by up to 37px (a 320px minimum column inside a padded card). Fixed with a smaller side padding and a flexible minimum.
 - **Junior Pilots eaglet (Brandon, 20 Dec: "cropped on both sides"):** the source file itself is cut off, 330 x 520, no larger original in the project. Not fixable in layout. Quoted a redraw; waiting on his yes.
+- **Netlify preview (Brandon, 20 Dec):** his account had no Landing Strip project, so a new one was created: `landing-strip-bar-grill`, https://landing-strip-bar-grill.netlify.app. He chose "hidden from Google", so `netlify.toml` sends a noindex header (punch list: remove at launch). Published by uploading a clean git export of branch `classic-content-refresh`, not by linking GitHub; `main` is untouched. The address currently answers 401 to anyone not logged in to his Netlify team (the team's default for the new project). Opening it up is his call and has not been done.
+- **Eaglet redrawn (20 Dec, $0.28):** take A is `site/img/eaglet.webp`, whole figure, cut out on transparent so it sits on the sky-blue panel.
+- **Asked for next (Brandon, 20 Dec):** reshoot cream of crab, crab cakes, smash burger and Landing Strip steak in the plain, real-looking style. Cost not yet approved.
 
