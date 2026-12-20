@@ -39,9 +39,9 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [ ] **Logo art.** Optional paid clean-up of the master files.
 
 - [x] **WPT tags.** Brandon chose B on 20 Dec: the current steel with a rivet in each corner and a soft drop shadow. Built on the home and history pages.
-- [ ] **Fuel section colours and the button system.** Approve or change the Proposed view of `site/_mock-cohesion.html`, then build it. The bottom half of the page has no navy-and-gold section; decide whether one should return there.
+- [x] **Fuel section colours and the button system.** Built 20 Dec ("Build both"). Still open: the bottom half of the page has no navy-and-gold section; decide whether one should return there.
 - [ ] **Thursday deal tiles.** Brandon marked them "should just be $1". The bar posts 2 for 1 drinks. Confirm what the tiles should say.
-- [ ] **Generated drink and wings pictures.** On localhost only. Approve publishing them, or replace with the bar's own photos.
+- [ ] **Generated wings picture.** On localhost only. Approve publishing it, or replace with the bar's own photo. (The four holiday drink pictures were approved and published on 20 Dec; the bar should still see them, since they are generated from its flyer, not photographed.)
 
 ## 4. Review and scoring (planned after Brandon's next changes)
 

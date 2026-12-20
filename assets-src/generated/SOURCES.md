@@ -33,8 +33,10 @@ confirms they match, or real photos replace them.
 - Holiday Bubbly: he read the clear ornament bottle as a light bulb, so it was redone with a clear glass
   bauble (crown cap, red bow), pine garland and mistletoe: bubbly-3 and bubbly-4, $0.14 each. bubbly-3 is
   in use until he picks.
-- In use as `site/_mock-ph/drinks/x-*.webp` through the `reshoot` field in `site/data/holiday.json`:
-  shown on localhost only. The published site keeps the flyer crops until Brandon approves publishing.
+- Brandon picked bubbly-4 (redo B) and asked for the holiday section's pictures to be replaced
+  (20 December 2026). Published as `site/img/h-grinch.webp`, `h-rudolf.webp`, `h-cookie.webp`,
+  `h-bubbly.webp` (720 x 964). The soft flyer crops `site/img/x-*.webp` were removed from the site;
+  they are still in `base/` here and in git history.
 - `pick-sheet.jpg` is the sheet he chose from.
 
 ## food-2026-12-20/

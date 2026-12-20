@@ -111,7 +111,7 @@ const hourOf = (t) => { const m = String(t || '').match(/^(\d{1,2})(?::(\d{2}))?
 const closureOn = (d) => ((DATA.settings && DATA.settings.closures) || []).find((c) => { const x = ymd(c.date); return x && +x === +d; });
 const LINE = 'border-bottom: 1px solid rgba(19,41,75,.4)';
 const flaps = (txt, size) => {
-  const tile = (ch) => '<span class="fl" style="' + (size ? 'width: 40px; height: 60px; font-size: 44px; ' : '') + 'color: #E8B43A">' + esc(ch) + '</span>';
+  const tile = (ch) => '<span class="fl"' + (size ? ' style="width: 40px; height: 60px; font-size: 44px"' : '') + '>' + esc(ch) + '</span>';
   /* "241" in the data is the bar's 2 for 1: two tiles with the word between them, so nobody reads it as a price */
   const tiles = String(txt) === '241' ? tile('2') + '<span class="st fl-for">for</span>' + tile('1') : String(txt).split('').map(tile).join('');
   return '<span class="fl-row" style="display: flex; align-items: center; gap: 3px">' + tiles + '</span>';
@@ -182,7 +182,7 @@ function renderDeals() {
   $$('[data-deals]').forEach((el) => {
     const home = el.dataset.deals === 'home';
     el.innerHTML = D.map((r, i) => home
-      ? '<button type="button" aria-pressed="false"><span class="st" style="flex: 0 0 56px; font-size: 18px; color: #C9A66B">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 28px">' + esc(r.item) + (r.extra ? ' <span class="m" style="text-transform: none; font-weight: 400; color: #C9A66B">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</button>'
+      ? '<button type="button" aria-pressed="false"><span class="st" style="flex: 0 0 56px; font-size: 18px">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 28px">' + esc(r.item) + (r.extra ? ' <span class="m" style="text-transform: none; font-weight: 400">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</button>'
       : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="st" style="font-size: 15px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(r.price) + '</div>').join('');
   });
 }
@@ -269,7 +269,7 @@ function renderHoliday() {
     const slot = $('[data-holiday-body]', el);
     if (!slot) return;
     const blurb = $('[data-holiday-blurb]', el); if (blurb && H.blurb) blurb.textContent = H.blurb;
-    slot.innerHTML = (H.cocktails || []).map((c) => '<figure>' + (c.photo ? '<img loading="lazy" src="' + esc((LOCAL && c.reshoot) || c.photo) + '" alt="' + esc(c.alt || c.name) + '">' : '') + '<h3 class="d">' + esc(c.name) + '</h3><p>' + esc(c.description) + '</p></figure>').join('');
+    slot.innerHTML = (H.cocktails || []).map((c) => '<figure>' + (c.photo ? '<img loading="lazy" src="' + esc(c.photo) + '" alt="' + esc(c.alt || c.name) + '">' : '') + '<h3 class="d">' + esc(c.name) + '</h3><p>' + esc(c.description) + '</p></figure>').join('');
     startSnow($('[data-snow]', el));
   });
 }
