@@ -106,3 +106,8 @@ Checked: all 7 pages at 1440 and 390 wide, no sideways scroll, no console errors
 - **Holiday pictures published (Brandon, 20 Dec):** he asked for the section's pictures to be replaced and picked redo B of the Bubbly. They are now `site/img/h-*.webp` in `holiday.json`; the `reshoot` field and the old flyer crops are gone.
 
 - **Deals heading (Brandon, 20 Dec):** "Fuel prices, all week" is now "Great prices, all week". He also said the Thursday 2 for 1 should carry a dollar symbol; not done, because "2 for $1" would read as two drinks for one dollar and the bar posts 2-for-1 drinks. Waiting on his answer.
+- **Thursday is "2 for $1" (Brandon, 20 Dec, answered "Two for $1" when asked whether it was buy one get one).** Tiles, sign, tonight line and the events line all say it. The row no longer repeats the note beside the tiles.
+- **Sticky header (Brandon, 20 Dec):** the header stays on screen while scrolling at 721px and wider, on all nine pages.
+- **Menu page on phones:** dish rows stuck out of their cards by up to 37px (a 320px minimum column inside a padded card). Fixed with a smaller side padding and a flexible minimum.
+- **Junior Pilots eaglet (Brandon, 20 Dec: "cropped on both sides"):** the source file itself is cut off, 330 x 520, no larger original in the project. Not fixable in layout. Quoted a redraw; waiting on his yes.
+

@@ -57,6 +57,8 @@ The classic look is the one we take forward (Brandon, 17 December 2026). It is t
 - Placeholder photos live in `site/_mock-ph/` (not published) and show only on localhost, tagged "Placeholder photo". Real photos go in the data files' `photo` fields. Exception: the four holiday drink pictures (`site/img/h-*.webp`) are generated from the bar's own Christmas Cocktails flyer and Brandon approved them for the site on 20 December 2026.
 - Two button styles only (Brandon, 20 December 2026). On light surfaces `.b.n` (and a link with `.b.r`): navy, turns red. On dark surfaces `.b.g` or `.b.cr`: gold outline, turns cream. Both lift 2px. Never a navy button on a dark panel or a gold-outline button on a light one. A `span.b.r` is a red deal badge, not a button.
 - The fuel prices panel is cream with a dark red stencil lead-in, navy headline and navy price tiles, so the home page alternates dark and light sections.
+- The header stays on screen while scrolling at 721px and wider (Brandon, 20 December 2026). Phones keep the bottom bar instead.
+- Thursday's deal is two drinks for $1 (Brandon, 20 December 2026; `241` in `deals.json` shows as 2 FOR $1). The bar's Instagram says "2-for-1", so the bar should confirm before launch.
 - The flight schedule board stays as it is (Brandon, 20 December 2026, after two remodels). The fuel sign puts the deal name beside the price ("$1 WINGS").
 - Corners are 4px or less. Shadows only on the floating cards and plates. The waypoint (WPT) tags carry a soft drop shadow, not a hard line, and a photographed rivet in each corner (`site/img/rivet.webp`, cut from the same skin photo; Brandon, 20 December 2026).
 - Quality bar: it should look like a top agency built it, and stay easy to use on a phone.

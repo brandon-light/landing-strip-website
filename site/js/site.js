@@ -112,8 +112,8 @@ const closureOn = (d) => ((DATA.settings && DATA.settings.closures) || []).find(
 const LINE = 'border-bottom: 1px solid rgba(19,41,75,.4)';
 const flaps = (txt, size) => {
   const tile = (ch) => '<span class="fl"' + (size ? ' style="width: 40px; height: 60px; font-size: 44px"' : '') + '>' + esc(ch) + '</span>';
-  /* "241" in the data is the bar's 2 for 1: two tiles with the word between them, so nobody reads it as a price */
-  const tiles = String(txt) === '241' ? tile('2') + '<span class="st fl-for">for</span>' + tile('1') : String(txt).split('').map(tile).join('');
+  /* "241" in the data is Thursday's two drinks for $1 (confirmed by Brandon, 20 Dec 2026): 2, the word "for", then $1 */
+  const tiles = String(txt) === '241' ? tile('2') + '<span class="st fl-for">for</span>' + tile('$') + tile('1') : String(txt).split('').map(tile).join('');
   return '<span class="fl-row" style="display: flex; align-items: center; gap: 3px">' + tiles + '</span>';
 };
 
@@ -182,7 +182,7 @@ function renderDeals() {
   $$('[data-deals]').forEach((el) => {
     const home = el.dataset.deals === 'home';
     el.innerHTML = D.map((r, i) => home
-      ? '<button type="button" aria-pressed="false"><span class="st" style="flex: 0 0 56px; font-size: 18px">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 28px">' + esc(r.item) + (r.extra ? ' <span class="m" style="text-transform: none; font-weight: 400">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</button>'
+      ? '<button type="button" aria-pressed="false"><span class="st" style="flex: 0 0 56px; font-size: 18px">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 28px">' + esc(r.item) + (r.extra && String(r.price) !== '241' ? ' <span class="m" style="text-transform: none; font-weight: 400">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</button>'
       : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="st" style="font-size: 15px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(r.price) + '</div>').join('');
   });
 }
@@ -196,10 +196,10 @@ function setupFuel() {
     const r = D[i], full = DAYNAME.find((d) => d.startsWith(r.day)) || r.day;
     bs.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
     $('[data-fu-day]').textContent = (DAYNAME[t] === full ? 'Today · ' : full + ' · ') + r.name;
-    $('[data-fu-p]').textContent = String(r.price).replace('241', '2 for 1');
+    $('[data-fu-p]').textContent = String(r.price).replace('241', '2 for $1');
     const sign = $('.fu-sign'); if (sign) sign.classList.toggle('stk', String(r.price) === '241');
     $('[data-fu-w]').textContent = r.item;
-    $('[data-fu-a]').textContent = r.extra === '2 for 1' ? 'Two drinks for the price of one' : (r.extra ? r.extra.charAt(0).toUpperCase() + r.extra.slice(1) : '');
+    $('[data-fu-a]').textContent = r.extra === '2 for $1' ? 'Two drinks for $1' : (r.extra ? r.extra.charAt(0).toUpperCase() + r.extra.slice(1) : '');
     const p = pick(r, 'photo', 'placeholder'), box = img.parentNode, old = $('.mk', box);
     if (old) old.remove();
     img.hidden = !p;
@@ -246,7 +246,7 @@ function renderTonight() {
   el.innerHTML = (shutToday ? '<span class="st" style="font-size: 15px; color: #C8202F">Today</span><span class="d" style="font-size: 26px; margin-bottom: 14px">' + esc(shutToday.note) + '</span>' : '') + '<span class="st" style="font-size: 15px; color: #8A1C28">' + esc(label) + '</span>' +
     rows.map((r) => '<h3 class="h" style="font-size: 40px; margin-top: 6px">' + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span class="m">' + esc(r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
     (function () {
-      const txt = deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for 1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : '');
+      const txt = deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for $1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : '');
       return txt ? '<span class="st" style="font-size: 15px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span><span class="d" style="font-size: 28px">' + esc(txt) + '</span>' : '';
     }()) +
     (function () {

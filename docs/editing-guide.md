@@ -21,7 +21,7 @@ Sections: `pf` starters and flatbreads, `ll` soups and salads, `hg` handhelds, `
 
 ## Weekly deals (`deals.json`) and the board (`events.json`)
 
-- A deal has a `day` (Tue, Wed and so on), a `name`, an `item`, an `extra` and a `price`. The price is shown on flip tiles, so keep it short (`$3`, `$20`, `241` for 2 for 1).
+- A deal has a `day` (Tue, Wed and so on), a `name`, an `item`, an `extra` and a `price`. The price is shown on flip tiles, so keep it short (`$3`, `$20`, `241` for 2 for $1).
 - An event on the board has a `day` (WED, THU), a `flight` (the name, up to 19 letters), a `time` (like `7:00P`, or `10AM`), a `gate` (where, up to 8 letters), a `type` (music, games, game, food) and `home: true` to show it on the home page too.
 
 ## Hours (`settings.json`)
