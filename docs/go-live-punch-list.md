@@ -27,7 +27,7 @@ Tick an item when it is done and add the date. New items go at the end of their 
 ## 3. Design items to settle
 
 - [ ] **Altimeter.** The side strip was removed on 20 December 2026. Mock up a round vintage dial (black face, white numerals, needles, square bezel with screws) with a needle that moves on scroll, then decide whether it goes on the site. A photographed or generated dial face costs money and needs a quote first.
-- [ ] **Steel background.** Used too often and mostly in the lower half of the home page. Mock-up `site/_mock-cohesion.html` cuts it to four places (fuel sign, flight board, Built and flown, hours plate). Needs Brandon's OK, then build.
+- [ ] **Steel background.** Used too often and mostly in the lower half of the home page. Mock-up `site/_mock-cohesion.html` keeps it on the waypoint tags, fuel sign, Built and flown and hours plate, takes it off reviews, Supply Co. and the room highlight, and turns the flight board dark navy with rivets so it reads better. Needs Brandon's OK, then build.
 - [ ] **Holiday drink photos.** The four pictures are too small and look soft. Reshoot quoted at $0.14 a picture; needs a yes. The section layout stays as it is.
 - [ ] **Waypoint plates** ("WPT 01" to "WPT 09" between sections). They numbered the stops on the removed strip. Keep, rename or drop.
 - [ ] **Fly-by loop.** Brandon has not yet said whether the loop stays or the plane should just glide across.
