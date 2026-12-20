@@ -15,6 +15,8 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [ ] **Which version goes live.** `classic-content-refresh` replaces `main` only on Brandon's yes.
 - [ ] **Holiday content.** Christmas closures and the holiday cocktails run through 31 December 2026. Replace or remove them before or at launch, whichever comes first.
 
+- [ ] **Remove the noindex header.** `netlify.toml` sends `X-Robots-Tag: noindex, nofollow` on every page while the site is a preview at landing-strip-bar-grill.netlify.app. Delete that block the day the real web address goes live, or Google will never list the site.
+
 ## 2. Facts for the bar to confirm
 
 - [ ] Monday closing time.
