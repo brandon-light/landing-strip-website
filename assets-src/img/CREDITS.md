@@ -9,3 +9,5 @@
 | site/img/metal-plain.webp, site/img/metal-rivets.webp | Cropped from stock photograph `assets-src/stock/skin/door-military-plane.jpg` (main checkout, not in git), greyscale, toned to silver; the rivet row is tone-flattened so it repeats without a seam | Same stock licence, same check | Home footer |
 | site/img/hangar-painted.webp | Generated illustration made for the bar, 20 Dec 2026 (Atlas Cloud, `google/nano-banana-pro/edit`, style reference `site/img/s-nose.jpg`). Original: `assets-src/generated/hangar/hangar-painted-colour.png` | Made for this site | None needed. The sign, patch and door lettering are HTML laid over it, not part of the picture |
 | site/img/logo/patch-color.webp | The round Squadron Patch logo (`site/img/logo-patch.png`) at 400px | The bar's own logo | None |
+
+Footer icons (20 December 2026): Instagram and Google Maps glyphs from Simple Icons 13.21.0 (CC0 1.0), used in one colour to link to the bar's own Instagram and to Google Maps directions. Phone glyph from Material Icons (Apache 2.0). All three are inline SVG in each page footer.

@@ -312,31 +312,59 @@ Promise.all(FILES.map((k) => fetch('data/' + k + '.json', { cache: 'no-cache' })
 /* ---------- the fly-by above "Look for the plane" (Motion, loaded only when the strip is near) ---------- */
 function setupFlyby() {
   const lane = $('[data-fly]'); if (!lane || reduced || !('IntersectionObserver' in window)) return;
-  const pl = $('.fly-pl', lane), svg = $('.fly-tr', lane), trails = $$('path', svg), LEN = [0.34, 0.2, 0.09];
+  const pl = $('.fly-pl', lane), svg = $('.fly-tr', lane), trails = $$('path', svg), LEN = [0.3, 0.18, 0.08];
+  const canRise = !!(window.CSS && CSS.supports && CSS.supports('overflow', 'clip'));
   let total = 0, pw = 0, ph = 0, W = 0, anim = null;
   const build = () => {
     W = lane.clientWidth; const H = lane.clientHeight; pw = pl.offsetWidth; ph = pl.offsetHeight;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    // a steady, slightly climbing pass with one soft rise and fall, from past the right edge to past the left edge
-    const x0 = W + pw * 1.1, x1 = -pw * 1.2 - W * LEN[0], A = H * 0.07, pts = [];
-    for (let i = 0; i <= 60; i++) { const k = i / 60, xx = x0 + (x1 - x0) * k; pts.push(xx.toFixed(1) + ' ' + (H * (0.62 - 0.2 * k) + A * Math.sin(k * 7.4 + 0.4)).toFixed(1)); }
+    const box = lane.getBoundingClientRect(), row = lane.previousElementSibling, plate = row && row.firstElementChild, note = $('#visit .vh-hd p');
+    const pts = [], add = (x, y) => pts.push(x.toFixed(1) + ' ' + y.toFixed(1));
+    const x0 = W + pw * 0.8, x1 = -pw * 0.5 - W * LEN[0];
+    // Wide screens: the empty band right of centre, from the waypoint row down to the address line, has room for a loop.
+    let R = 0, cx = 0, mid = 0;
+    if (canRise && W >= 1000 && plate && note) {
+      const nr = note.getBoundingClientRect(), pr = plate.getBoundingClientRect();
+      if (nr.left - box.left >= W / 2 - 2) {
+        const top = row.getBoundingClientRect().top - box.top + 8, bot = nr.top - box.top - 12, half = (bot - top) / 2 - 6;
+        mid = (top + bot) / 2;
+        R = Math.min(pw * 0.55, half - pw * 0.3, Math.sqrt(Math.max(0, half * half - pw * pw * 0.47)));
+        const reach = Math.sqrt(R * R + pw * pw * 0.47);
+        cx = Math.max(W * 0.76, pr.right - box.left + reach + R * 0.45 + 12);
+        if (R < pw * 0.36 || cx + reach > W - 8) R = 0;
+      }
+    }
+    if (R) {
+      const yb = mid + R, drift = R * 0.45, xe = cx - drift, yEnd = H * 0.18;
+      // in from the right, almost level
+      for (let i = 0; i < 24; i++) { const t = i / 24; add(x0 + (cx - x0) * t, yb - H * 0.05 * Math.pow(Math.sin(Math.PI * t), 2)); }
+      // the loop: up the far side, over the top and back down, carried on a little
+      for (let i = 0; i < 56; i++) { const f = i / 56 * Math.PI * 2; add(cx - R * Math.sin(f) - drift * i / 56, mid + R * Math.cos(f)); }
+      // out to the left on one smooth climb that levels off before the heading (no wobble: Brandon, 20 Dec, it must not look like he is struggling)
+      for (let i = 0; i <= 60; i++) { const t = i / 60, u = Math.min(1, t / 0.5), e = u * u * (3 - 2 * u); add(xe + (x1 - xe) * t, yb - (yb - yEnd) * e); }
+    } else {
+      // narrow screens: one slow, shallow rise and fall inside the strip
+      const A = Math.min(Math.max(4, (H - ph) / 2 - 3), H * 0.08);
+      for (let i = 0; i <= 80; i++) { const k = i / 80; add(x0 + (x1 - x0) * k, H * 0.52 + A * Math.sin(k * Math.PI * 1.5 + 0.2) - H * 0.06 * k); }
+    }
     const d = 'M' + pts.join('L'); trails.forEach((p) => p.setAttribute('d', d));
     total = trails[0].getTotalLength();
     trails.forEach((p, i) => { p.style.strokeDasharray = (W * LEN[i]) + ' ' + (total * 2); });
   };
   const frame = (v) => {
-    const s = v * total, a = trails[0].getPointAtLength(s), b = trails[0].getPointAtLength(Math.min(s + 3, total));
-    const climb = Math.atan2(b.y - a.y, a.x - b.x) * 180 / Math.PI; // nose up or down along the wave
-    pl.style.transform = 'translate3d(' + (a.x - pw * 0.88) + 'px,' + (a.y - ph * 0.52) + 'px,0) rotate(' + (-climb * 0.9) + 'deg) rotateX(' + (climb * 1.6) + 'deg)';
-    trails.forEach((p, i) => { p.style.strokeDashoffset = W * LEN[i] - s; });
+    const s = v * total, path = trails[0], p = path.getPointAtLength(s), a = path.getPointAtLength(Math.max(0, s - 3)), b = path.getPointAtLength(Math.min(total, s + 3));
+    const dir = Math.atan2(b.y - a.y, b.x - a.x); // which way he is heading; the picture faces left
+    pl.style.transform = 'translate3d(' + (p.x - pw * 0.7) + 'px,' + (p.y - ph * 0.5) + 'px,0) rotate(' + (dir * 180 / Math.PI - 180) + 'deg) rotateX(' + (-Math.sin(dir) * 8) + 'deg)';
+    trails.forEach((t, i) => { t.style.strokeDashoffset = W * LEN[i] - (s - pw * 0.12); });
   };
   const start = () => {
     const M = window.Motion; if (!M || !M.animate || !M.inView) { lane.classList.remove('wait'); return; }
     build(); lane.classList.add('go'); frame(0); lane.classList.remove('wait');
     if ('ResizeObserver' in window) new ResizeObserver(() => { if (lane.clientWidth !== W) build(); }).observe(lane);
     M.inView(lane, () => {
-      anim = M.animate(0, 1, { duration: Math.max(5, Math.min(10, total / 210)), ease: 'linear', repeat: Infinity, repeatDelay: 4, onUpdate: frame });
-      return () => { if (anim) anim.stop(); };
+      build(); lane.classList.add('on');
+      anim = M.animate(0, 1, { duration: Math.max(9, Math.min(24, total / 170)), ease: 'linear', repeat: Infinity, repeatDelay: 3, onUpdate: frame });
+      return () => { if (anim) anim.stop(); lane.classList.remove('on'); };
     });
   };
   lane.classList.add('wait');

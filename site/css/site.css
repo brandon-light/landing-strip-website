@@ -195,7 +195,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .fbox.wt .blist small{color:#8A1C28}
 
 /* three rooms, one roof: one frame, the picture follows the room */
-.rm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.rm{position:relative;background:#FBF8F1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .rm-fr{position:relative;height:640px;border-radius:4px;overflow:hidden;background:#0B1728}
 .rm-fr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
 .rm-fr>img.on{opacity:1}
@@ -225,8 +225,17 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 /* hours and directions: set into the face of a hangar */
 /* the fly-by: the eagle's plane crosses a strip of sky above "Look for the plane", trailing smoke. site.js moves it with Motion;
    with no script or with reduced motion it sits parked on the right */
-.fly{position:relative;height:clamp(96px,11vw,150px);overflow:hidden;pointer-events:none;perspective:700px}
-.fly-pl{position:absolute;right:12%;top:50%;width:clamp(108px,12.5vw,176px);height:auto;transform:translateY(-50%)}
+.fly{position:relative;z-index:2;height:clamp(120px,11vw,150px);overflow:hidden;pointer-events:none;perspective:700px}
+@supports (overflow:clip){.fly{overflow:visible;overflow-x:clip}}
+@media(max-width:999px){.fly,.fly-row{background:#FBF8F1}}
+.fly-pl{position:absolute;right:12%;top:50%;width:clamp(108px,12.5vw,176px);transform:translateY(-50%)}
+.fly-pl img{display:block;width:100%;height:auto}
+.fly-pr{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.fly-pr .dk{fill:rgba(26,34,51,.13);stroke:rgba(26,34,51,.36);stroke-width:1.5px;vector-effect:non-scaling-stroke;opacity:0}
+.fly-pr .bl{transform-box:fill-box;transform-origin:50% 50%}
+.fly.on .fly-pr .dk{opacity:1}
+.fly.on .fly-pr .bl{opacity:.62;animation:flyprop .36s linear infinite}
+@keyframes flyprop{to{transform:rotate(360deg)}}
 .fly-tr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none}
 .fly-tr path{fill:none;stroke:#AEB8C4;stroke-linecap:round}
 .fly-tr path:nth-child(1){stroke-width:6px;opacity:.16;filter:blur(1.5px)}
@@ -234,9 +243,10 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .fly-tr path:nth-child(3){stroke-width:2.5px;opacity:.5}
 .fly.wait .fly-pl{opacity:0}
 .fly.go .fly-tr{display:block}
-.fly.go .fly-pl{left:0;top:0;right:auto;transform-origin:88% 52%;will-change:transform}
-.vh{padding-top:20px;padding-bottom:0}
-.vh-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;margin-bottom:40px}
+.fly.go .fly-pl{left:0;top:0;right:auto;transform-origin:70% 50%;will-change:transform}
+.vh{padding-top:0;padding-bottom:0}
+.vh-hd{display:flex;flex-direction:column;gap:16px;padding:20px 0 40px}
+@media(min-width:1000px){.vh .vh-hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:0;background:none}.vh-hd p{padding-left:56px}}
 /* a hangar painted for the bar (generated illustration, 20 Dec 2026). The sign, the round patch and the door lettering are real text and the patch image laid over the picture and blended as paint; they are sized in container units so they stay on the sign board and doors at every width */
 .hgr{background:#141B2C;color:#F5EEDC;border-radius:4px 4px 0 0;overflow:hidden}
 .hgr-ph{margin:0;overflow:hidden}
@@ -247,8 +257,8 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .hgr-patch{left:20.1%;top:42%;width:11.6%;opacity:.94}
 .hgr-patch img{display:block;width:100%;height:auto}
 .hgr-door{left:74.1%;top:42.5%;transform:translateX(-50%);letter-spacing:.1em;line-height:1.14;font-size:1.6vw;font-size:1.95cqw;color:#2A1D1A;opacity:.86}
-.doors{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr);background:#141B2C}
-.door{background:#1C2740;padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column;gap:14px}
+.doors{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(20px,2.4vw,32px);padding:clamp(20px,2.4vw,32px);background:#1C2740}
+.door{display:flex;flex-direction:column;gap:14px}
 .plate{border-radius:3px;box-shadow:0 3px 0 rgba(0,0,0,.45)}
 .plate-in{padding:12px 22px 18px;display:flex;flex-direction:column;gap:10px}
 .hrs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:0}
@@ -264,7 +274,6 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .hgr-ad b{font-size:clamp(24px,2.3vw,32px);line-height:1;letter-spacing:.04em;color:#F5EEDC}
 .hgr-ad span{font-size:clamp(17px,1.6vw,21px);letter-spacing:.06em;color:#E8B43A}
 .hgr-ad small{font:500 16px/1.3 Barlow,sans-serif;color:#D6D5D0;margin-top:4px}
-.apron{height:36px;background:#141B2C;background-image:repeating-linear-gradient(90deg,#E8B43A 0 36px,rgba(0,0,0,0) 36px 72px);background-size:100% 4px;background-repeat:no-repeat;background-position:0 50%}
 @media(max-width:900px){.doors{grid-template-columns:minmax(0,1fr)}.opening{min-height:320px}}
 @media(max-width:700px){.hgr-in{width:132%;margin-left:-16%}}
 
@@ -313,10 +322,13 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-rotate(180deg) saturate(1.6)}
 
 /* footer (rebuilt 20 Dec 2026): logo, visit, hours and page links; then the legal row; photo credits smallest, last */
-.ft{position:relative;z-index:6;background:#F5EEDC;color:#13294B;border-top:3px solid #13294B;font-size:16px;line-height:1.5}
+.ft{position:relative;z-index:6;background:#F5EEDC;color:#13294B;font-size:16px;line-height:1.5}
 .ft-g{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:40px 48px;padding-top:64px;padding-bottom:56px}
-.ft-b img{display:block;width:200px;height:auto}
-.ft-b .s{font-size:22px;color:#8A1C28;margin:22px 0 0;max-width:11em}
+.ft-g3{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr))}
+.ft-b{width:max-content;max-width:100%;text-align:center}
+.ft-b img{display:block;width:240px;max-width:100%;height:auto}
+.ft-ty{font:500 15px/1.4 Barlow,sans-serif;color:#44536D;margin:16px 0 0}
+.ft-i{flex:none;width:18px;height:18px;margin-right:10px;fill:currentColor}
 .ft h2{font-size:16px;letter-spacing:.12em;color:#8A1C28;margin:0 0 14px}
 .ft address{font-style:normal;margin-bottom:12px}
 .ft ul{list-style:none;margin:0;padding:0}
@@ -324,13 +336,15 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 .ft dl{margin:0}.ft dt{font-weight:600}.ft dd{margin:0 0 8px}
 .ft a{text-decoration:none}
 .ft a:hover,.ft a:focus-visible{opacity:1;text-decoration:underline;text-decoration-color:#C8202F;text-decoration-thickness:2px;text-underline-offset:4px}
-.ft-l{background:#ECE2CA;padding:20px 0 24px;font-size:14px}
+.ft-l{background:#13294B;padding:18px 0 22px;font-size:13.5px;color:#D6D5D0}
+.ft-l a{color:#F5EEDC}
+.ft-l a:hover,.ft-l a:focus-visible{text-decoration-color:#E8B43A}
 .ft-lr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 32px}
 .ft-lr ul{display:flex;flex-wrap:wrap;gap:4px 28px}
 .ft-lr a{display:inline-flex;align-items:center;min-height:32px}
-.ft-cr{font-size:12px;line-height:1.45;margin-top:10px;max-width:92ch}
-@media(max-width:900px){.ft-g{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:48px;padding-bottom:40px}.ft-b{grid-column:1/-1}}
-@media(max-width:460px){.ft-g{gap:32px 20px}.ft-b img{width:170px}}
+.ft-cr{font-size:11.5px;line-height:1.45;margin-top:6px;max-width:92ch}
+@media(max-width:900px){.ft-g{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:48px;padding-bottom:40px}.ft-b{grid-column:1/-1;justify-self:center}}
+@media(max-width:460px){.ft-g{gap:32px 20px}.ft-b img{width:200px}}
 @media(max-width:330px){.ft-g{grid-template-columns:minmax(0,1fr)}}
 /* privacy and terms pages */
 .lg{padding-top:72px;padding-bottom:110px;max-width:860px}
