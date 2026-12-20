@@ -225,11 +225,18 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 /* hours and directions: set into the face of a hangar */
 .vh{padding-top:72px;padding-bottom:0}
 .vh-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;margin-bottom:40px}
-.hgr{background:#2A2C2F;color:#F5EEDC;border-radius:50% 50% 0 0 / clamp(48px,9vw,140px) clamp(48px,9vw,140px) 0 0;padding:clamp(52px,6vw,96px) clamp(12px,1.8vw,24px) 0;position:relative;overflow:hidden}
-.hgr-sign{text-align:center;font-size:clamp(30px,4.4vw,64px);letter-spacing:.16em;color:#F5EEDC;margin-bottom:clamp(24px,3vw,44px)}
-.hgr-tr{height:12px;background:#1B1D1F;margin:0 -2px}
-.doors{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr);background:#1B1D1F}
-.door{background:#3A3D41;padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column;gap:14px}
+/* a hangar painted for the bar (generated illustration, 20 Dec 2026). The sign, the round patch and the door lettering are real text and the patch image laid over the picture and blended as paint; they are sized in container units so they stay on the sign board and doors at every width */
+.hgr{background:#141B2C;color:#F5EEDC;border-radius:4px 4px 0 0;overflow:hidden}
+.hgr-ph{margin:0;overflow:hidden}
+.hgr-in{position:relative;container-type:inline-size}
+.hgr-in>img{display:block;width:100%;height:auto}
+.hgr-mk{position:absolute;mix-blend-mode:multiply;text-align:center;line-height:1;white-space:nowrap;color:#1D2B4C}
+.hgr-name{left:33.52%;top:19.35%;width:33.02%;height:12.05%;display:flex;align-items:center;justify-content:center;letter-spacing:.16em;text-indent:.16em;font-size:3vw;font-size:3.7cqw}
+.hgr-patch{left:20.1%;top:42%;width:11.6%;opacity:.94}
+.hgr-patch img{display:block;width:100%;height:auto}
+.hgr-door{left:74.1%;top:42.5%;transform:translateX(-50%);letter-spacing:.1em;line-height:1.14;font-size:1.6vw;font-size:1.95cqw;color:#2A1D1A;opacity:.86}
+.doors{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr);background:#141B2C}
+.door{background:#1C2740;padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column;gap:14px}
 .plate{border-radius:3px;box-shadow:0 3px 0 rgba(0,0,0,.45)}
 .plate-in{padding:12px 22px 18px;display:flex;flex-direction:column;gap:10px}
 .hrs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:0}
@@ -239,11 +246,15 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .hol2{padding-top:10px;border-top:1px solid rgba(19,41,75,.35);font-size:15px}
 .opening{position:relative;min-height:clamp(380px,34vw,520px);background:#111}
 .opening iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.door .ad{font-size:18px;color:#D6D5D0}
-.door .ad b{display:block;font-size:30px;color:#F5EEDC;margin-bottom:8px}
-.door .b{justify-content:center}
-.apron{height:36px;background:#2A2C2F;background-image:repeating-linear-gradient(90deg,#E8B43A 0 36px,rgba(0,0,0,0) 36px 72px);background-size:100% 4px;background-repeat:no-repeat;background-position:0 50%}
-@media(max-width:900px){.doors{grid-template-columns:minmax(0,1fr)}.opening{min-height:320px}.hgr-sign{letter-spacing:.08em}}
+.hgr-act{justify-content:center;gap:6px}
+.hgr-act .b.cr{align-self:flex-start;margin-bottom:8px}
+.hgr-ad{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.hgr-ad b{font-size:clamp(24px,2.3vw,32px);line-height:1;letter-spacing:.04em;color:#F5EEDC}
+.hgr-ad span{font-size:clamp(17px,1.6vw,21px);letter-spacing:.06em;color:#E8B43A}
+.hgr-ad small{font:500 16px/1.3 Barlow,sans-serif;color:#D6D5D0;margin-top:4px}
+.apron{height:36px;background:#141B2C;background-image:repeating-linear-gradient(90deg,#E8B43A 0 36px,rgba(0,0,0,0) 36px 72px);background-size:100% 4px;background-repeat:no-repeat;background-position:0 50%}
+@media(max-width:900px){.doors{grid-template-columns:minmax(0,1fr)}.opening{min-height:320px}}
+@media(max-width:700px){.hgr-in{width:132%;margin-left:-16%}}
 
 /* history page */
 .hpr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
