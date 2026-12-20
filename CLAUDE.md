@@ -14,6 +14,9 @@ Read `docs/HANDOFF.md` before starting work. It has the current state and the ne
 - `site/img/` holds WebP files only. The original JPG and PNG files are in `assets-src/img/` and are not published.
 - `docs/` is working material and is not published: the full brief, brand guide text, handoff notes, video plan.
 - `tools/legacy-generator/` is reference only. Do not run it. See its README.
+- `site/js/vendor/` holds Motion 15.0.3 (motion.dev, MIT licence, added 20 December 2026 at Brandon's request). `site.js` loads it only on the home page, only when the fly-by strip above "Look for the plane" is near, and never under reduced motion.
+- The footer is the same on every page and sits outside `<main>`: logo, Visit, Hours, Explore, then the legal row (Privacy Policy, Terms of Use), then the page's photo credits in the smallest text, last. The footer hours are typed by hand, so change them there when `site/data/settings.json` changes.
+- The "About" tab in the header is `site/history.html`.
 - `netlify.toml` publishes `site/` with no build command.
 
 ## Preview

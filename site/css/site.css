@@ -223,7 +223,19 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 @media(max-width:900px){.hs-g{grid-template-columns:minmax(0,1fr);padding:24px 22px 32px}}
 
 /* hours and directions: set into the face of a hangar */
-.vh{padding-top:72px;padding-bottom:0}
+/* the fly-by: the eagle's plane crosses a strip of sky above "Look for the plane", trailing smoke. site.js moves it with Motion;
+   with no script or with reduced motion it sits parked on the right */
+.fly{position:relative;height:clamp(96px,11vw,150px);overflow:hidden;pointer-events:none;perspective:700px}
+.fly-pl{position:absolute;right:12%;top:50%;width:clamp(108px,12.5vw,176px);height:auto;transform:translateY(-50%)}
+.fly-tr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none}
+.fly-tr path{fill:none;stroke:#AEB8C4;stroke-linecap:round}
+.fly-tr path:nth-child(1){stroke-width:6px;opacity:.16;filter:blur(1.5px)}
+.fly-tr path:nth-child(2){stroke-width:4px;opacity:.28;filter:blur(.6px)}
+.fly-tr path:nth-child(3){stroke-width:2.5px;opacity:.5}
+.fly.wait .fly-pl{opacity:0}
+.fly.go .fly-tr{display:block}
+.fly.go .fly-pl{left:0;top:0;right:auto;transform-origin:88% 52%;will-change:transform}
+.vh{padding-top:20px;padding-bottom:0}
 .vh-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;margin-bottom:40px}
 /* a hangar painted for the bar (generated illustration, 20 Dec 2026). The sign, the round patch and the door lettering are real text and the patch image laid over the picture and blended as paint; they are sized in container units so they stay on the sign board and doors at every width */
 .hgr{background:#141B2C;color:#F5EEDC;border-radius:4px 4px 0 0;overflow:hidden}
@@ -299,3 +311,31 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 
 /* the Google map in the site's greys with a navy cast, so it sits with the black-and-white photographs (20 Dec 2026) */
 iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-rotate(180deg) saturate(1.6)}
+
+/* footer (rebuilt 20 Dec 2026): logo, visit, hours and page links; then the legal row; photo credits smallest, last */
+.ft{position:relative;z-index:6;background:#F5EEDC;color:#13294B;border-top:3px solid #13294B;font-size:16px;line-height:1.5}
+.ft-g{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:40px 48px;padding-top:64px;padding-bottom:56px}
+.ft-b img{display:block;width:200px;height:auto}
+.ft-b .s{font-size:22px;color:#8A1C28;margin:22px 0 0;max-width:11em}
+.ft h2{font-size:16px;letter-spacing:.12em;color:#8A1C28;margin:0 0 14px}
+.ft address{font-style:normal;margin-bottom:12px}
+.ft ul{list-style:none;margin:0;padding:0}
+.ft-c li a{display:inline-flex;align-items:center;min-height:32px}
+.ft dl{margin:0}.ft dt{font-weight:600}.ft dd{margin:0 0 8px}
+.ft a{text-decoration:none}
+.ft a:hover,.ft a:focus-visible{opacity:1;text-decoration:underline;text-decoration-color:#C8202F;text-decoration-thickness:2px;text-underline-offset:4px}
+.ft-l{background:#ECE2CA;padding:20px 0 24px;font-size:14px}
+.ft-lr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 32px}
+.ft-lr ul{display:flex;flex-wrap:wrap;gap:4px 28px}
+.ft-lr a{display:inline-flex;align-items:center;min-height:32px}
+.ft-cr{font-size:12px;line-height:1.45;margin-top:10px;max-width:92ch}
+@media(max-width:900px){.ft-g{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:48px;padding-bottom:40px}.ft-b{grid-column:1/-1}}
+@media(max-width:460px){.ft-g{gap:32px 20px}.ft-b img{width:170px}}
+@media(max-width:330px){.ft-g{grid-template-columns:minmax(0,1fr)}}
+/* privacy and terms pages */
+.lg{padding-top:72px;padding-bottom:110px;max-width:860px}
+.lg h1{font-size:clamp(48px,6vw,80px);margin:0 0 10px}
+.lg h2{font-size:20px;color:#8A1C28;margin:38px 0 8px}
+.lg p{font-size:18px;line-height:1.6;margin:0 0 12px;max-width:66ch}
+.lg .lg-d{font-size:15px;margin-bottom:28px}
+.lg a{text-decoration-color:#C8202F;text-decoration-thickness:2px;text-underline-offset:3px}

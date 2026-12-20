@@ -309,6 +309,45 @@ const FILES = ['settings', 'events', 'deals', 'specials', 'menu', 'holiday', 're
 Promise.all(FILES.map((k) => fetch('data/' + k + '.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
   .then((res) => { let got = false; res.forEach((d, i) => { if (d) { DATA[FILES[i]] = d; got = true; } }); if (got) renderContent(); });
 
+/* ---------- the fly-by above "Look for the plane" (Motion, loaded only when the strip is near) ---------- */
+function setupFlyby() {
+  const lane = $('[data-fly]'); if (!lane || reduced || !('IntersectionObserver' in window)) return;
+  const pl = $('.fly-pl', lane), svg = $('.fly-tr', lane), trails = $$('path', svg), LEN = [0.34, 0.2, 0.09];
+  let total = 0, pw = 0, ph = 0, W = 0, anim = null;
+  const build = () => {
+    W = lane.clientWidth; const H = lane.clientHeight; pw = pl.offsetWidth; ph = pl.offsetHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    // a steady, slightly climbing pass with one soft rise and fall, from past the right edge to past the left edge
+    const x0 = W + pw * 1.1, x1 = -pw * 1.2 - W * LEN[0], A = H * 0.07, pts = [];
+    for (let i = 0; i <= 60; i++) { const k = i / 60, xx = x0 + (x1 - x0) * k; pts.push(xx.toFixed(1) + ' ' + (H * (0.62 - 0.2 * k) + A * Math.sin(k * 7.4 + 0.4)).toFixed(1)); }
+    const d = 'M' + pts.join('L'); trails.forEach((p) => p.setAttribute('d', d));
+    total = trails[0].getTotalLength();
+    trails.forEach((p, i) => { p.style.strokeDasharray = (W * LEN[i]) + ' ' + (total * 2); });
+  };
+  const frame = (v) => {
+    const s = v * total, a = trails[0].getPointAtLength(s), b = trails[0].getPointAtLength(Math.min(s + 3, total));
+    const climb = Math.atan2(b.y - a.y, a.x - b.x) * 180 / Math.PI; // nose up or down along the wave
+    pl.style.transform = 'translate3d(' + (a.x - pw * 0.88) + 'px,' + (a.y - ph * 0.52) + 'px,0) rotate(' + (-climb * 0.9) + 'deg) rotateX(' + (climb * 1.6) + 'deg)';
+    trails.forEach((p, i) => { p.style.strokeDashoffset = W * LEN[i] - s; });
+  };
+  const start = () => {
+    const M = window.Motion; if (!M || !M.animate || !M.inView) { lane.classList.remove('wait'); return; }
+    build(); lane.classList.add('go'); frame(0); lane.classList.remove('wait');
+    if ('ResizeObserver' in window) new ResizeObserver(() => { if (lane.clientWidth !== W) build(); }).observe(lane);
+    M.inView(lane, () => {
+      anim = M.animate(0, 1, { duration: Math.max(5, Math.min(10, total / 210)), ease: 'linear', repeat: Infinity, repeatDelay: 4, onUpdate: frame });
+      return () => { if (anim) anim.stop(); };
+    });
+  };
+  lane.classList.add('wait');
+  const io = new IntersectionObserver((es) => {
+    if (!es[0].isIntersecting) return; io.disconnect();
+    const sc = document.createElement('script'); sc.src = 'js/vendor/motion-15.0.3.min.js'; sc.onload = start; sc.onerror = () => lane.classList.remove('wait'); document.head.appendChild(sc);
+  }, { rootMargin: '900px 0px' });
+  io.observe(lane);
+}
+setupFlyby();
+
 /* ---------- junior pilots: salute the cadets ---------- */
 const cadets = $$('[data-cadet]');
 if (cadets.length) {
