@@ -52,3 +52,14 @@ Checked: all 7 pages at 1440 and 390 wide, no sideways scroll, no console errors
 - Specials updated from the 17 December Chef Specials post. Coconut Shrimp is featured (Brandon), with a generated placeholder (`_mock-ph/shrimp-marble.webp`, $0.28 for two versions). The 10 December set is filed in `docs/specials-archive/`.
 - New Year's Eve from the 18 December post: DJ Ron, 8 PM to close. Events and the holiday panel updated.
 - Brandon may want a funnel fries photo for the desserts later; the lava cake stays for now.
+
+## 20 December 2026
+
+- **Logo files made** (`assets-src/logo/`, README there): stacked, horizontal, eagle-and-plane alone and wordmark alone, each in colour, greyscale, black, navy and white, as SVG and as 2400 px transparent PNG, plus favicon sizes. Traced from `site/img/logo-mascot.png` with free tools; build scripts are in `assets-src/logo/build/`. Not yet used on the site.
+- **Mock-ups waiting for Brandon's pick** (local only, git-ignored):
+  - `site/_mock-header.html`: three header options. All use the real wordmark instead of typed text, add rollovers to the nav and replace the red phone button (navy button, outlined button, or plain type).
+  - `site/_mock-look.html`: the home page with (a) the greyscale propeller photo behind Chef Specials instead of the 1942 B-26, (b) real riveted aircraft skin instead of the drawn metal (`tex-alu.jpg`) and the drawn rivet dots (`.rv`), (c) the Google map in grey with a navy cast (CSS filter on the iframe).
+  - `site/_mock-logo/sheet.html`: all 20 logo files on one sheet.
+- The real photos come from the stock originals already in the main checkout, `assets-src/stock/` (ignored by git): `props/two-propellers.jpg` and `skin/door-military-plane.jpg`, used on the 14 December pass. Brandon's own reference pictures (watermarked stock, a photographer's print) were used only to understand the look and are not in the project.
+- **Asked for, not started:** rework the "Hangar 3030" hours-and-directions section to look like a real hangar front, with the logo on the gable and the full address. Needs a mock-up first; a painted or generated hangar needs a cost approval.
+- If the propeller photo replaces the B-26, the footer credit line and `assets-src/img/CREDITS.md` need updating.
