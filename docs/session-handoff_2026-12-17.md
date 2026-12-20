@@ -71,3 +71,4 @@ Checked: all 7 pages at 1440 and 390 wide, no sideways scroll, no console errors
   - Chef Specials backdrop is the greyscale propeller photo (`props-bw.webp`) instead of the 1942 B-26. The B-26 stays on the history page. Home footer credit updated.
   - The Google map has a CSS filter (grey with a navy cast).
   - **Open:** both photos come from the stock originals in the main checkout (`assets-src/stock/`, not in git). No licence record is in the repo; Brandon needs to confirm the stock licence covers the website before this goes live. `docs/website-brief.md` has the same open checkbox.
+- The caption on the propeller photo ("Propellers of a vintage aircraft. Stock photograph.") was removed at Brandon's request (20 Dec). The photo is still credited as a stock photograph in the home footer, and nothing presents it as the bar's own plane.
