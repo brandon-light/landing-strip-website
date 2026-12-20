@@ -56,7 +56,7 @@ The classic look is the one we take forward (Brandon, 17 December 2026). It is t
 - Archive photographs come from the Library of Congress (public domain, 1942 Office of War Information photos of the Glenn L. Martin plant). Cropped masters and their catalogue records are in `assets-src/archive/loc/SOURCES.md`. A caption says what the picture shows and credits the source; an archive or stock photo is never presented as the bar's own plane, room or people. Photo credits sit in the footer.
 - Placeholder photos live in `site/_mock-ph/` (not published) and show only on localhost, tagged "Placeholder photo". Real photos go in the data files' `photo` fields. A `reshoot` field in `holiday.json` works the same way for a drink that already has a real photo: localhost shows the reshoot, the published site keeps `photo`.
 - The flight schedule board stays as it is (Brandon, 20 December 2026, after two remodels). The fuel sign puts the deal name beside the price ("$1 WINGS").
-- Corners are 4px or less. Shadows only on the floating cards and plates.
+- Corners are 4px or less. Shadows only on the floating cards and plates. The waypoint (WPT) tags carry a soft drop shadow, not a hard line, and a photographed rivet in each corner (`site/img/rivet.webp`, cut from the same skin photo; Brandon, 20 December 2026).
 - Quality bar: it should look like a top agency built it, and stay easy to use on a phone.
 
 ## Working rules
