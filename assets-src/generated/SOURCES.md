@@ -93,3 +93,13 @@ confirms they match, or real photos replace them.
 - The labels are machine-drawn copies of real brand labels. Before the real launch, check them against real
   bottles or swap in a real photograph.
 
+## Crab dip reshoot, 23 December 2026
+
+Atlas Cloud, `google/nano-banana-pro/edit`, 2 takes, $0.28. Reference: a strip of the marble table top cut from `food-2026-12-19/shrimp-a.jpg`, so only the table is behind the food (Brandon, 23 December: close shots, table only, not the same view for every dish).
+
+- `food-2026-12-23/crabdip-a.png`: oval dish, three-quarter view. In use: `site/img/f-crabdip-m.webp` (opening sequence, menu page starters banner).
+- `food-2026-12-23/crabdip-b.png`: round crock, overhead view. Not in use.
+
+Claude chose take A; Brandon has not picked between them.
+
+Card pictures cut the same day from existing takes, plate centred (Brandon's note on the wings card): `site/img/preview/wings-marble-pol.webp` (wings-b, mirrored), `tacos-marble-pol.webp`, `drinks-marble-pol.webp`, and `site/img/f-crabcakes-m-pol.webp`.

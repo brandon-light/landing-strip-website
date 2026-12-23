@@ -432,8 +432,8 @@ function intro() {
     L('i-ck', pic(im.cockpit, '60% 40%') + '<div class="glow"></div><div class="scr"></div>') +
     L('i-ap', '<canvas class="app"></canvas>') +
     L('i-rn', pic(im.runway, '70% 60%')) +
-    L('i-f1', pic(im.food1)) + L('i-f2', pic(im.food2, '50% 100%')) + L('i-f3', pic(im.food3, '50% 100%')) +
-    L('i-br', pic(im.bar, '50% 35%') + '<div class="scr"></div>') +
+    L('i-f1', pic(im.food1, '50% 45%')) + L('i-f2', pic(im.food2, '50% 100%')) + L('i-f3', pic(im.food3, '50% 100%')) +
+    L('i-br', pic(im.bar, '50% 0%;transform-origin:50% 0%') + '<div class="scr"></div>') +
     '</div><div class="vig"></div><div class="grain"></div><div class="flash"></div><div class="bar t"></div><div class="bar b"></div>' +
     '<p class="st cap"></p>' +
     '<div class="warn"><span class="st lamp">Low fuel</span><span class="m l1">Tank: nearly empty. Pilot: hungry and thirsty.</span><span class="m l2">Nearest refueling station:</span><span class="h l3">The Landing Strip</span><span class="s l4">Bar &amp; Grill</span><span class="m l5">Middle River, MD · Runway 15 · Turning inbound</span></div>' +
