@@ -330,6 +330,16 @@ function renderReviews() {
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(go, 600); } }, { threshold: 0.6 }); io.observe(f); }
 })();
 
+/* arriving on a #section from another page: settle on it once everything above has its final height */
+(function settleHash() {
+  let touched = false; ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { touched = true; }, { once: true, passive: true }));
+  window.addEventListener('load', () => setTimeout(() => {
+    const id = location.hash.slice(1), el = id && id !== 'replay' && document.getElementById(id);
+    if (!el || touched || $('.intro')) return;
+    const top = el.getBoundingClientRect().top; if (top < 0 || top > innerHeight * 0.5) el.scrollIntoView();
+  }, 350));
+})();
+
 /* menu page: a link to #kids opens the kids menu where it sits */
 function openKids() { const k = document.getElementById('kids'); if (k && location.hash === '#kids') k.open = true; }
 window.addEventListener('hashchange', openKids); openKids();
@@ -444,8 +454,10 @@ function intro() {
   const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Opening sequence');
   const L = (cls, inner) => '<div class="lay ' + cls + '">' + inner + '</div>';
   const pic = (src, pos) => '<img class="c" alt="" src="' + src + '"' + (pos ? ' style="object-position:' + pos + '"' : '') + '>';
+  // the fly-over clip opens the sequence when the page has one; without it the timeline is unchanged
+  const city = im.city ? L('i-bv', '<video class="c" muted playsinline preload="auto" src="' + im.city + '" style="object-position:60% 50%"></video>') : '';
   o.innerHTML = '<div class="stage">' +
-    L('i-fl', pic(im.flight, '58% 50%') + '<div class="sun"></div><canvas class="wisp"></canvas>') +
+    L('i-fl', pic(im.flight, '58% 50%') + '<div class="sun"></div><canvas class="wisp"></canvas>') + city +
     L('i-ck', pic(im.cockpit, '60% 40%') + '<div class="glow"></div><div class="scr"></div>') +
     L('i-ap', '<canvas class="app"></canvas>') +
     L('i-rn', pic(im.runway, '70% 60%')) +
@@ -459,6 +471,8 @@ function intro() {
     '<button type="button" class="m skip">Skip to landing</button>';
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
   const q = (s) => $(s, o), lay = {}; ['fl', 'ck', 'ap', 'rn', 'f1', 'f2', 'f3', 'br'].forEach((k) => { lay[k] = q('.lay.i-' + k); });
+  const vid = q('.i-bv video'); if (vid) lay.bv = q('.lay.i-bv');
+  let B = 0; // seconds of fly-over before the old timeline starts
   const first = (k) => lay[k].firstElementChild;
   const stage = q('.stage'), cap = q('.cap'), warn = q('.warn'), lamp = q('.lamp'), ttl = q('.ttl'), hud = q('.hud'), flash = q('.flash'), grain = q('.grain');
   const alt = q('.alt'), hdg = q('.hdg'), fu = q('.fu'), bt = q('.bar.t'), bb = q('.bar.b'), ac = q('.app'), wc = q('.wisp');
@@ -519,14 +533,15 @@ function intro() {
     return h * 3.281;
   };
   const DUR = 14.6; let t0 = 0, raf = 0, done = false, n = 0;
-  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); window.removeEventListener('resize', size); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
+  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); if (vid) vid.pause(); window.removeEventListener('resize', size); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
   q('.skip').addEventListener('click', end);
   document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { end(); document.removeEventListener('keydown', esc); } });
   const say = (txt, a) => { if (a > 0 && cap.textContent !== txt) cap.textContent = txt; };
   const frame = (now) => {
-    const T = Math.min(DUR, (now - t0) / 1000); n++;
+    const R = (now - t0) / 1000, T = Math.min(DUR, R - B); n++;
     const O = { fl: fade(T, 0, 0.9, 2.8, 3.4), ck: fade(T, 2.8, 3.4, 5.5, 6.1), ap: T < 8.8 ? cl((T - 5.5) / 0.6) : 0, rn: T >= 8.8 && T < 10.6 ? 1 : 0,
       f1: T >= 10.6 && T < 11.15 ? 1 : 0, f2: T >= 11.15 && T < 11.7 ? 1 : 0, f3: T >= 11.7 && T < 12.25 ? 1 : 0, br: T >= 12.25 ? 1 : 0 };
+    if (lay.bv) { O.bv = B ? cl(Math.min(R / 0.5, 1 - (R - B) / 0.9)) : 0; if (O.bv > 0) vid.style.transform = 'scale(' + (1.03 + 0.03 * R / B) + ')'; }
     Object.keys(O).forEach((k) => { lay[k].style.opacity = O[k]; });
     // 1. in flight: the aircraft travels nose-first (left), cloud passes behind it
     if (O.fl > 0) { const p = T / 3.4; first('fl').style.transform = 'scale(' + (1.13 - 0.07 * p) + ') translate(' + (3.5 - 7 * p) + '%,' + (1.2 - 2.4 * p + Math.sin(T * 2.1) * 0.3) + '%) rotate(' + (1.4 - 2.6 * ss(p)) + 'deg)'; q('.sun').style.opacity = 0.75 + 0.2 * Math.sin(T * 2.6); drawWisps(T); }
@@ -545,8 +560,9 @@ function intro() {
     if (O.br) first('br').style.transform = 'scale(' + (1.16 - 0.06 * ss((T - 12.25) / 2.3)) + ') translateX(9%)';
     if (T >= 8.8) altFt = 0;
     const a1 = fade(T, 0.7, 1.1, 1.8, 2.1), a3 = fade(T, 6.1, 6.5, 8.5, 8.8), a4 = fade(T, 8.95, 9.1, 10.4, 10.6), a5 = T >= 10.6 && T < 12.25 ? 1 : 0;
-    say('Evening patrol · Over Middle River, Maryland', a1); say(T < 7.6 ? 'Final approach · Runway 15' : 'Cleared to land', a3); say('Wheels down', a4); say('Now refueling', a5);
-    cap.style.opacity = Math.max(a1, a3, a4, a5);
+    const a0 = B ? fade(R, 0.6, 1.0, B - 0.9, B - 0.4) : 0;
+    say('Evening patrol · Over Baltimore, Maryland', a0); say(B ? 'Over Middle River, Maryland' : 'Evening patrol · Over Middle River, Maryland', a1); say(T < 7.6 ? 'Final approach · Runway 15' : 'Cleared to land', a3); say('Wheels down', a4); say('Now refueling', a5);
+    cap.style.opacity = Math.max(a0, a1, a3, a4, a5);
     ttl.style.opacity = cl((T - 12.6) / 0.5); ttl.style.transform = 'translateY(' + (1 - ss((T - 12.6) / 0.6)) * 14 + 'px)';
     alt.textContent = String(Math.max(0, Math.round(altFt / 10) * 10)).padStart(4, '0');
     hdg.textContent = String(Math.round(T < 2.8 ? 330 : T < 5.5 ? lerp(330, 150, (T - 2.8) / 2.7) : 150 + (T < 8.8 ? Math.sin(T * 2) : 0))).padStart(3, '0');
@@ -561,9 +577,15 @@ function intro() {
     if (T >= DUR) end(); else raf = requestAnimationFrame(frame);
   };
   // hold on black until the pictures are in and the tab is on screen, then start the clock
-  const ready = Promise.all($$('img', o).map((x) => x.complete ? 1 : new Promise((res) => { x.onload = x.onerror = res; })));
+  const ready = Promise.all($$('img', o).map((x) => x.complete ? 1 : new Promise((res) => { x.onload = x.onerror = res; }))
+    .concat(vid ? [new Promise((res) => { if (vid.readyState >= 3) res(); else { vid.addEventListener('canplaythrough', res, { once: true }); vid.addEventListener('error', res, { once: true }); } })] : []));
   const wait = new Promise((res) => setTimeout(res, 5000));
-  const go = () => { if (done) return; t0 = performance.now(); raf = requestAnimationFrame(frame); };
+  const go = () => {
+    if (done) return;
+    // play the clip only if it is ready; otherwise skip straight to the stills
+    if (vid && vid.readyState >= 3) { B = 3.6; try { vid.currentTime = 0; const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* stays on its first frame */ } }
+    t0 = performance.now(); raf = requestAnimationFrame(frame);
+  };
   Promise.race([ready, wait]).then(() => {
     if (document.visibilityState === 'visible') go();
     else document.addEventListener('visibilitychange', function vis() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', vis); go(); } });
