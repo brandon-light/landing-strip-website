@@ -64,3 +64,7 @@ The plane sound runs only while the plane is flying and landing. It stops once t
 - The choice lasts for the page visit, so "Replay the flight in" keeps the sound on.
 - Not built: radio voices, touchdown chirp, bar ambience (see the script above).
 
+## Second mix (23 Dec 2026): Brandon heard nothing
+
+He pressed "Sound on" on the live preview and heard nothing. The track was playing (measured at the output: about -20 dBFS, context running), but three quarters of its energy sat below 200 Hz, which laptop and phone speakers barely reproduce. `site/audio/engine-b.mp3` is the remix: sub-bass cut at 55 Hz, strong soft-clipped harmonics between 160 Hz and 2.4 kHz, compressed, normalised to -13 LUFS. Measured at the output it is about -15.6 dBFS with 48% of the energy above 200 Hz (was 26%), roughly 7 dB louder in the range small speakers play. Gain in `site.js` is now 1.0. Still not confirmed by ear.
+
