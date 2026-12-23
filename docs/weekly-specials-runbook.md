@@ -2,7 +2,8 @@
 
 Brandon, 23 December 2026: the bar posts new Chef Specials every Thursday. Once the site is live he wants
 this done every Thursday: check the bar's Instagram, put the new specials on the site, make new pictures,
-publish. Not scheduled yet. Two things need his answer before it runs on its own (see the end).
+publish. Not scheduled yet: it starts once the site is live. He decided the same day that each week's
+update waits for his OK (see the end).
 
 ## Steps
 
@@ -24,7 +25,18 @@ publish. Not scheduled yet. Two things need his answer before it runs on its own
 7. Check the home and menu pages at 1440 and 390 wide: pictures load, no sideways scroll, no console errors.
 8. Commit, push, publish (see CLAUDE.md for how the preview is published).
 
-## To settle with Brandon before this runs unattended
+## Brandon's OK, every week
 
-- Publish on its own, or wait for his OK each week?
-- A standing picture budget (for example up to $0.56 a week), since paid generation needs his yes.
+Brandon, 23 December 2026: "Wait for my OK." The update never publishes on its own.
+
+- Steps 1 to 3 and 5 can be prepared without asking (reading Instagram and editing the data files on this
+  computer cost nothing and publish nothing). Do not commit, push or publish them yet.
+- Then stop and send him one short note: what the bar posted, what changes on the site, and how many
+  pictures are needed at what cost (model and price, for example "2 pictures on Nano Banana Pro Edit,
+  $0.28"). Wait for his yes.
+- On his yes: make the pictures (step 4), then steps 6 to 8.
+- No standing picture budget has been agreed. The weekly yes covers that week's quoted cost and nothing
+  more. (Asking once for both the pictures and the publishing is how this was set up after his answer; he
+  did not word it that way himself, so change it if he wants the two asked separately.)
+- If he does not answer, the site keeps last week's specials. `specials.json` hides the section nine days
+  after `week_of`, so a stale week does not stay up for long.
