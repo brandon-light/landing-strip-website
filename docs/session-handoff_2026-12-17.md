@@ -127,3 +127,24 @@ Checked: all 7 pages at 1440 and 390 wide, no sideways scroll, no console errors
 - **Wording (Brandon, 23 Dec):** "mess hall" is not used; the home page marker above the food section reads "The dining hall" (the section id is `dining`). "The Hangar" stays the name of the dining room.
 - **Rooms on the flight schedule (Brandon, 23 Dec):** the gate "MESS" is gone. The Hangar is the dining hall, so Taco Tuesday, Crab Cake Friday and brunch show HANGAR. Wing Wednesday is at the bar and in the Hangar: gate "BAR + HANGAR" in `events.json`, drawn as BAR+HANGAR. The board is 44 tiles wide now (gate column 10).
 - **Food reshoot (23 Dec):** cream of crab, crab cakes, Smash Burger and the Landing Strip steak redone as plain plates on the marble-look table (8 takes, $1.12, originals and pick sheet in `assets-src/generated/food-2026-12-23/`). In use: creamcrab-a, crabcakes-a, burger-b, steak-a, chosen by Claude; Brandon had not picked yet. They replace the old pictures on the home page tiles, the menu page top and banners, the Friday deal and the opening sequence. Still old style (dark wooden table): the crab dip picture `f-crabdip-baguette.jpg` on the home page, the menu page and in the opening sequence. Seen but not changed: on phones the menu page banner headlines wrap to two lines and the second line is cut off.
+
+## Opening sequence and card pictures (23 Dec, later)
+
+Brandon's notes on the reshoot and the opening sequence ("the video"):
+
+- Food: not every dish in the same shot; close, only the table behind; the steak and crab cake plates must not have the same sides.
+- Opening sequence: update the crab dip; add a section flying over Baltimore; the landing-strip scene looks "way too 3D animated"; the end scene must be the friendly eagle, not the one with the goggles down.
+- Specials card: the plate must sit in the middle of the picture.
+
+Done (commit 30b06b5, live on the preview):
+
+- End scene uses `img/s-bar-patch.webp` (the hero eagle). Phone framing set in `site.css` (`.intro .i-br img`).
+- Crab dip reshot close on the marble table, 2 takes, $0.28. Take A in use as `img/f-crabdip-m.webp` (opening sequence and menu page). Claude chose the take.
+- Card pictures re-cut with the plate centred: `img/preview/wings-marble-pol.webp`, `tacos-marble-pol.webp`, `drinks-marble-pol.webp`, `img/f-crabcakes-m-pol.webp` (`tonight_placeholder` / `tonight_photo` in `deals.json`).
+
+Not done, waiting for Brandon's yes on cost (quoted: 8 pictures, $1.12, Nano Banana Pro Edit):
+
+- Baltimore fly-over scene for the opening sequence (2 takes). A 1980s Library of Congress photograph of the Inner Harbor (Carol M. Highsmith Archive, item 2011634087, no known restrictions) was found as a possible real base; not downloaded.
+- A photographic runway approach to replace the canvas-drawn `drawApp` scene (2 takes). Claude read "the landing strip where they actually land" as that drawn scene, not `img/runway.jpg`; not confirmed.
+- Cream of crab, crab cakes, smash burger and steak again, one each, each from its own angle, table only. Sides for the crab cakes not chosen; Claude's suggestion is coleslaw and hand-cut fries.
+
