@@ -72,3 +72,7 @@ He pressed "Sound on" on the live preview and heard nothing. The track was playi
 
 Checked: the Mac's output is the built-in speakers at volume 100, not muted. In the app's browser pane and in Chrome the audio context is running with a real output path, and the engine measures about -15.8 dBFS at the source. Played once in his Chrome by me. Not yet known where he was listening or whether he heard the Chrome run. Added `navigator.audioSession.type = 'playback'` so an iPhone with its ring switch on silent still plays the engine after "Sound on" (Web Audio is otherwise muted by that switch).
 
+## Resolved, and the throttle curve (23 Dec 2026)
+
+Brandon hears it now; the silence came down to which browser he was listening in, not the site. His note: throttle the engine down a little more, a little sooner before it lands, for a more realistic up and down. The level now runs: full through Baltimore, the flight and the cockpit; eases back to about 55% (and drops in pitch) over the approach, starting about four seconds before touchdown; a small touch of power just before the flare (to about 65%); then cut and faded out over the roll-out. Numbers are in the `thr` and `blip` terms in `intro()` in `site/js/site.js`.
+
