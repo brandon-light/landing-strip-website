@@ -13,6 +13,11 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+[[headers]]
+  for = "/audio/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
 # Preview only (Brandon, 20 Dec 2026): keep the netlify.app address out of search engines.
 # REMOVE this block when the bar's real web address goes live (see docs/go-live-punch-list.md).
 [[headers]]

@@ -463,8 +463,10 @@ $$('form').forEach((form) => {
 });
 
 /* ---------- the intro: final approach ---------- */
+// Engine sound for the opening sequence. Browsers start video silent, so it stays off until the visitor turns it on.
+const engine = { on: false, ctx: null, gain: null, buf: null, src: null, loading: null };
 function intro() {
-  const im = DATA.intro || {};
+  const im = Object.assign({}, DATA.intro); if (navigator.connection && navigator.connection.saveData) { delete im.city; delete im.landing; }
   const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Opening sequence');
   const L = (cls, inner) => '<div class="lay ' + cls + '">' + inner + '</div>';
   // on an upright phone the food uses the tall frames, where the dish spans the width
@@ -484,7 +486,7 @@ function intro() {
     '<div class="warn"><span class="st lamp">Low fuel</span><span class="m l1">Tank: nearly empty. Pilot: hungry and thirsty.</span><span class="m l2">Nearest refueling station:</span><span class="h l3">The Landing Strip</span><span class="s l4">Bar &amp; Grill</span><span class="m l5">Middle River, MD · Runway 15 · Turning inbound</span></div>' +
     '<div class="ttl"><span class="s">Middle River’s #1</span><span class="h">Refueling<br>station.</span></div>' +
     '<div class="hud m"><span class="x">ALT <b class="alt">2400</b> FT</span><span class="x">HDG <b class="hdg">330</b>°</span><span>FUEL <b class="fu">4</b>%</span></div>' +
-    '<button type="button" class="m skip">Skip to landing</button>';
+    '<div class="ctl">' + (im.sound && (window.AudioContext || window.webkitAudioContext) ? '<button type="button" class="m snd" aria-pressed="false">Sound on</button>' : '') + '<button type="button" class="m skip">Skip to landing</button></div>';
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
   const q = (s) => $(s, o), lay = {}; ['fl', 'ck', 'ap', 'rn', 'f1', 'f2', 'f3', 'br'].forEach((k) => { lay[k] = q('.lay.i-' + k); });
   const vid = q('.i-bv video'); if (vid) lay.bv = q('.lay.i-bv');
@@ -553,8 +555,20 @@ function intro() {
   };
   // the food runs from F0 to F1, FD seconds a dish; everything after it starts S later than it used to
   const F0 = 10.6, FD = 1.9, F1 = F0 + 3 * FD, S = F1 - 12.25, DUR = 14.6 + S; let t0 = 0, raf = 0, done = false, n = 0;
-  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); if (vid) vid.pause(); if (lvid) lvid.pause(); window.removeEventListener('resize', size); window.removeEventListener('resize', seat); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
+  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); sStop(); if (vid) vid.pause(); if (lvid) lvid.pause(); window.removeEventListener('resize', size); window.removeEventListener('resize', seat); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
   q('.skip').addEventListener('click', end);
+  // the engine runs while the plane is in the air and winds down once it has landed; nothing plays over the food or the bar
+  const snd = q('.snd');
+  const sStop = () => { if (engine.src) { try { engine.src.stop(); } catch (e) { /* never started */ } engine.src.disconnect(); engine.src = null; } };
+  const sStart = () => { if (!engine.on || done || engine.src || !engine.buf) return; const s = engine.ctx.createBufferSource(); s.buffer = engine.buf; s.loop = true; s.connect(engine.gain); engine.gain.gain.value = 0; s.start(0, 0.3); engine.src = s; };
+  const sOn = () => {
+    if (!engine.ctx) { engine.ctx = new (window.AudioContext || window.webkitAudioContext)(); engine.gain = engine.ctx.createGain(); engine.gain.gain.value = 0; engine.gain.connect(engine.ctx.destination); }
+    if (engine.ctx.state === 'suspended') engine.ctx.resume();
+    if (!engine.loading) engine.loading = fetch(im.sound).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => engine.ctx.decodeAudioData(b, res, rej))).then((b) => { engine.buf = b; }).catch(() => { engine.loading = null; });
+    engine.loading.then(sStart);
+  };
+  const sShow = () => { snd.setAttribute('aria-pressed', engine.on ? 'true' : 'false'); snd.textContent = engine.on ? 'Sound off' : 'Sound on'; };
+  if (snd) { sShow(); if (engine.on) sOn(); snd.addEventListener('click', () => { engine.on = !engine.on; sShow(); if (engine.on) sOn(); else sStop(); }); }
   document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { end(); document.removeEventListener('keydown', esc); } });
   const say = (txt, a) => { if (a > 0 && cap.textContent !== txt) cap.textContent = txt; };
   const frame = (now) => {
@@ -563,6 +577,7 @@ function intro() {
       f1: T >= F0 && T < F0 + FD + 0.6 ? 1 : 0, f2: T < F0 + 2 * FD + 0.6 ? cl((T - F0 - FD) / 0.5) : 0, f3: T < F1 ? cl((T - F0 - 2 * FD) / 0.5) : 0, br: T >= F1 ? 1 : 0 };
     if (lay.bv) { O.bv = B ? cl(Math.min(R / 0.5, 1 - (R - B) / 0.9)) : 0; if (O.bv > 0) vid.style.transform = 'scale(' + (1.03 + 0.03 * R / B) + ')'; }
     if (lay.lv) { O.lv = LV && T < F0 + 0.6 ? cl((T - 5.5) / 0.6) : 0; if (LV && !lvOn && T >= 5.5) { lvOn = true; try { lvid.currentTime = 0; const pr = lvid.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* stays on its first frame */ } } if (O.lv > 0 && tall) lvid.style.objectPosition = lerp(52, 78, ss((T - 5.5) / 5)) + '% 50%'; }
+    if (snd) { const p = T < TD ? 0 : cl((T - TD) / Math.min(2, F0 - 0.2 - TD)); if (engine.src) { engine.gain.gain.setTargetAtTime(0.9 * cl(R / 0.8) * (1 - p) * (1 - p), engine.ctx.currentTime, 0.04); engine.src.playbackRate.value = 1 - 0.3 * p; if (p >= 1) sStop(); } snd.style.visibility = p >= 1 ? 'hidden' : ''; }
     Object.keys(O).forEach((k) => { lay[k].style.opacity = O[k]; });
     // 1. in flight: the aircraft travels nose-first (left), cloud passes behind it
     if (O.fl > 0) { const p = T / 3.4; first('fl').style.transform = 'scale(' + (1.13 - 0.07 * p) + ') translate(' + (3.5 - 7 * p) + '%,' + (1.2 - 2.4 * p + Math.sin(T * 2.1) * 0.3) + '%) rotate(' + (1.4 - 2.6 * ss(p)) + 'deg)'; q('.sun').style.opacity = 0.75 + 0.2 * Math.sin(T * 2.6); drawWisps(T); }

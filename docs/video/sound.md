@@ -57,3 +57,10 @@ ffmpeg, from the cut's timeline:
 
 The plane sound runs only while the plane is flying and landing. It stops once the plane has landed: no engine over the food or the bar. In the current timeline that means the engine plays from the start, through the Baltimore clip, the flight and the cockpit, to the touchdown in the landing clip, then fades out over the roll-out (about one second) and is silent from "Now refueling" on. No sound has been generated yet.
 
+## What is built (23 Dec 2026)
+
+- `site/audio/engine.mp3` is fetched only when a visitor presses "Sound on" (top right of the opening sequence, next to "Skip to landing"). Nothing plays until then.
+- It plays through Web Audio (a gain node), because iPhones ignore `audio.volume`. Full level from the start to the touchdown, then it fades and drops in pitch over about 1.75 s and stops; the button hides once the engine has stopped. Silent over the food and the bar.
+- The choice lasts for the page visit, so "Replay the flight in" keeps the sound on.
+- Not built: radio voices, touchdown chirp, bar ambience (see the script above).
+

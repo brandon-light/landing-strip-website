@@ -182,3 +182,11 @@ Total spent so far: $2.63. Balance: $30.85.
 | --- | --- | --- | --- |
 | raw/landing-draft-a.mp4 (not in git); encoded to `site/video/landing-480.mp4` | `bytedance/seedance-2.5/reference-to-video`, references `frames/flight-ace.jpg` and `site/img/runway.jpg`, 5 s, 480p draft (`draft: true`, 854x480, 24 fps), 16:9, audio off. Prediction and draft id `9f6c1931ee3e4dbbb58a8f2854923c4e` | $0.63 (balance $22.53 to $21.90) | One take. The plane comes down over the wet runway at dusk, touches at about 2.8 s with a little spray and rolls on. Plane and friendly eagle stay on model; the setting matches the runway still. Propeller blades read as blades, not a blur. In the opening sequence it replaces the drawn approach and the runway still. The same take can be finished at 1080p with `bytedance/seedance-2.5/draft-complete` until 30 Dec 2026 (listed $0.246/s, about $1.23), not run. |
 
+### 1080 finals and engine sound (Brandon, 23 Dec 2026: "Yes, make it" and "I want it all 1080")
+
+| File | Tool and settings | Cost | Verdict |
+| --- | --- | --- | --- |
+| raw/landing-1080-a.mp4 (not in git); encoded to `site/video/landing-1080.mp4` (H.264, 2.5 MB) | Atlas Cloud `bytedance/seedance-2.5/draft-complete`, draft `9f6c1931ee3e4dbbb58a8f2854923c4e`, 1080p, prediction `2d608c3fdbbc4ff7adff7d17aaf140d7` | listed $0.246/s, about $1.24; check the balance for the exact charge | Same shot as the draft, native 1920x1080. The wheels touch at about 3.15 s (the draft touched at 2.8 s), so `landingTouch` is 3.15. |
+| raw/baltimore-1080-a.mp4 (not in git); encoded to `site/video/baltimore-1080.mp4` (H.264, 3.6 MB) | Magnific video upscale, Precision mode, strength 60, 854x480 to 1920x1080, source `raw/baltimore-test-a.mp4` | 2,297 plan credits | Faithful: panel lines, rivets and the jacket flag come up sharp, the eagle's face is unchanged. |
+| `docs/video/sound/engine-take-1.mp3`, `engine-take-2.mp3`; mixed to `site/audio/engine.mp3` (16 s, 225 KB) | Magnific sound effect (ElevenLabs), 20 s, two takes: a 1940s single-engine fighter in level flight | 200 plan credits | Both are steady low piston drones. Take 2 has more body above 80 Hz, so it is the one used; the mix adds soft-clipped harmonics above 220 Hz so a phone speaker can reproduce it (25% of the energy is now above 200 Hz; it was 8%). Chosen by measurement, not by ear: Brandon should listen. |
+
