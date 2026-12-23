@@ -54,3 +54,13 @@ confirms they match, or real photos replace them.
   20 December 2026). Take A, cut out from its sky-blue background, is `site/img/eaglet.webp` on the
   kids page and the menu page banner. Take B is in `site/_mock-ph/eaglet-b.webp`. `pick-sheet-eaglet.jpg`
   shows both beside the old picture.
+
+## food-2026-12-23/
+- tacos-a.jpg (three fish tacos, after the menu's Baja Tacos) and drinks-a.png (two iced drinks in clear
+  cups), both on the marble-look table with shrimp-a as the table and room reference. Nano Banana Pro Edit
+  on Atlas Cloud, $0.14 each, $0.28 (Brandon: "Yes, 2 for $0.28", 23 December 2026). They replace the two
+  Google guest photos that stood in for Tuesday and Thursday on localhost.
+- Web copies in `site/img/preview/`: `tacos-marble.webp`, `drinks-marble.webp`, and a new crop of
+  `wings-marble-b.webp` (Brandon, 23 Dec: the wings sat off-centre on phones). In each, the top is cropped
+  close and the near table is drawn taller, so the plate or cups sit centred above the price sign.
+

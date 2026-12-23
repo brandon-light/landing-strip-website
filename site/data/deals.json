@@ -10,8 +10,8 @@
   "alt": "A bottle of Corona Extra",
   "tonight": "Tacos, fajitas and quesadillas all day, with $3 Coronas and $5 margaritas.",
   "tonight_photo": "",
-  "tonight_placeholder": "_mock-ph/tacos.webp",
-  "tonight_alt": "Tacos at the bar"
+  "tonight_placeholder": "img/preview/tacos-marble.webp",
+  "tonight_alt": "Three fish tacos with cabbage, cilantro and a lime wedge"
  },
  {
   "day": "Wed",
@@ -35,13 +35,13 @@
   "extra": "2 for $1",
   "price": "241",
   "photo": "",
-  "placeholder": "_mock-ph/drinks.webp",
+  "placeholder": "img/preview/drinks-marble.webp",
   "fit": "",
-  "alt": "Cocktails at the bar",
+  "alt": "Two iced drinks with straws, one orange and one red",
   "tonight": "2 for $1 drinks all day, live music at 6 and DJ Ron upstairs at 9.",
   "tonight_photo": "",
-  "tonight_placeholder": "_mock-ph/drinks.webp",
-  "tonight_alt": "Cocktails at the bar"
+  "tonight_placeholder": "img/preview/drinks-marble.webp",
+  "tonight_alt": "Two iced drinks with straws, one orange and one red"
  },
  {
   "day": "Fri",
