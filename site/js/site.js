@@ -320,6 +320,16 @@ function renderReviews() {
   $('[data-reviews-quotes]', el).innerHTML = R.quotes.map((q) => '<blockquote><p>“' + esc(q.text) + '”</p><cite class="d">' + esc(q.name) + ' · Google review</cite></blockquote>').join('');
 }
 
+/* junior pilots: the eaglet tosses his toy plane for one loop, when the banner comes into view, on hover and when the menu opens */
+(function setupToss() {
+  const f = $('.kfig'); if (!f || reduced) return;
+  const go = () => f.classList.add('go');
+  $('.kplane', f).addEventListener('animationend', (e) => { if (e.target.classList.contains('kplane')) f.classList.remove('go'); });
+  f.addEventListener('pointerenter', go);
+  const d = f.closest('details'); if (d) d.addEventListener('toggle', go);
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(go, 600); } }, { threshold: 0.6 }); io.observe(f); }
+})();
+
 /* menu page: a link to #kids opens the kids menu where it sits */
 function openKids() { const k = document.getElementById('kids'); if (k && location.hash === '#kids') k.open = true; }
 window.addEventListener('hashchange', openKids); openKids();

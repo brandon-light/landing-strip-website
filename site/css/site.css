@@ -415,4 +415,18 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 @keyframes kidsin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.kids-d[open]>.kids-body{animation:none}.kids-cue,.kids-cue svg{transition:none}}
 @media(max-width:720px){.kids-body{margin:0 8px 8px;padding:20px 18px 22px}}
+/* junior pilots banner: clouds behind the words, and the eaglet tosses his toy plane for one loop */
+.kd1{right:-30px;top:20px;width:156px}
+.kd2{left:59%;top:30px;width:92px;opacity:.6}
+.kd3{left:66%;bottom:22px;width:128px}
+.kfig{position:relative;flex:none;width:210px;display:block;--kr:92px;--kdx:-170px}
+.kfig>img{display:block;width:100%;height:auto}
+.kfly{position:absolute;left:.11%;top:.38%;width:41.55%;display:block}
+.kplane{display:block;width:100%;height:auto;transform-origin:calc(50% - var(--kr)*.14) calc(50% + var(--kr)*.99)}
+.kfig.go .kfly{animation:kdrift 2.7s ease-in-out}
+.kfig.go .kplane{animation:kloop 2.7s cubic-bezier(.45,.05,.35,1)}
+@keyframes kloop{0%{transform:rotate(0) scale(1)}50%{transform:rotate(-180deg) scale(.86)}100%{transform:rotate(-360deg) scale(1)}}
+@keyframes kdrift{0%,100%{transform:translate(0,0)}12%{transform:translate(-26px,-12px)}58%{transform:translate(var(--kdx),4px)}}
+@media(max-width:860px){.kd1{right:-22px;top:auto;bottom:236px;width:104px}.kd2{left:-22px;top:auto;bottom:128px;width:112px;opacity:.78}.kd3{left:24%;bottom:26px;width:84px;opacity:.6}.kfig{margin-left:auto;--kr:54px;--kdx:-34px}}
+@media(prefers-reduced-motion:reduce){.kfig.go .kfly,.kfig.go .kplane{animation:none}}
 
