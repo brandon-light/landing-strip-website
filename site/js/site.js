@@ -336,7 +336,7 @@ function renderReviews() {
   window.addEventListener('load', () => setTimeout(() => {
     const id = location.hash.slice(1), el = id && id !== 'replay' && document.getElementById(id);
     if (!el || touched || $('.intro')) return;
-    const top = el.getBoundingClientRect().top; if (top < 0 || top > innerHeight * 0.5) el.scrollIntoView();
+    const top = el.getBoundingClientRect().top; if (top < 0 || top > innerHeight * 0.5) el.scrollIntoView({ behavior: 'instant', block: 'start' });
   }, 350));
 })();
 
@@ -561,7 +561,7 @@ function intro() {
     if (T >= 8.8) altFt = 0;
     const a1 = fade(T, 0.7, 1.1, 1.8, 2.1), a3 = fade(T, 6.1, 6.5, 8.5, 8.8), a4 = fade(T, 8.95, 9.1, 10.4, 10.6), a5 = T >= 10.6 && T < 12.25 ? 1 : 0;
     const a0 = B ? fade(R, 0.6, 1.0, B - 0.9, B - 0.4) : 0;
-    say('Evening patrol · Over Baltimore, Maryland', a0); say(B ? 'Over Middle River, Maryland' : 'Evening patrol · Over Middle River, Maryland', a1); say(T < 7.6 ? 'Final approach · Runway 15' : 'Cleared to land', a3); say('Wheels down', a4); say('Now refueling', a5);
+    say('Evening patrol · Over Baltimore', a0); say(B ? 'Approaching Middle River' : 'Evening patrol · Over Middle River, Maryland', a1); say(T < 7.6 ? 'Final approach · Runway 15' : 'Cleared to land', a3); say('Wheels down', a4); say('Now refueling', a5);
     cap.style.opacity = Math.max(a0, a1, a3, a4, a5);
     ttl.style.opacity = cl((T - 12.6) / 0.5); ttl.style.transform = 'translateY(' + (1 - ss((T - 12.6) / 0.6)) * 14 + 'px)';
     alt.textContent = String(Math.max(0, Math.round(altFt / 10) * 10)).padStart(4, '0');
