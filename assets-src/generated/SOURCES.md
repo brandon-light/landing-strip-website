@@ -103,3 +103,15 @@ Atlas Cloud, `google/nano-banana-pro/edit`, 2 takes, $0.28. Reference: a strip o
 Claude chose take A; Brandon has not picked between them.
 
 Card pictures cut the same day from existing takes, plate centred (Brandon's note on the wings card): `site/img/preview/wings-marble-pol.webp` (wings-b, mirrored), `tacos-marble-pol.webp`, `drinks-marble-pol.webp`, and `site/img/f-crabcakes-m-pol.webp`.
+
+## Four dishes, second reshoot, 23 December 2026
+
+Atlas Cloud, `google/nano-banana-pro/edit`, 4 pictures, $0.56 (Brandon: "the 4 dish images, you can run the images"). Same marble-only reference as the crab dip. Each dish from its own angle, close, only the table behind, and different sides on the steak and crab cake plates.
+
+- `food-2026-12-23/creamcrab-c.png`: overhead, cup on a saucer with loose oyster crackers and a spoon.
+- `food-2026-12-23/crabcakes-c.jpg`: steep view, hand-cut fries, coleslaw, lemon, tartar. A dark corner top left is cropped out of every web copy.
+- `food-2026-12-23/burger-c.png`: three-quarter front view with house-made chips. A strip of room shows along the top of the master; every web copy is cut below it.
+- `food-2026-12-23/steak-c.jpg`: New York strip with mashed potatoes and broccoli. Brandon, 23 December: he does not want the steak shown cut or eaten; this one shows a cut end and is to be redone whole.
+
+Web copies: `site/img/f-*-n-t.webp` (home tiles), `f-*-n-w.webp` (menu banners), `f-crabcakes-n.webp`, `f-smashburger-n.webp`, `f-crabcakes-n-deal.webp`, `f-crabcakes-n-pol.webp`. The `-m` copies from the first reshoot stay in `site/img/` for going back.
+

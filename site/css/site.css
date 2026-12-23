@@ -388,3 +388,15 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
    and wholly above the price sign */
 .fu-ph>img.cut,.fu-ph>img.wht{padding-bottom:calc(var(--fu-sign,210px) + 44px)}
 .fu-ph>img.wht{padding-left:4%;padding-right:4%;padding-top:7%;object-position:50% 100%}
+/* menu page, chef specials on wide screens: headline and the featured special across the top,
+   the rest of the specials in three columns underneath, so no column is left empty */
+@media(min-width:1000px){
+.sp-menu{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}
+.sp-menu>.sp-head{padding:48px 20px 44px 40px!important}
+.sp-menu>.sp-feat{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:40px;row-gap:8px!important;padding:0 48px 40px 16px!important}
+.sp-menu>.sp-feat>.pol{grid-column:1;grid-row:1/5;align-self:start}
+.sp-menu>.sp-feat>div:not(.pol){grid-column:2;grid-row:2;margin-top:0!important}
+.sp-menu>.sp-feat>p{grid-column:2;grid-row:3}
+.sp-menu>.sp-list{grid-column:1/-1;border-left:0!important;border-top:3px dashed #13294B;padding:22px 40px 40px!important}
+.sp-menu>.sp-list>[data-specials="list"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:44px}
+}

@@ -148,3 +148,10 @@ Not done, waiting for Brandon's yes on cost (quoted: 8 pictures, $1.12, Nano Ban
 - A photographic runway approach to replace the canvas-drawn `drawApp` scene (2 takes). Claude read "the landing strip where they actually land" as that drawn scene, not `img/runway.jpg`; not confirmed.
 - Cream of crab, crab cakes, smash burger and steak again, one each, each from its own angle, table only. Sides for the crab cakes not chosen; Claude's suggestion is coleslaw and hand-cut fries.
 
+## Four dishes again, and the chef specials card (23 Dec, evening)
+
+- Four dishes reshot (4 pictures, $0.56) and placed: home tiles, menu banners, menu page top, opening sequence, Friday deal. Brandon: "Overall, I think these are great", but the steak must not look cut or eaten. The steak picture in use still shows a cut end; redo it whole (1 picture, $0.14, needs his yes).
+- The Friday deal picture (`f-crabcakes-n-deal.webp`) was checked as a file, not on the page: the home page only shows it on Fridays.
+- Menu page, chef specials on desktop: Brandon said the card left "a ton of empty space" beside the long list. From 1000px up the card is now a grid: headline and the featured special across the top, the other specials in three columns below (`.sp-menu` rules at the end of `site.css`). Phones are unchanged. Not shown to him as a mock-up first; easy to undo by removing those rules.
+- Video: Brandon wants real video for the Baltimore fly-over and the runway, and asked what a whole cartoon intro made with Seedance would cost. Options and prices were given in chat; nothing generated or downloaded. Atlas lists Seedance 2.5 at $0.125 per second and Seedance 2.5 Flash at $0.117 per second; the plan in `docs/video/README.md` still stands as the shot list. Stock footage found on Magnific (600 plan credits each, 215,497 credits available): "Cinematic Aerial View of Downtown Baltimore... Inner Harbor and Skyscrapers on Sunset Sunlight" and a cockpit view of a jet landing at sunrise.
+
