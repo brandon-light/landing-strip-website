@@ -274,11 +274,13 @@ function renderHoliday() {
     const today = dayStart();
     const dates = (H.dates || []).filter((d) => { const x = ymd(d.date); return x && x >= today; });
     const drinks = (H.cocktails || []).map((c) => '<div style="padding: 14px 0; border-bottom: 1px solid #2A4270"><h4 class="d" style="font-size: 27px">' + esc(c.name) + '</h4><p style="font-size: 16px; color: #E9DFC6">' + esc(c.description) + '</p></div>').join('');
-    if (el.dataset.holiday === 'cocktails') { el.innerHTML = '<h3 class="st" style="grid-column: 1 / -1; font-size: 18px; color: #C9A66B; margin-bottom: 4px">Holiday cocktails, through ' + esc(until.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })) + '</h3>' + drinks; return; }
+    const figs = (H.cocktails || []).map((c) => '<figure>' + (c.photo ? '<img loading="lazy" src="' + esc(c.photo) + '" alt="' + esc(c.alt || c.name) + '">' : '') + '<h3 class="d">' + esc(c.name) + '</h3><p>' + esc(c.description) + '</p></figure>').join('');
+    /* menu page: the same four pictures as the home page when every drink has one, else the plain list */
+    if (el.dataset.holiday === 'cocktails') { const pics = (H.cocktails || []).length && H.cocktails.every((c) => c.photo); el.innerHTML = '<h3 class="st" style="grid-column: 1 / -1; font-size: 18px; color: #C9A66B; margin-bottom: ' + (pics ? 20 : 4) + 'px">Holiday cocktails, through ' + esc(until.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })) + '</h3>' + (pics ? '<div class="hdrinks" style="grid-column: 1 / -1">' + figs + '</div>' : drinks); return; }
     const slot = $('[data-holiday-body]', el);
     if (!slot) return;
     const blurb = $('[data-holiday-blurb]', el); if (blurb && H.blurb) blurb.textContent = H.blurb;
-    slot.innerHTML = (H.cocktails || []).map((c) => '<figure>' + (c.photo ? '<img loading="lazy" src="' + esc(c.photo) + '" alt="' + esc(c.alt || c.name) + '">' : '') + '<h3 class="d">' + esc(c.name) + '</h3><p>' + esc(c.description) + '</p></figure>').join('');
+    slot.innerHTML = figs;
     startSnow($('[data-snow]', el));
   });
 }

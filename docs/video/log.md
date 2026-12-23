@@ -169,3 +169,10 @@ Total spent so far: about $2.57.
 | frames/s-crabdip-baguette.jpg | `site/img/s-crabdip.jpg` (brand guide) + `frames/ref-eagle-ace.png`, Nano Banana 3 Edit, 2:3, 2k | about $0.06 | Pretzels gone; baguette slices, carrot and celery sticks; he scoops with a baguette slice. Eyes fixed: both look the same way, at the scoop, instead of one staring ahead (the googly look). Shirt lettering intact. On the home page as `site/img/s-crabdip-baguette.jpg`. |
 
 Total spent so far: $2.63. Balance: $30.85.
+
+### Baltimore fly-over test (Brandon, 23 Dec 2026: "Yes, run the test")
+
+| File | Model and settings | Cost | Verdict |
+| --- | --- | --- | --- |
+| raw/baltimore-test-a.mp4 (not in git) | `bytedance/seedance-2.5/reference-to-video`, reference `frames/flight-ace.jpg`, 5 s, 480p (854x480, 24 fps), 16:9, audio off | $0.63 ($0.126/s; balance $23.16 to $22.53) | Plane and the friendly eagle stay on model for the whole clip: open cockpit, goggles up, scarf streaming, propeller a blur, travels nose first to the left. City slides past with parallax at sunset: harbor with piers and boats, a glass pyramid, a brick building with smokestacks, brick rowhouses. It reads as a harbor city but is not an accurate Baltimore skyline (the towers are invented). No text or watermark. 480p is soft; a keeper needs 720p or 1080p. |
+
