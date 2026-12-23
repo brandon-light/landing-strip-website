@@ -382,3 +382,5 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 .kc2{left:47%;top:20px;width:88px;opacity:.6}
 .kc3{left:59%;bottom:24px;width:132px}
 @media(max-width:860px){.kc1{right:-22px;top:10px;width:86px}.kc2{left:-26px;top:auto;bottom:250px;width:120px;opacity:.78}.kc3{left:auto;right:-14px;bottom:36px;width:112px}}
+/* specials on phones: the featured photo sits below the list there, so it must not ride up over the menu button */
+@media(max-width:820px){[data-specials="feature"]>.pol{margin-top:8px!important}}
