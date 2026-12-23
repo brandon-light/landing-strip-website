@@ -64,3 +64,14 @@ confirms they match, or real photos replace them.
   `wings-marble-c.webp` (new name so browsers drop the old file) (Brandon, 23 Dec: the wings sat off-centre on phones). In each, the top is cropped
   close and the near table is drawn taller, so the plate or cups sit centred above the price sign.
 
+## drinks-2026-12-23/
+- coronas-a.jpg, coronas-b.jpg: a staged group of Corona Extra and Corona Light bottles with two
+  margaritas and limes on white, for the Tuesday deal (Brandon, 23 December 2026: "a group of the Coronas...
+  with the margarita, not in a bucket... with limes... like a stage scene"). Nano Banana Pro Edit on Atlas
+  Cloud with the site's Corona bottle picture as the label reference, $0.14 each, $0.28. Take B (two Extra,
+  two Light, two rocks margaritas) is in use: background flattened to pure white, cropped, saved as
+  `site/img/preview/coronas-margaritas.webp` and shown with `fit: "wht"` (multiplied onto the cream panel).
+  Take A is the alternative. `pick-sheet-coronas.jpg` shows both.
+- The labels are machine-drawn copies of real brand labels. Before the real launch, check them against real
+  bottles or swap in a real photograph.
+

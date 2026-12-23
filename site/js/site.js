@@ -206,7 +206,12 @@ function setupFuel() {
     if (old) old.remove();
     img.hidden = !p;
     if (p) { img.src = p; img.alt = r.alt || r.item; img.className = r.fit || ''; if (isPh(r, 'photo')) box.insertAdjacentHTML('afterbegin', mkTag); }
+    clear();
   };
+  /* cut-out pictures stop above the price sign, so the sign never covers a label */
+  const clear = () => { const sg = $('.fu-sign'); if (sg) img.parentNode.style.setProperty('--fu-sign', sg.offsetHeight + 'px'); };
+  addEventListener('resize', clear);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(clear);
   bs.forEach((b, i) => b.addEventListener('click', () => show(i)));
   let start = 0;
   for (let k = 0; k < 7; k++) { const nm = DAYNAME[(t + k) % 7], hit = D.findIndex((r) => nm.startsWith(r.day)); if (hit >= 0) { start = hit; break; } }
