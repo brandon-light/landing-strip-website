@@ -432,7 +432,7 @@ function intro() {
     L('i-ck', pic(im.cockpit, '60% 40%') + '<div class="glow"></div><div class="scr"></div>') +
     L('i-ap', '<canvas class="app"></canvas>') +
     L('i-rn', pic(im.runway, '70% 60%')) +
-    L('i-f1', pic(im.food1)) + L('i-f2', pic(im.food2)) + L('i-f3', pic(im.food3)) +
+    L('i-f1', pic(im.food1)) + L('i-f2', pic(im.food2, '50% 100%')) + L('i-f3', pic(im.food3, '50% 100%')) +
     L('i-br', pic(im.bar, '50% 35%') + '<div class="scr"></div>') +
     '</div><div class="vig"></div><div class="grain"></div><div class="flash"></div><div class="bar t"></div><div class="bar b"></div>' +
     '<p class="st cap"></p>' +

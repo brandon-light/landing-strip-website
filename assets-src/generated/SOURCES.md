@@ -64,6 +64,20 @@ confirms they match, or real photos replace them.
   `wings-marble-c.webp` (new name so browsers drop the old file) (Brandon, 23 Dec: the wings sat off-centre on phones). In each, the top is cropped
   close and the near table is drawn taller, so the plate or cups sit centred above the price sign.
 
+- Reshoot of four menu pictures (Brandon: the old ones "look too AI and are just over the
+  top"; approved 23 December: "Yes, 8 for $1.12"). Two takes each, Nano Banana Pro Edit on Atlas Cloud,
+  $0.14 a picture, $1.12, with shrimp-a as the table and room reference, 3:2, 1264 x 848:
+  creamcrab-a/b.jpg, crabcakes-a/b.jpg, burger-a/b.jpg, steak-a/b.png. `pick-sheet-reshoot.jpg` shows
+  all eight. On the site (chosen by Claude, Brandon may swap): creamcrab-a, crabcakes-a, burger-b,
+  steak-a; crabcakes-b is the Sides banner on the menu page.
+- Web copies in `site/img/`: `f-<dish>-m-t.webp` (square, home page tiles), `f-<dish>-m-w.webp` (wide,
+  menu page banners), `f-crabcakes-m.webp` and `f-smashburger-m.webp` (whole frame: menu page top and
+  the opening sequence), `f-crabcakes-m-deal.webp` (Friday deal: plate high, near table drawn taller so
+  it clears the price sign). The old pictures (`f-creamcrab.jpg`, `f-crabcakes-hd.jpg`,
+  `f-smashburger.jpg`, `f-steak.jpg`, all on wooden tables) are still in `site/img/` for the mock pages
+  and for going back.
+- creamcrab-a shows a cracker packet with the machine-drawn words "Oyster Crackers".
+
 ## drinks-2026-12-23/
 - coronas-a.jpg, coronas-b.jpg: a staged group of Corona Extra and Corona Light bottles with two
   margaritas and limes on white, for the Tuesday deal (Brandon, 23 December 2026: "a group of the Coronas...
