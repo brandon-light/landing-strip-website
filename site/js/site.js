@@ -320,6 +320,11 @@ function renderReviews() {
   $('[data-reviews-quotes]', el).innerHTML = R.quotes.map((q) => '<blockquote><p>“' + esc(q.text) + '”</p><cite class="d">' + esc(q.name) + ' · Google review</cite></blockquote>').join('');
 }
 
+/* menu page: a link to #kids opens the kids menu where it sits */
+function openKids() { const k = document.getElementById('kids'); if (k && location.hash === '#kids') k.open = true; }
+window.addEventListener('hashchange', openKids); openKids();
+document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href="#kids"]'); const k = a && document.getElementById('kids'); if (k) k.open = true; });
+
 function renderContent() { paintHours(); setupBoards(); renderMenu(); renderPrices(); renderSpecials(); renderDeals(); renderTonight(); renderHoliday(); renderReviews(); setupFuel(); setupRooms(); renderVisit(); }
 renderContent();
 const FILES = ['settings', 'events', 'deals', 'specials', 'menu', 'holiday', 'reviews'];

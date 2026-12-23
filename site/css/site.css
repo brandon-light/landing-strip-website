@@ -400,3 +400,19 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 .sp-menu>.sp-list{grid-column:1/-1;border-left:0!important;border-top:3px dashed #13294B;padding:22px 40px 40px!important}
 .sp-menu>.sp-list>[data-specials="list"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:44px}
 }
+/* menu page: the kids menu opens in place under the Junior Pilots banner */
+.kids-d>summary{list-style:none;cursor:pointer}
+.kids-d>summary::-webkit-details-marker{display:none}
+.kids-d>summary:focus-visible{outline:3px solid #13294B;outline-offset:-6px}
+.kids-cue{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 16px;font-size:20px;letter-spacing:.04em;text-transform:uppercase;border:2px solid #13294B;border-radius:3px;transition:background .18s,color .18s}
+.kids-d>summary:hover .kids-cue{background:#13294B;color:#F5EEDC}
+.kids-cue svg{transition:transform .2s}
+.kids-d[open] .kids-cue svg{transform:rotate(180deg)}
+.kids-d .kc-close,.kids-d[open] .kc-open{display:none}
+.kids-d[open] .kc-close{display:inline}
+.kids-body{background:#FBF8F1;margin:0 12px 12px;padding:26px 32px 30px;border-radius:3px}
+.kids-d[open]>.kids-body{animation:kidsin .28s ease-out both}
+@keyframes kidsin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.kids-d[open]>.kids-body{animation:none}.kids-cue,.kids-cue svg{transition:none}}
+@media(max-width:720px){.kids-body{margin:0 8px 8px;padding:20px 18px 22px}}
+
