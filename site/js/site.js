@@ -475,7 +475,7 @@ function intro() {
   o.innerHTML = '<div class="stage">' +
     L('i-fl', pic(im.flight, '58% 50%') + '<div class="sun"></div><canvas class="wisp"></canvas>') + city +
     L('i-ck', pic(im.cockpit, '60% 40%') + '<div class="glow"></div><div class="scr"></div>') +
-    L('i-ap', '<canvas class="app"></canvas>') +
+    L('i-ap', '<canvas class="app"></canvas>') + (im.landing ? L('i-lv', '<video class="c" muted playsinline preload="auto" src="' + im.landing + '"></video>') : '') +
     L('i-rn', pic(im.runway, '70% 60%')) +
     L('i-f1', pic(fd(1))) + L('i-f2', pic(fd(2))) + L('i-f3', pic(fd(3))) +
     L('i-br', pic(im.bar, '50% 0%;transform-origin:50% 0%') + '<div class="scr"></div>') +
@@ -488,6 +488,9 @@ function intro() {
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
   const q = (s) => $(s, o), lay = {}; ['fl', 'ck', 'ap', 'rn', 'f1', 'f2', 'f3', 'br'].forEach((k) => { lay[k] = q('.lay.i-' + k); });
   const vid = q('.i-bv video'); if (vid) lay.bv = q('.lay.i-bv');
+  // the landing clip replaces the drawn approach and the runway still when the page has one and it is ready
+  const lvid = q('.i-lv video'); if (lvid) lay.lv = q('.lay.i-lv');
+  let LV = false, lvOn = false, TD = 8.8; // TD: the moment the wheels touch
   let B = 0; // seconds of fly-over before the old timeline starts
   const first = (k) => lay[k].firstElementChild;
   const stage = q('.stage'), cap = q('.cap'), warn = q('.warn'), lamp = q('.lamp'), ttl = q('.ttl'), hud = q('.hud'), flash = q('.flash'), grain = q('.grain');
@@ -550,15 +553,16 @@ function intro() {
   };
   // the food runs from F0 to F1, FD seconds a dish; everything after it starts S later than it used to
   const F0 = 10.6, FD = 1.9, F1 = F0 + 3 * FD, S = F1 - 12.25, DUR = 14.6 + S; let t0 = 0, raf = 0, done = false, n = 0;
-  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); if (vid) vid.pause(); window.removeEventListener('resize', size); window.removeEventListener('resize', seat); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
+  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); if (vid) vid.pause(); if (lvid) lvid.pause(); window.removeEventListener('resize', size); window.removeEventListener('resize', seat); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
   q('.skip').addEventListener('click', end);
   document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { end(); document.removeEventListener('keydown', esc); } });
   const say = (txt, a) => { if (a > 0 && cap.textContent !== txt) cap.textContent = txt; };
   const frame = (now) => {
     const R = (now - t0) / 1000, T = Math.min(DUR, R - B); n++;
-    const O = { fl: fade(T, 0, 0.9, 2.8, 3.4), ck: fade(T, 2.8, 3.4, 5.5, 6.1), ap: T < 8.8 ? cl((T - 5.5) / 0.6) : 0, rn: T >= 8.8 && T < 10.6 ? 1 : 0,
+    const O = { fl: fade(T, 0, 0.9, 2.8, 3.4), ck: fade(T, 2.8, 3.4, 5.5, 6.1), ap: !LV && T < TD ? cl((T - 5.5) / 0.6) : 0, rn: !LV && T >= TD && T < 10.6 ? 1 : 0,
       f1: T >= F0 && T < F0 + FD + 0.6 ? 1 : 0, f2: T < F0 + 2 * FD + 0.6 ? cl((T - F0 - FD) / 0.5) : 0, f3: T < F1 ? cl((T - F0 - 2 * FD) / 0.5) : 0, br: T >= F1 ? 1 : 0 };
     if (lay.bv) { O.bv = B ? cl(Math.min(R / 0.5, 1 - (R - B) / 0.9)) : 0; if (O.bv > 0) vid.style.transform = 'scale(' + (1.03 + 0.03 * R / B) + ')'; }
+    if (lay.lv) { O.lv = LV && T < F0 + 0.6 ? cl((T - 5.5) / 0.6) : 0; if (LV && !lvOn && T >= 5.5) { lvOn = true; try { lvid.currentTime = 0; const pr = lvid.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* stays on its first frame */ } } if (O.lv > 0 && tall) lvid.style.objectPosition = lerp(52, 78, ss((T - 5.5) / 5)) + '% 50%'; }
     Object.keys(O).forEach((k) => { lay[k].style.opacity = O[k]; });
     // 1. in flight: the aircraft travels nose-first (left), cloud passes behind it
     if (O.fl > 0) { const p = T / 3.4; first('fl').style.transform = 'scale(' + (1.13 - 0.07 * p) + ') translate(' + (3.5 - 7 * p) + '%,' + (1.2 - 2.4 * p + Math.sin(T * 2.1) * 0.3) + '%) rotate(' + (1.4 - 2.6 * ss(p)) + 'deg)'; q('.sun').style.opacity = 0.75 + 0.2 * Math.sin(T * 2.6); drawWisps(T); }
@@ -571,22 +575,23 @@ function intro() {
     let altFt = T < 2.8 ? 2400 + Math.sin(T * 3) * 8 : lerp(2400, 480, (T - 2.8) / 3);
     if (O.ap > 0) altFt = drawApp(cl((T - 5.5) / 3.3), T);
     // 4. touchdown
-    if (O.rn) { const p = (T - 8.8) / 1.8; first('rn').style.transform = 'scale(' + (1.04 + 0.06 * p) + ')'; altFt = 0; }
+    if (O.rn) { const p = (T - TD) / 1.8; first('rn').style.transform = 'scale(' + (1.04 + 0.06 * p) + ')'; altFt = 0; }
     // 5. refuel: food, then the bar
     ['f1', 'f2', 'f3'].forEach((k, i) => { if (O[k]) first(k).style.transform = 'scale(' + (1 + 0.07 * cl((T - F0 - i * FD) / (FD + 0.6))) + ')'; });
     if (O.br) first('br').style.transform = 'scale(' + (1.16 - 0.06 * ss((T - F1) / 2.3)) + ') translateX(9%)';
-    if (T >= 8.8) altFt = 0;
-    const a1 = fade(T, 0.7, 1.1, 1.8, 2.1), a3 = fade(T, 6.1, 6.5, 8.5, 8.8), a4 = fade(T, 8.95, 9.1, 10.4, 10.6), a5 = T >= F0 && T < F1 ? 1 : 0;
+    if (LV && T >= 5.5) altFt = lerp(480, 0, cl((T - 5.5) / (TD - 5.5)));
+    if (T >= TD) altFt = 0;
+    const a1 = fade(T, 0.7, 1.1, 1.8, 2.1), a3 = fade(T, 6.1, 6.5, TD - 0.3, TD), a4 = fade(T, TD + 0.15, TD + 0.3, 10.4, 10.6), a5 = T >= F0 && T < F1 ? 1 : 0;
     const a0 = B ? fade(R, 0.6, 1.0, B - 0.9, B - 0.4) : 0;
-    say('Evening patrol · Over Baltimore', a0); say(B ? 'Approaching Middle River' : 'Evening patrol · Over Middle River, Maryland', a1); say(T < 7.6 ? 'Final approach · Runway 15' : 'Cleared to land', a3); say('Wheels down, glasses up', a4); say('Now refueling', a5);
+    say('Evening patrol · Over Baltimore', a0); say(B ? 'Approaching Middle River' : 'Evening patrol · Over Middle River, Maryland', a1); say(T < TD - 1.2 ? 'Final approach · Runway 15' : 'Cleared to land', a3); say('Wheels down, glasses up', a4); say('Now refueling', a5);
     cap.style.opacity = Math.max(a0, a1, a3, a4, a5);
     ttl.style.opacity = cl((T - F1 - 0.35) / 0.5); ttl.style.transform = 'translateY(' + (1 - ss((T - F1 - 0.35) / 0.6)) * 14 + 'px)';
     alt.textContent = String(Math.max(0, Math.round(altFt / 10) * 10)).padStart(4, '0');
-    hdg.textContent = String(Math.round(T < 2.8 ? 330 : T < 5.5 ? lerp(330, 150, (T - 2.8) / 2.7) : 150 + (T < 8.8 ? Math.sin(T * 2) : 0))).padStart(3, '0');
+    hdg.textContent = String(Math.round(T < 2.8 ? 330 : T < 5.5 ? lerp(330, 150, (T - 2.8) / 2.7) : 150 + (T < TD ? Math.sin(T * 2) : 0))).padStart(3, '0');
     fu.textContent = Math.round(T < F0 ? lerp(4, 1, T / F0) : lerp(1, 100, ss((T - F0) / (F1 - F0 + 0.95))));
     hud.style.opacity = 1 - cl((T - 13.7 - S) / 0.4);
     // engine vibration, touchdown jolt, grain, flash, letterbox
-    const jolt = T >= 8.75 && T < 10.2 ? 15 * Math.exp(-(T - 8.75) * 4.5) : 0, vib = T < 8.75 ? 0.7 + (O.ap > 0 ? 0.9 : 0) : 0;
+    const jolt = T >= TD - 0.05 && T < TD + 1.4 ? 15 * Math.exp(-(T - TD + 0.05) * 4.5) : 0, vib = T < TD - 0.05 ? 0.7 + (O.ap > 0 ? 0.9 : 0) : 0;
     stage.style.transform = 'translate(' + (Math.sin(T * 61) * vib + Math.sin(T * 47) * jolt * 0.3) + 'px,' + (Math.sin(T * 53) * vib + Math.sin(T * 38) * jolt) + 'px)';
     if (n % 2 === 0) grain.style.backgroundPosition = Math.round(Math.random() * 128) + 'px ' + Math.round(Math.random() * 128) + 'px';
     flash.style.opacity = Math.max(0.5 * fade(T, 10.52, 10.62, 10.66, 10.95), 0.25 * fade(T, F1 - 0.05, F1 + 0.01, F1 + 0.05, F1 + 0.25));
@@ -595,7 +600,7 @@ function intro() {
   };
   // hold on black until the pictures are in and the tab is on screen, then start the clock
   const ready = Promise.all($$('img', o).map((x) => x.complete ? 1 : new Promise((res) => { x.onload = x.onerror = res; }))
-    .concat(vid ? [new Promise((res) => { if (vid.readyState >= 3) res(); else { vid.addEventListener('canplaythrough', res, { once: true }); vid.addEventListener('error', res, { once: true }); } })] : []));
+    .concat([vid, lvid].filter(Boolean).map((v) => new Promise((res) => { if (v.readyState >= 3) res(); else { v.addEventListener('canplaythrough', res, { once: true }); v.addEventListener('error', res, { once: true }); } }))));
   const wait = new Promise((res) => setTimeout(res, 5000));
   const seat = () => { const h1 = $('.hx h1'), r = h1 && h1.getBoundingClientRect(); const ok = r && r.top > 0 && r.bottom < innerHeight && r.width > 0; ttl.style.cssText = ok ? 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;right:auto;bottom:auto' : ''; };
   window.addEventListener('resize', seat);
@@ -603,6 +608,7 @@ function intro() {
     if (done) return; seat();
     // play the clip only if it is ready; otherwise skip straight to the stills
     if (vid && vid.readyState >= 3) { B = 3.6; try { vid.currentTime = 0; const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* stays on its first frame */ } }
+    if (lvid && lvid.readyState >= 3) { LV = true; TD = 5.5 + (+im.landingTouch || 2.8); }
     t0 = performance.now(); raf = requestAnimationFrame(frame);
   };
   Promise.race([ready, wait]).then(() => {

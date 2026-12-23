@@ -52,3 +52,8 @@ ffmpeg, from the cut's timeline:
 - Band-pass the tower voice (about 300 to 3,400 Hz) with light distortion and static for the radio sound; keep the eagle's voice fuller with a lighter radio filter.
 - Duck the engine under each radio line.
 - Fade the bed out with the end title; peak around -1 dBFS, overall level around -16 LUFS so it is not loud on phones.
+
+## Brandon's timing note (23 Dec 2026)
+
+The plane sound runs only while the plane is flying and landing. It stops once the plane has landed: no engine over the food or the bar. In the current timeline that means the engine plays from the start, through the Baltimore clip, the flight and the cockpit, to the touchdown in the landing clip, then fades out over the roll-out (about one second) and is silent from "Now refueling" on. No sound has been generated yet.
+

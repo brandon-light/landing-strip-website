@@ -176,3 +176,9 @@ Total spent so far: $2.63. Balance: $30.85.
 | --- | --- | --- | --- |
 | raw/baltimore-test-a.mp4 (not in git) | `bytedance/seedance-2.5/reference-to-video`, reference `frames/flight-ace.jpg`, 5 s, 480p (854x480, 24 fps), 16:9, audio off | $0.63 ($0.126/s; balance $23.16 to $22.53) | Plane and the friendly eagle stay on model for the whole clip: open cockpit, goggles up, scarf streaming, propeller a blur, travels nose first to the left. City slides past with parallax at sunset: harbor with piers and boats, a glass pyramid, a brick building with smokestacks, brick rowhouses. It reads as a harbor city but is not an accurate Baltimore skyline (the towers are invented). No text or watermark. 480p is soft; a keeper needs 720p or 1080p. |
 
+### Landing scene draft (Brandon, 23 Dec 2026: "I want you to run it")
+
+| File | Model and settings | Cost | Verdict |
+| --- | --- | --- | --- |
+| raw/landing-draft-a.mp4 (not in git); encoded to `site/video/landing-480.mp4` | `bytedance/seedance-2.5/reference-to-video`, references `frames/flight-ace.jpg` and `site/img/runway.jpg`, 5 s, 480p draft (`draft: true`, 854x480, 24 fps), 16:9, audio off. Prediction and draft id `9f6c1931ee3e4dbbb58a8f2854923c4e` | $0.63 (balance $22.53 to $21.90) | One take. The plane comes down over the wet runway at dusk, touches at about 2.8 s with a little spray and rolls on. Plane and friendly eagle stay on model; the setting matches the runway still. Propeller blades read as blades, not a blur. In the opening sequence it replaces the drawn approach and the runway still. The same take can be finished at 1080p with `bytedance/seedance-2.5/draft-complete` until 30 Dec 2026 (listed $0.246/s, about $1.23), not run. |
+
