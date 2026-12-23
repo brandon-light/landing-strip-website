@@ -114,3 +114,7 @@ Checked: all 7 pages at 1440 and 390 wide, no sideways scroll, no console errors
 - **Eaglet redrawn (20 Dec, $0.28):** take A is `site/img/eaglet.webp`, whole figure, cut out on transparent so it sits on the sky-blue panel.
 - **Asked for next (Brandon, 20 Dec):** reshoot cream of crab, crab cakes, smash burger and Landing Strip steak in the plain, real-looking style. Cost not yet approved.
 - **Kids page clouds (Brandon, 20 Dec):** the three white rounded bars in the sky panel read as pill buttons. Replaced with three flat cloud shapes (`.kc` in site.css), placed clear of the text at 1440, 1024 and 375.
+- **Netlify preview pictures (Brandon, 23 Dec):** he said the preview was missing the specials pictures. They were localhost-only placeholders. The generated ones (coconut shrimp, lava cake, wings take B) moved to `site/img/preview/` and now also show on the preview address; the real address still shows none. Tacos and drinks deal pictures stay localhost-only (`_mock-ph`, origin not recorded, treat as online placeholders), as does the Google room photo `g01`.
+- **Netlify access (as found 23 Dec):** team login is off (Brandon, 20 Dec: "turn the login off for this project"). The project now has a site password set for all deploys, which this session did not set; left as it is. Checks from outside therefore answer 401.
+- **Specials are the 17 Dec set**; the section hides itself on 26 Dec unless `site/data/specials.json` is updated.
+

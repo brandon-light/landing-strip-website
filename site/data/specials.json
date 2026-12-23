@@ -9,7 +9,7 @@
    "description": "Jumbo shrimp coated in a golden, crispy coconut breading and served with Thai chili sauce.",
    "featured": true,
    "photo": "",
-   "placeholder": "_mock-ph/shrimp-marble.webp"
+   "placeholder": "img/preview/shrimp-marble.webp"
   },
   {
    "name": "Korean BBQ Chicken Sandwich",
@@ -44,5 +44,5 @@
  ],
  "dessert": "Dessert Trio: lava cake, funnel fries, beignets, white chocolate brownie, New York cheesecake and peanut butter explosion.",
  "dessert_photo": "",
- "dessert_placeholder": "_mock-ph/lava-marble.webp"
+ "dessert_placeholder": "img/preview/lava-marble.webp"
 }

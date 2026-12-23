@@ -3,9 +3,11 @@ const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const DATA = JSON.parse(($('#site-data') || { textContent: '{}' }).textContent);
 const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* placeholder photos (site/_mock-ph, not published) show only on this computer, never on the live site */
+/* placeholder photos never show on the live site. site/_mock-ph (not published) shows only on this computer;
+   site/img/preview (generated pictures Brandon wants on the Netlify preview, 23 Dec 2026) also shows on the preview address */
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-const pick = (o, k, pk) => (o && o[k]) || (LOCAL && o && o[pk]) || '';
+const PREVIEW = location.hostname === 'landing-strip-bar-grill.netlify.app' || location.hostname.endsWith('--landing-strip-bar-grill.netlify.app');
+const pick = (o, k, pk) => (o && o[k]) || (o && o[pk] && (LOCAL || (PREVIEW && o[pk].startsWith('img/preview/'))) && o[pk]) || '';
 const isPh = (o, k) => !(o && o[k]);
 const mkTag = '<span class="mk">Placeholder photo</span>';
 if (LOCAL) document.querySelectorAll('img[data-ph]').forEach((im) => { im.src = im.dataset.ph; if (im.dataset.phAlt) im.alt = im.dataset.phAlt; });

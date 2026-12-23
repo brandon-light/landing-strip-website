@@ -57,3 +57,4 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [ ] Full sweep of all nine pages at 1440 and 390 wide: no sideways scroll, no console errors.
 - [ ] Read every page for the brand rules: family-friendly, dish names exactly as on the posted menu, no invented prices or facts, no table reservations.
 - [ ] Test on a real iPhone and a real Android phone.
+- [ ] **Preview pictures.** `site/img/preview/` (generated coconut shrimp, lava cake, wings) shows only on the Netlify preview. Before launch: replace with the bar's real photos, or get Brandon's yes to publish them, then delete the folder and the `PREVIEW` line in `site/js/site.js`.
