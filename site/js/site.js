@@ -563,6 +563,8 @@ function intro() {
   const sStart = () => { if (!engine.on || done || engine.src || !engine.buf) return; const s = engine.ctx.createBufferSource(); s.buffer = engine.buf; s.loop = true; s.connect(engine.gain); engine.gain.gain.value = 0; s.start(0, 0.3); engine.src = s; };
   const sOn = () => {
     if (!engine.ctx) { engine.ctx = new (window.AudioContext || window.webkitAudioContext)(); engine.gain = engine.ctx.createGain(); engine.gain.gain.value = 0; engine.gain.connect(engine.ctx.destination); }
+    // iPhones mute Web Audio when the ring switch is on silent; the visitor asked for sound, so play it the way a video would
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older Safari */ }
     if (engine.ctx.state === 'suspended') engine.ctx.resume();
     if (!engine.loading) engine.loading = fetch(im.sound).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => engine.ctx.decodeAudioData(b, res, rej))).then((b) => { engine.buf = b; }).catch(() => { engine.loading = null; });
     engine.loading.then(sStart);

@@ -68,3 +68,7 @@ The plane sound runs only while the plane is flying and landing. It stops once t
 
 He pressed "Sound on" on the live preview and heard nothing. The track was playing (measured at the output: about -20 dBFS, context running), but three quarters of its energy sat below 200 Hz, which laptop and phone speakers barely reproduce. `site/audio/engine-b.mp3` is the remix: sub-bass cut at 55 Hz, strong soft-clipped harmonics between 160 Hz and 2.4 kHz, compressed, normalised to -13 LUFS. Measured at the output it is about -15.6 dBFS with 48% of the energy above 200 Hz (was 26%), roughly 7 dB louder in the range small speakers play. Gain in `site.js` is now 1.0. Still not confirmed by ear.
 
+## Still silent for Brandon (23 Dec 2026, later)
+
+Checked: the Mac's output is the built-in speakers at volume 100, not muted. In the app's browser pane and in Chrome the audio context is running with a real output path, and the engine measures about -15.8 dBFS at the source. Played once in his Chrome by me. Not yet known where he was listening or whether he heard the Chrome run. Added `navigator.audioSession.type = 'playback'` so an iPhone with its ring switch on silent still plays the engine after "Sound on" (Web Audio is otherwise muted by that switch).
+
