@@ -68,10 +68,14 @@ confirms they match, or real photos replace them.
 - coronas-a.jpg, coronas-b.jpg: a staged group of Corona Extra and Corona Light bottles with two
   margaritas and limes on white, for the Tuesday deal (Brandon, 23 December 2026: "a group of the Coronas...
   with the margarita, not in a bucket... with limes... like a stage scene"). Nano Banana Pro Edit on Atlas
-  Cloud with the site's Corona bottle picture as the label reference, $0.14 each, $0.28. Take B (two Extra,
-  two Light, two rocks margaritas) is in use: background flattened to pure white, cropped, saved as
-  `site/img/preview/coronas-margaritas.webp` and shown with `fit: "wht"` (multiplied onto the cream panel).
-  Take A is the alternative. `pick-sheet-coronas.jpg` shows both.
+  Cloud with the site's Corona bottle picture as the label reference, $0.14 each, $0.28.
+  `pick-sheet-coronas.jpg` shows both.
+- coronas-c.jpg: take B with the two glass tumblers changed to clear plastic cups with straws, the kind
+  the bar serves in (Brandon, 23 December 2026: "they do use those clear plastic cups"; "Yes, $0.14").
+  Nano Banana Pro Edit from coronas-b.jpg with food-2026-12-23/drinks-a.png as the cup reference, $0.14.
+  In use. Cut out with `tools/cutout-on-white.py` and saved as `site/img/preview/coronas-group.webp`: a
+  true cut-out, so it sits on top of the panel grid (Brandon, 23 Dec: the grid lines showed over the
+  first version, which was blended onto the panel).
 - The labels are machine-drawn copies of real brand labels. Before the real launch, check them against real
   bottles or swap in a real photograph.
 
