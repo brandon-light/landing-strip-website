@@ -3,7 +3,7 @@
   "day": "TUE",
   "flight": "TACO TUESDAY",
   "time": "11AM",
-  "gate": "MESS",
+  "gate": "HANGAR",
   "type": "food",
   "home": true,
   "say": "Tuesday, Taco Tuesday all day: $3 Coronas, $5 margaritas"
@@ -12,7 +12,7 @@
   "day": "WED",
   "flight": "WING WEDNESDAY",
   "time": "11AM",
-  "gate": "MESS",
+  "gate": "BAR + HANGAR",
   "type": "food",
   "home": true,
   "say": "Wednesday, Wing Wednesday: $1 wings all day"
@@ -57,7 +57,7 @@
   "day": "FRI",
   "flight": "CRAB CAKE FRIDAY",
   "time": "11AM",
-  "gate": "MESS",
+  "gate": "HANGAR",
   "type": "food",
   "home": true,
   "say": "Friday, Crab Cake Friday all day: one crab cake and two sides for 20 dollars"
@@ -75,7 +75,7 @@
   "day": "SUN",
   "flight": "BRUNCH",
   "time": "10AM",
-  "gate": "MESS",
+  "gate": "HANGAR",
   "type": "food",
   "family": true,
   "home": true,

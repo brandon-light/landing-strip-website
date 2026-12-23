@@ -93,7 +93,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 @media(max-width:520px){.tiles4{grid-template-columns:minmax(0,1fr)}}
 
 .fbox{container-type:inline-size}
-.fboard{display:grid;grid-template-columns:repeat(42,minmax(0,27px));justify-content:center;gap:8px 2px}
+.fboard{display:grid;grid-template-columns:repeat(44,minmax(0,27px));justify-content:center;gap:8px 2px}
 .fboard .fl{width:100%;height:min(42px,3.7cqi);font-size:min(30px,2.6cqi)}
 .bh.fboard{gap:0 2px}
 @media(max-width:900px){[data-board],.bh{display:none!important}.blist{display:block}}

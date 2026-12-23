@@ -44,6 +44,8 @@ function paintHours() {
 /* ---------- split-flap departures board ---------- */
 const G = 'linear-gradient(#333 0 48%,#000 48% 52%,#222 52%)', GOLD = 'linear-gradient(#F2C552 0 48%,#8a6a12 48% 52%,#E0AC2E 52%)', RED = 'linear-gradient(#DA3443 0 48%,#7d0f1a 48% 52%,#C8202F 52%)';
 const pad = (s, n) => (s + ' '.repeat(n)).slice(0, n);
+/* two rooms on the board: "BAR + HANGAR" is set as BAR+HANGAR to fit the ten gate tiles */
+const tight = (g) => String(g).replace(/ \+ /g, '+');
 const gateName = (g) => String(g).split(' ').map((w) => (w.length <= 2 ? w : w.charAt(0) + w.slice(1).toLowerCase())).join(' ');
 /* the home board uses white tiles (data-theme="white"); the events page keeps the black board */
 const WT = 'linear-gradient(#FFFFFF 0 48%,#B9B7B0 48% 52%,#F4F2EC 52%)', WB = 'linear-gradient(#E9E7E1 0 48%,#C9C7C0 48% 52%,#E2E0DA 52%)', NV = 'linear-gradient(#1F3A68 0 48%,#0A1830 48% 52%,#13294B 52%)';
@@ -62,12 +64,12 @@ function drawBoard(el, rows) {
     if (white) {
       run(same ? '   ' : r.day, b, r.today ? '#fff' : '#F5EEDC', r.today ? RED : (same ? WB : NV)); run(' ', b, '#fff');
       run(pad(same ? '' : r.when, 5) + ' ', b + 0.04, '#13294B');
-      run(pad(r.flight, 16) + ' ', b + 0.08, r.closure ? '#C8202F' : '#13294B'); run(pad(r.time, 6) + ' ', b + 0.4, '#C8202F'); run(pad(r.gate, 8), b + 0.5, '#5A6475');
+      run(pad(r.flight, 16) + ' ', b + 0.08, r.closure ? '#C8202F' : '#13294B'); run(pad(r.time, 6) + ' ', b + 0.4, '#C8202F'); run(pad(tight(r.gate), 10), b + 0.5, '#5A6475');
       prev = r.when; return;
     }
     run(same ? '   ' : r.day, b, r.today ? '#fff' : '#13294B', r.today ? RED : GOLD); run(' ', b, '#fff');
     run(pad(same ? '' : r.when, 5) + ' ', b + 0.04, '#E8B43A');
-    run(pad(r.flight, 16) + ' ', b + 0.08, '#F5EEDC'); run(pad(r.time, 6) + ' ', b + 0.4, '#E8B43A'); run(pad(r.gate, 8), b + 0.5, '#C9A66B');
+    run(pad(r.flight, 16) + ' ', b + 0.08, '#F5EEDC'); run(pad(r.time, 6) + ' ', b + 0.4, '#E8B43A'); run(pad(tight(r.gate), 10), b + 0.5, '#C9A66B');
     prev = r.when;
   });
   el.setAttribute('aria-label', 'Flight schedule: ' + rows.map((r) => r.when + ', ' + r.say).join('. ') + '.');
