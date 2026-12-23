@@ -1,0 +1,14 @@
+# PREVIEW ONLY (Brandon, 23 December 2026): keep every crawler off the netlify.app preview.
+# Replace this file when the bar's real web address goes live (docs/go-live-punch-list.md).
+# The apps below only fetch a page when somebody pastes its link, to draw the preview card.
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: Slackbot-LinkExpanding
+User-agent: LinkedInBot
+User-agent: WhatsApp
+User-agent: Discordbot
+User-agent: TelegramBot
+Allow: /
+
+User-agent: *
+Disallow: /
