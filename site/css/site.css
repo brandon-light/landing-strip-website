@@ -80,14 +80,13 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .intro .warn .l3{font-size:clamp(40px,7.6vw,120px);color:#F5EEDC;opacity:0}
 .intro .warn .l4{font-size:clamp(28px,4.4vw,70px);color:#E8B43A;opacity:0;margin-top:-4px}
 .intro .warn .l5{color:#C9A66B}
-.intro .ttl{position:absolute;left:5%;right:5%;bottom:calc(var(--bh) + 5vh);opacity:0;text-shadow:0 2px 30px rgba(0,0,0,.75)}
-.intro .ttl .s{display:block;font-size:clamp(18px,2.3vw,38px);color:#E8B43A}
-.intro .ttl .h{display:block;font-size:clamp(40px,6.6vw,112px);color:#F5EEDC;margin-top:.08em}
-.intro .ttl .d{display:block;font-size:clamp(15px,1.8vw,26px);color:#F5EEDC;letter-spacing:.14em;margin-top:.5em}
+.intro .ttl{position:absolute;left:5%;right:5%;bottom:calc(var(--bh) + 5vh);display:flex;flex-direction:column;opacity:0}
+.intro .ttl .s{font-size:clamp(26px,2.7vw,40px);color:#E8B43A}
+.intro .ttl .h{font-size:clamp(72px,10.4vw,150px);color:#F5EEDC}
 .intro .hud{position:absolute;right:5%;bottom:calc(var(--bh) + 26px);display:flex;gap:22px;letter-spacing:.08em;color:#C9A66B;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .intro .hud b{color:#F5EEDC;font-weight:400}
 .intro .skip{position:absolute;right:4%;top:calc(var(--bh) / 2 - 22px);min-height:44px;padding:0 16px;background:transparent;color:#F5EEDC;border:1px solid rgba(245,238,220,.6);border-radius:4px;cursor:pointer}
-@media(max-width:720px){.intro{--bh:9vh}.intro .hud{top:calc(var(--bh) + 14px);bottom:auto;left:5%;right:auto}.intro .hud .x{display:none}.intro .cap{letter-spacing:.14em}.intro .i-br img{object-position:74% 0%!important}.intro .scr{background:linear-gradient(0deg,rgba(4,7,12,.9) 0,rgba(4,7,12,.55) 40%,rgba(4,7,12,0) 70%)}}
+@media(max-width:720px){.intro{--bh:9vh}.intro .hud{top:calc(var(--bh) + 14px);bottom:auto;left:5%;right:auto}.intro .hud .x{display:none}.intro .cap{letter-spacing:.14em}.intro .i-br img{object-position:74% 0%!important}.intro .scr{background:linear-gradient(0deg,rgba(4,7,12,.94) 0,rgba(4,7,12,.84) 46%,rgba(4,7,12,0) 74%)}}
 
 .tiles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1000px){.tiles4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -416,19 +415,14 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 @keyframes kidsin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.kids-d[open]>.kids-body{animation:none}.kids-cue,.kids-cue svg{transition:none}}
 @media(max-width:720px){.kids-body{margin:0 8px 8px;padding:20px 18px 22px}}
-/* junior pilots banner: clouds behind the words, and the eaglet tosses his toy plane for one loop */
+/* junior pilots banner: clouds behind the words; the toy plane starts in the eaglet's hand (site.js flies it to the kids menu label) */
 .kd1{right:-30px;top:20px;width:156px}
 .kd2{left:59%;top:30px;width:92px;opacity:.6}
 .kd3{left:66%;bottom:22px;width:128px}
-.kfig{position:relative;flex:none;width:210px;display:block;--kr:92px;--kdx:-170px}
+.kfig{position:relative;flex:none;width:210px;display:block}
 .kfig>img{display:block;width:100%;height:auto}
-.kfly{position:absolute;left:.11%;top:.38%;width:41.55%;display:block}
-.kplane{display:block;width:100%;height:auto;transform-origin:calc(50% - var(--kr)*.14) calc(50% + var(--kr)*.99)}
-.kfig.go .kfly{animation:kdrift 2.7s ease-in-out}
-.kfig.go .kplane{animation:kloop 2.7s cubic-bezier(.45,.05,.35,1)}
-@keyframes kloop{0%{transform:rotate(0) scale(1)}50%{transform:rotate(-180deg) scale(.86)}100%{transform:rotate(-360deg) scale(1)}}
-@keyframes kdrift{0%,100%{transform:translate(0,0)}12%{transform:translate(-26px,-12px)}58%{transform:translate(var(--kdx),4px)}}
-@media(max-width:860px){.kd1{right:-22px;top:auto;bottom:236px;width:104px}.kd2{left:-22px;top:auto;bottom:128px;width:112px;opacity:.78}.kd3{left:24%;bottom:26px;width:84px;opacity:.6}.kfig{margin-left:auto;--kr:54px;--kdx:-34px}}
-@media(prefers-reduced-motion:reduce){.kfig.go .kfly,.kfig.go .kplane{animation:none}}
+.kfly{position:absolute;z-index:1;left:.11%;top:.38%;width:41.55%;display:block;pointer-events:none}
+.kplane{display:block;width:100%;height:auto}
+@media(max-width:860px){.kd1{right:-22px;top:auto;bottom:236px;width:104px}.kd2{left:-22px;top:auto;bottom:128px;width:112px;opacity:.78}.kd3{left:24%;bottom:26px;width:84px;opacity:.6}.kfig{margin-left:auto}}
 /* the Hours link lands on the hours plate and the map, not the top of the section */
 #hours{scroll-margin-top:18px}

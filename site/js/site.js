@@ -320,14 +320,28 @@ function renderReviews() {
   $('[data-reviews-quotes]', el).innerHTML = R.quotes.map((q) => '<blockquote><p>“' + esc(q.text) + '”</p><cite class="d">' + esc(q.name) + ' · Google review</cite></blockquote>').join('');
 }
 
-/* junior pilots: the eaglet tosses his toy plane for one loop, when the banner comes into view, on hover and when the menu opens */
+/* junior pilots: the eaglet lets go of his toy plane; it glides across the banner and lands beside "See the kids menu" */
 (function setupToss() {
-  const f = $('.kfig'); if (!f || reduced) return;
-  const go = () => f.classList.add('go');
-  $('.kplane', f).addEventListener('animationend', (e) => { if (e.target.classList.contains('kplane')) f.classList.remove('go'); });
-  f.addEventListener('pointerenter', go);
-  const d = f.closest('details'); if (d) d.addEventListener('toggle', go);
-  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(go, 600); } }, { threshold: 0.6 }); io.observe(f); }
+  const f = $('.kfig'), p = f && $('.kfly', f), cue = $('.kids-cue'), box = f && f.closest('details');
+  if (!p || !cue || !box || reduced || !p.animate) return;
+  let landed = false;
+  const dest = () => {
+    p.style.transform = '';
+    const a = p.getBoundingClientRect(), c = cue.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const s = Math.min(0.7, Math.max(0.42, (b.right - c.right - 30) / a.width));
+    return { x: c.right + 12 + a.width * s / 2 - (a.left + a.width / 2), y: c.bottom + 3 - a.height * s / 2 - (a.top + a.height / 2), s };
+  };
+  const at = (d, x, y, r, s) => 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(1) + 'deg) scale(' + s.toFixed(3) + ')';
+  const fly = () => {
+    if (landed) return; landed = true;
+    const d = dest(), kf = [], N = 16;
+    for (let i = 0; i <= N; i++) { const k = i / N, u = 1 - k, e = k * k * (3 - 2 * k); kf.push({ transform: at(d, 2 * u * k * d.x * 0.4 + k * k * d.x, 2 * u * k * -30 + k * k * d.y, -20 * Math.sin(Math.PI * Math.min(1, k * 1.25)) * (k < 0.8 ? 1 : 1) - 12 * e, 1 + (d.s - 1) * e) }); }
+    const an = p.animate(kf, { duration: 2600, easing: 'cubic-bezier(.4,.05,.3,1)', fill: 'forwards' });
+    an.onfinish = () => { p.style.transform = kf[N].transform; an.cancel(); };
+  };
+  window.addEventListener('resize', () => { if (landed && !p.getAnimations().length) { const d = dest(); p.style.transform = at(d, d.x, d.y, -12, d.s); } });
+  f.addEventListener('pointerenter', fly); box.addEventListener('toggle', fly);
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(fly, 700); } }, { threshold: 0.6 }); io.observe(f); }
 })();
 
 /* arriving on a #section from another page: settle on it once everything above has its final height */
@@ -453,6 +467,8 @@ function intro() {
   const im = DATA.intro || {};
   const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Opening sequence');
   const L = (cls, inner) => '<div class="lay ' + cls + '">' + inner + '</div>';
+  // on an upright phone the food uses the tall frames, where the dish spans the width
+  const tall = innerHeight > innerWidth * 1.15, fd = (n) => (tall && im['food' + n + 'p']) || im['food' + n];
   const pic = (src, pos) => '<img class="c" alt="" src="' + src + '"' + (pos ? ' style="object-position:' + pos + '"' : '') + '>';
   // the fly-over clip opens the sequence when the page has one; without it the timeline is unchanged
   const city = im.city ? L('i-bv', '<video class="c" muted playsinline preload="auto" src="' + im.city + '" style="object-position:60% 50%"></video>') : '';
@@ -461,12 +477,12 @@ function intro() {
     L('i-ck', pic(im.cockpit, '60% 40%') + '<div class="glow"></div><div class="scr"></div>') +
     L('i-ap', '<canvas class="app"></canvas>') +
     L('i-rn', pic(im.runway, '70% 60%')) +
-    L('i-f1', pic(im.food1, '50% 45%')) + L('i-f2', pic(im.food2, '50% 100%')) + L('i-f3', pic(im.food3, '50% 100%')) +
+    L('i-f1', pic(fd(1))) + L('i-f2', pic(fd(2))) + L('i-f3', pic(fd(3))) +
     L('i-br', pic(im.bar, '50% 0%;transform-origin:50% 0%') + '<div class="scr"></div>') +
     '</div><div class="vig"></div><div class="grain"></div><div class="flash"></div><div class="bar t"></div><div class="bar b"></div>' +
     '<p class="st cap"></p>' +
     '<div class="warn"><span class="st lamp">Low fuel</span><span class="m l1">Tank: nearly empty. Pilot: hungry and thirsty.</span><span class="m l2">Nearest refueling station:</span><span class="h l3">The Landing Strip</span><span class="s l4">Bar &amp; Grill</span><span class="m l5">Middle River, MD · Runway 15 · Turning inbound</span></div>' +
-    '<div class="ttl"><span class="s">Wheels down, glasses up.</span><span class="h">The Landing Strip</span><span class="d">Bar &amp; Grill · Middle River, MD</span></div>' +
+    '<div class="ttl"><span class="s">Middle River’s #1</span><span class="h">Refueling<br>station.</span></div>' +
     '<div class="hud m"><span class="x">ALT <b class="alt">2400</b> FT</span><span class="x">HDG <b class="hdg">330</b>°</span><span>FUEL <b class="fu">4</b>%</span></div>' +
     '<button type="button" class="m skip">Skip to landing</button>';
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
@@ -532,15 +548,16 @@ function intro() {
     g.strokeStyle = 'rgba(240,168,72,.28)'; g.lineWidth = Math.max(1, H / 420); g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, Math.PI * 1.25, Math.PI * 1.75); g.stroke();
     return h * 3.281;
   };
-  const DUR = 14.6; let t0 = 0, raf = 0, done = false, n = 0;
-  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); if (vid) vid.pause(); window.removeEventListener('resize', size); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
+  // the food runs from F0 to F1, FD seconds a dish; everything after it starts S later than it used to
+  const F0 = 10.6, FD = 1.9, F1 = F0 + 3 * FD, S = F1 - 12.25, DUR = 14.6 + S; let t0 = 0, raf = 0, done = false, n = 0;
+  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); if (vid) vid.pause(); window.removeEventListener('resize', size); window.removeEventListener('resize', seat); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
   q('.skip').addEventListener('click', end);
   document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { end(); document.removeEventListener('keydown', esc); } });
   const say = (txt, a) => { if (a > 0 && cap.textContent !== txt) cap.textContent = txt; };
   const frame = (now) => {
     const R = (now - t0) / 1000, T = Math.min(DUR, R - B); n++;
     const O = { fl: fade(T, 0, 0.9, 2.8, 3.4), ck: fade(T, 2.8, 3.4, 5.5, 6.1), ap: T < 8.8 ? cl((T - 5.5) / 0.6) : 0, rn: T >= 8.8 && T < 10.6 ? 1 : 0,
-      f1: T >= 10.6 && T < 11.15 ? 1 : 0, f2: T >= 11.15 && T < 11.7 ? 1 : 0, f3: T >= 11.7 && T < 12.25 ? 1 : 0, br: T >= 12.25 ? 1 : 0 };
+      f1: T >= F0 && T < F0 + FD + 0.6 ? 1 : 0, f2: T < F0 + 2 * FD + 0.6 ? cl((T - F0 - FD) / 0.5) : 0, f3: T < F1 ? cl((T - F0 - 2 * FD) / 0.5) : 0, br: T >= F1 ? 1 : 0 };
     if (lay.bv) { O.bv = B ? cl(Math.min(R / 0.5, 1 - (R - B) / 0.9)) : 0; if (O.bv > 0) vid.style.transform = 'scale(' + (1.03 + 0.03 * R / B) + ')'; }
     Object.keys(O).forEach((k) => { lay[k].style.opacity = O[k]; });
     // 1. in flight: the aircraft travels nose-first (left), cloud passes behind it
@@ -556,32 +573,34 @@ function intro() {
     // 4. touchdown
     if (O.rn) { const p = (T - 8.8) / 1.8; first('rn').style.transform = 'scale(' + (1.04 + 0.06 * p) + ')'; altFt = 0; }
     // 5. refuel: food, then the bar
-    ['f1', 'f2', 'f3'].forEach((k, i) => { if (O[k]) first(k).style.transform = 'scale(' + (1.14 - 0.1 * cl((T - 10.6 - i * 0.55) / 0.55)) + ')'; });
-    if (O.br) first('br').style.transform = 'scale(' + (1.16 - 0.06 * ss((T - 12.25) / 2.3)) + ') translateX(9%)';
+    ['f1', 'f2', 'f3'].forEach((k, i) => { if (O[k]) first(k).style.transform = 'scale(' + (1 + 0.07 * cl((T - F0 - i * FD) / (FD + 0.6))) + ')'; });
+    if (O.br) first('br').style.transform = 'scale(' + (1.16 - 0.06 * ss((T - F1) / 2.3)) + ') translateX(9%)';
     if (T >= 8.8) altFt = 0;
-    const a1 = fade(T, 0.7, 1.1, 1.8, 2.1), a3 = fade(T, 6.1, 6.5, 8.5, 8.8), a4 = fade(T, 8.95, 9.1, 10.4, 10.6), a5 = T >= 10.6 && T < 12.25 ? 1 : 0;
+    const a1 = fade(T, 0.7, 1.1, 1.8, 2.1), a3 = fade(T, 6.1, 6.5, 8.5, 8.8), a4 = fade(T, 8.95, 9.1, 10.4, 10.6), a5 = T >= F0 && T < F1 ? 1 : 0;
     const a0 = B ? fade(R, 0.6, 1.0, B - 0.9, B - 0.4) : 0;
-    say('Evening patrol · Over Baltimore', a0); say(B ? 'Approaching Middle River' : 'Evening patrol · Over Middle River, Maryland', a1); say(T < 7.6 ? 'Final approach · Runway 15' : 'Cleared to land', a3); say('Wheels down', a4); say('Now refueling', a5);
+    say('Evening patrol · Over Baltimore', a0); say(B ? 'Approaching Middle River' : 'Evening patrol · Over Middle River, Maryland', a1); say(T < 7.6 ? 'Final approach · Runway 15' : 'Cleared to land', a3); say('Wheels down, glasses up', a4); say('Now refueling', a5);
     cap.style.opacity = Math.max(a0, a1, a3, a4, a5);
-    ttl.style.opacity = cl((T - 12.6) / 0.5); ttl.style.transform = 'translateY(' + (1 - ss((T - 12.6) / 0.6)) * 14 + 'px)';
+    ttl.style.opacity = cl((T - F1 - 0.35) / 0.5); ttl.style.transform = 'translateY(' + (1 - ss((T - F1 - 0.35) / 0.6)) * 14 + 'px)';
     alt.textContent = String(Math.max(0, Math.round(altFt / 10) * 10)).padStart(4, '0');
     hdg.textContent = String(Math.round(T < 2.8 ? 330 : T < 5.5 ? lerp(330, 150, (T - 2.8) / 2.7) : 150 + (T < 8.8 ? Math.sin(T * 2) : 0))).padStart(3, '0');
-    fu.textContent = Math.round(T < 10.6 ? lerp(4, 1, T / 10.6) : lerp(1, 100, ss((T - 10.6) / 2.6)));
-    hud.style.opacity = 1 - cl((T - 13.7) / 0.4);
+    fu.textContent = Math.round(T < F0 ? lerp(4, 1, T / F0) : lerp(1, 100, ss((T - F0) / (F1 - F0 + 0.95))));
+    hud.style.opacity = 1 - cl((T - 13.7 - S) / 0.4);
     // engine vibration, touchdown jolt, grain, flash, letterbox
     const jolt = T >= 8.75 && T < 10.2 ? 15 * Math.exp(-(T - 8.75) * 4.5) : 0, vib = T < 8.75 ? 0.7 + (O.ap > 0 ? 0.9 : 0) : 0;
     stage.style.transform = 'translate(' + (Math.sin(T * 61) * vib + Math.sin(T * 47) * jolt * 0.3) + 'px,' + (Math.sin(T * 53) * vib + Math.sin(T * 38) * jolt) + 'px)';
     if (n % 2 === 0) grain.style.backgroundPosition = Math.round(Math.random() * 128) + 'px ' + Math.round(Math.random() * 128) + 'px';
-    flash.style.opacity = Math.max(0.5 * fade(T, 10.52, 10.62, 10.66, 10.95), 0.25 * fade(T, 12.2, 12.26, 12.3, 12.5));
-    const bo = ss((T - 13.7) / 0.7); bt.style.transform = 'translateY(' + (-100 * bo) + '%)'; bb.style.transform = 'translateY(' + (100 * bo) + '%)';
+    flash.style.opacity = Math.max(0.5 * fade(T, 10.52, 10.62, 10.66, 10.95), 0.25 * fade(T, F1 - 0.05, F1 + 0.01, F1 + 0.05, F1 + 0.25));
+    const bo = ss((T - 13.7 - S) / 0.7); bt.style.transform = 'translateY(' + (-100 * bo) + '%)'; bb.style.transform = 'translateY(' + (100 * bo) + '%)';
     if (T >= DUR) end(); else raf = requestAnimationFrame(frame);
   };
   // hold on black until the pictures are in and the tab is on screen, then start the clock
   const ready = Promise.all($$('img', o).map((x) => x.complete ? 1 : new Promise((res) => { x.onload = x.onerror = res; }))
     .concat(vid ? [new Promise((res) => { if (vid.readyState >= 3) res(); else { vid.addEventListener('canplaythrough', res, { once: true }); vid.addEventListener('error', res, { once: true }); } })] : []));
   const wait = new Promise((res) => setTimeout(res, 5000));
+  const seat = () => { const h1 = $('.hx h1'), r = h1 && h1.getBoundingClientRect(); const ok = r && r.top > 0 && r.bottom < innerHeight && r.width > 0; ttl.style.cssText = ok ? 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;right:auto;bottom:auto' : ''; };
+  window.addEventListener('resize', seat);
   const go = () => {
-    if (done) return;
+    if (done) return; seat();
     // play the clip only if it is ready; otherwise skip straight to the stills
     if (vid && vid.readyState >= 3) { B = 3.6; try { vid.currentTime = 0; const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* stays on its first frame */ } }
     t0 = performance.now(); raf = requestAnimationFrame(frame);
