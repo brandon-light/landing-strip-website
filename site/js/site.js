@@ -142,7 +142,7 @@ function renderMenu() {
     const rows = M[el.dataset.menu] || [];
     el.innerHTML = rows.map((r) => r.heading
       ? '<div style="grid-column: 1 / -1; padding: 30px 0 6px"><h3 class="st" style="font-size: 20px; color: #8A1C28">' + esc(r.heading) + '</h3>' + (r.note ? '<p style="font-size: 16px; margin-top: 6px">' + esc(r.note) + '</p>' : '') + '</div>'
-      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 26px">' + esc(r.name) + '</h3><span class="h" style="font-size: 26px; color: #C8202F; text-align: right; white-space: nowrap; flex: none">' + priceHTML(r.price) + '</span></div>' + (r.description ? '<p style="font-size: 16px">' + esc(r.description) + '</p>' : '') + '</div>').join('');
+      : '<div style="padding: 14px 0; ' + LINE + '"><div class="mrow" style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 26px">' + esc(r.name) + '</h3><span class="h" style="font-size: 26px; color: #C8202F; text-align: right; white-space: nowrap; flex: none">' + priceHTML(r.price) + '</span></div>' + (r.description ? '<p style="font-size: 16px">' + esc(r.description) + '</p>' : '') + '</div>').join('');
   });
   $$('[data-menu-note]').forEach((el) => { const t = M[el.dataset.menuNote + '_note']; if (t) el.textContent = t; });
 }
@@ -175,7 +175,7 @@ function renderSpecials() {
     if (stale) { el.innerHTML = '<p style="padding: 14px 0">This week’s specials are on their way. Call ' + esc(phone) + ' to hear them.</p>'; return; }
     el.innerHTML = rest.map((r, i) => home
       ? '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(19,41,75,.4)' + (i === rest.length - 1 ? '; ' + LINE : '') + '"><span class="d" style="font-size: 26px">' + esc(r.name) + '</span><span class="h" style="font-size: 26px; color: #C8202F; white-space: nowrap; flex: none">' + priceHTML(r.price) + '</span></div>'
-      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 26px">' + esc(r.name) + '</h3><span class="h" style="font-size: 36px; color: #C8202F; white-space: nowrap; flex: none">' + priceHTML(r.price) + '</span></div><p style="font-size: 16px">' + esc(r.description) + '</p></div>').join('');
+      : '<div style="padding: 14px 0; ' + LINE + '"><div class="mrow" style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 26px">' + esc(r.name) + '</h3><span class="h" style="font-size: 36px; color: #C8202F; white-space: nowrap; flex: none">' + priceHTML(r.price) + '</span></div><p style="font-size: 16px">' + esc(r.description) + '</p></div>').join('');
   });
   $$('[data-specials="feature"]').forEach((el) => {
     if (stale || !feat) { el.innerHTML = ''; return; }

@@ -475,3 +475,8 @@ form .err{display:block;color:#8A1C28;font-weight:600;font-size:16px}
 .fbox .m,.fbox .blist small,.intro .m{font-family:"B612 Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.01em}
 /* phones: address and Get directions sit above the map, not under it */
 @media(max-width:900px){.doors .opening{order:1}}
+/* menu rows: every dish name sits on the same line across a row, whether its price is one line or two */
+.mrow{min-height:56px;align-items:flex-end!important}
+.mrow>h3{line-height:1.08}
+.mrow>span.h{line-height:1.08}
+.mrow>span.h>span{display:block!important;line-height:1.12!important}
