@@ -32,3 +32,8 @@ for page, keys in PAGES.items():
     blob = json.dumps(cur, ensure_ascii=False).replace('</', '<\\/')
     path.write_text(html[:m.start(2)] + blob + html[m.end(2):])
     print('synced', page, ', '.join(keys))
+
+# Search-engine parts built from the same data (menu as HTML, business details, sitemap).
+import importlib.util
+_spec = importlib.util.spec_from_file_location('seo', pathlib.Path(__file__).with_name('seo.py'))
+_seo = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_seo); _seo.run()

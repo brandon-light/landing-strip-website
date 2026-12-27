@@ -18,6 +18,25 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+# Versioned by the ?v= tag in each page, so a day in the browser is fine.
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Basic safety headers for every page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
 # Preview only (Brandon, 20 Dec 2026): keep the netlify.app address out of search engines.
 # REMOVE this block when the bar's real web address goes live (see docs/go-live-punch-list.md).
 [[headers]]
