@@ -115,3 +115,11 @@ Atlas Cloud, `google/nano-banana-pro/edit`, 4 pictures, $0.56 (Brandon: "the 4 d
 
 Web copies: `site/img/f-*-n-t.webp` (home tiles), `f-*-n-w.webp` (menu banners), `f-crabcakes-n.webp`, `f-smashburger-n.webp`, `f-crabcakes-n-deal.webp`, `f-crabcakes-n-pol.webp`. The `-m` copies from the first reshoot stay in `site/img/` for going back.
 
+## food-2026-12-27/
+- alfredo-a.jpg: Shrimp & Crab Alfredo, the featured Chef Special for the week of 24 December (the bar's
+  Instagram post of 26 December 2026): bucatini in a garlic parmesan sauce, roasted tomatoes, spinach, lump
+  crab and crispy shrimp, on the marble-look table with `food-2026-12-19/shrimp-a.jpg` as the table and room
+  reference. Nano Banana Pro Edit on Atlas Cloud, 1 picture, $0.14 (Brandon: "Alfredo, 1 picture, $0.14",
+  27 December 2026). Web copy: `site/img/preview/alfredo-marble.webp` (shows on localhost and the Netlify
+  preview only).
+
