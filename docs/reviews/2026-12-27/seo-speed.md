@@ -121,3 +121,18 @@ Also: delete the `claude:search` meta ("Preview build...") on launch; dangling `
 9. Bing Webmaster Tools (import from Search Console) and IndexNow ping; Bing Places and Apple Business Connect claimed with the same NAP.
 10. Google Business Profile: set Website to the canonical home URL, add Menu link to menu.html, confirm hours (incl. Monday close) match settings.json, add the booking-by-phone note.
 11. Re-run Lighthouse mobile on `/` and `/menu.html` (targets: LCP under 4 s on first visit, perf above 85) and check CrUX after 28 days.
+
+## Re-test after the fixes (27 December, evening)
+
+Same method: Lighthouse 13 by npx, headless, mobile, simulated slow 4G, live preview address, one run per page.
+
+| Page | Perf | LCP | FCP | TBT | CLS | Weight | Reqs | SEO | Best practice |
+|---|---|---|---|---|---|---|---|---|---|
+| / before | 62 | 17.5 s | 2.2 s | 140 ms | 0.005 | 8,805 KiB | 53 | 66* | 100 |
+| / after | 98 | 2.3 s | 1.3 s | 30 ms | 0.002 | 4,887 KiB | 44 | 69* | 100 |
+| /menu.html before | 78 | 5.4 s | 2.0 s | 0 ms | 0.006 | 1,172 KiB | 32 | 66* | 100 |
+| /menu.html after | 100 | 1.5 s | 1.3 s | 10 ms | 0 | 448 KiB | 24 | 69* | 100 |
+
+*Only "is-crawlable" fails, the deliberate noindex.
+
+Both targets from step 11 are met in the lab (LCP under 4 s, performance above 85). The two opening clips are still 2.9 MB of the home page's 4.9 MB. Lab numbers from one run; real phones are checked in CrUX 28 days after launch. Still flagged by Lighthouse: site.js is not minified, CSS is render-blocking, one-day cache on CSS and JS, some pictures larger than shown (s-crabdip-baguette.webp 276 KiB).

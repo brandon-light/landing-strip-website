@@ -71,7 +71,7 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [x] **Shop page.** Done 27 Dec: smaller title and patch on phones, the eight "Coming soon" buttons removed, sizes as a plain line, corners 4px. The unconfirmed "merch wall" wording stays for the copy round.
 - [x] **Kids page.** Done 27 Dec: corners 4px, headline on two lines, the line now says "salute the three cadets below".
 - [x] **Accessibility list** (A1 to A8). Done 27 Dec: header outside `main`, navy focus ring with a cream halo, opening sequence takes focus on Skip, private party form (autocomplete, linked errors, no negative guests, Enter submits), darker red on steel, rooms pause while pointed at or focused, 320px menu overflow, 44px footer links, Escape closes the phone menu.
-- [ ] **Speed.** Home on a phone is 8.8 MB with a 17.5 s largest paint: the opening sequence preloads two videos, 13 images are not lazy, Google Fonts block the first paint, 29 unused image files (4.6 MB).
+- [x] **Speed (re-tested 27 Dec: home 98, LCP 2.3 s, 4.9 MB; menu 100, LCP 1.5 s).** Was: home on a phone is 8.8 MB with a 17.5 s largest paint: the opening sequence preloads two videos, 13 images are not lazy, Google Fonts block the first paint, 29 unused image files (4.6 MB).
 
 ## 4. Review and scoring (first full round done 27 December 2026)
 
