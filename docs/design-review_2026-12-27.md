@@ -53,7 +53,7 @@ UXKIN's library has six usable food sites (TOMO, Limón, sweetgreen, Pa'lais, Im
 
 | # | Fault | Where | Found by | Status |
 |---|---|---|---|---|
-| 1 | Menu banner headlines are cropped by the photo edge; on phones the second line is half cut | `menu.html` five banners (`bottom: -22px`, 88px minimum) | 4 of 4 | Bar banner fixed 27 Dec; five to do |
+| 1 | Menu banner headlines are cropped by the photo edge; on phones the second line is half cut | `menu.html` five banners (`bottom: -22px`, 88px minimum) | 4 of 4 | **Fixed 27 Dec** (all six) |
 | 2 | Private parties headline sits on the lettering in the photo | `private-parties.html` hero, under 1021px | 4 of 4 | **Fixed 27 Dec (1e91543)** |
 | 3 | Phone menu is 24 screens with category chips only at the top | `menu.html:46` | 4 of 4 | Sticky sideways chip row |
 | 4 | No open-or-closed on the phone's first screen; the bottom bar slices the hero headline and hides the hero button | home hero, phones | 2 | Shorten the hero, status under the headline |

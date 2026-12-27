@@ -63,7 +63,7 @@ Tick an item when it is done and add the date. New items go at the end of their 
 
 - [x] **Private parties headline on phones.** Fixed 27 Dec: the picture sits above the words under 1021px.
 - [x] **Menu bar banner.** 27 Dec: larger section names on all six banners; the bar banner's headline is "Wheels down, glasses up", seated fully on the photo.
-- [ ] **Menu banner headlines.** The other five are still cropped by the photo edge and half cut on phones. All four design reviewers list it. Seat them like the bar banner.
+- [x] **Menu banner headlines.** Fixed 27 Dec: all six sit fully on their photos, on one line, at every width down to 320.
 - [ ] **Phone menu navigation.** 24 screens with category chips only at the top. Add a sticky sideways chip row.
 - [ ] **Open or closed on the phone's first screen**, and the bottom bar no longer cutting the hero headline and hiding the hero button.
 - [ ] **Opening sequence (owner's choice).** Reviewers suggest once per device, never when a link names a section, and a Skip button that takes focus.
