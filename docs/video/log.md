@@ -190,3 +190,7 @@ Total spent so far: $2.63. Balance: $30.85.
 | raw/baltimore-1080-a.mp4 (not in git); encoded to `site/video/baltimore-1080.mp4` (H.264, 3.6 MB) | Magnific video upscale, Precision mode, strength 60, 854x480 to 1920x1080, source `raw/baltimore-test-a.mp4` | 2,297 plan credits | Faithful: panel lines, rivets and the jacket flag come up sharp, the eagle's face is unchanged. |
 | `docs/video/sound/engine-take-1.mp3`, `engine-take-2.mp3`; mixed to `site/audio/engine.mp3` (16 s, 225 KB) | Magnific sound effect (ElevenLabs), 20 s, two takes: a 1940s single-engine fighter in level flight | 200 plan credits | Both are steady low piston drones. Take 2 has more body above 80 Hz, so it is the one used; the mix adds soft-clipped harmonics above 220 Hz so a phone speaker can reproduce it (25% of the energy is now above 200 Hz; it was 8%). Chosen by measurement, not by ear: Brandon should listen. |
 
+
+### Lighter clips (Brandon, 27 Dec 2026: C "looks pretty good still", no showstopper)
+
+The site now plays `site/video/baltimore-1080-c.mp4` (1.6 MB) and `site/video/landing-1080-c.mp4` (1.2 MB): the same 1920 × 1080 clips, re-encoded with ffmpeg (`libx264 -preset veryslow -crf 28`, no audio track, faststart). Together 2.9 MB, down from 5.8 MB. The originals moved to `assets-src/video/` and are not published. No cost.
