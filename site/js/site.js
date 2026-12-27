@@ -511,7 +511,9 @@ $$('form').forEach((form) => {
 // Engine sound for the opening sequence. Browsers start video silent, so it stays off until the visitor turns it on.
 const engine = { on: false, ctx: null, gain: null, buf: null, src: null, loading: null };
 function intro() {
-  const im = Object.assign({}, DATA.intro); if (navigator.connection && navigator.connection.saveData) { delete im.city; delete im.landing; }
+  const im = Object.assign({}, DATA.intro), net = navigator.connection;
+  // data saver or a slow connection: the stills carry the sequence, no video is fetched
+  if (net && (net.saveData || /(^|-)2g$|^3g$/.test(net.effectiveType || ''))) { delete im.city; delete im.landing; }
   introMark();
   const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Opening sequence');
   const L = (cls, inner) => '<div class="lay ' + cls + '">' + inner + '</div>';
@@ -523,7 +525,7 @@ function intro() {
   o.innerHTML = '<div class="stage">' +
     L('i-fl', pic(im.flight, '58% 50%') + '<div class="sun"></div><canvas class="wisp"></canvas>') + city +
     L('i-ck', pic(im.cockpit, '60% 40%') + '<div class="glow"></div><div class="scr"></div>') +
-    L('i-ap', '<canvas class="app"></canvas>') + (im.landing ? L('i-lv', '<video class="c" muted playsinline preload="auto" src="' + im.landing + '"></video>') : '') +
+    L('i-ap', '<canvas class="app"></canvas>') + (im.landing ? L('i-lv', '<video class="c" muted playsinline preload="auto"' + (im.city ? '' : ' src="' + im.landing + '"') + '></video>') : '') +
     L('i-rn', pic(im.runway, '70% 60%')) +
     L('i-f1', pic(fd(1))) + L('i-f2', pic(fd(2))) + L('i-f3', pic(fd(3))) +
     L('i-br', pic(im.bar, '50% 0%;transform-origin:50% 0%') + '<div class="scr"></div>') +
@@ -538,7 +540,9 @@ function intro() {
   const vid = q('.i-bv video'); if (vid) lay.bv = q('.lay.i-bv');
   // the landing clip replaces the drawn approach and the runway still when the page has one and it is ready
   const lvid = q('.i-lv video'); if (lvid) lay.lv = q('.lay.i-lv');
-  let LV = false, lvOn = false, TD = 8.8; // TD: the moment the wheels touch
+  let LV = false, lvOn = false, lvSet = false, TD = 8.8; // TD: the moment the wheels touch
+  // one clip at a time: the landing clip starts loading once the fly-over can play, and has until the approach to be ready
+  if (vid && lvid) { const next = () => { if (!lvid.getAttribute('src')) lvid.src = im.landing; }; if (vid.readyState >= 3) next(); else { vid.addEventListener('canplaythrough', next, { once: true }); vid.addEventListener('error', next, { once: true }); setTimeout(next, 5000); } }
   let B = 0; // seconds of fly-over before the old timeline starts
   const first = (k) => lay[k].firstElementChild;
   const stage = q('.stage'), cap = q('.cap'), warn = q('.warn'), lamp = q('.lamp'), ttl = q('.ttl'), hud = q('.hud'), flash = q('.flash'), grain = q('.grain');
@@ -622,6 +626,7 @@ function intro() {
   const say = (txt, a) => { if (a > 0 && cap.textContent !== txt) cap.textContent = txt; };
   const frame = (now) => {
     const R = (now - t0) / 1000, T = Math.min(DUR, R - B); n++;
+    if (lvid && !lvSet && T >= 5.5) { lvSet = true; if (lvid.readyState >= 3) { LV = true; TD = 5.5 + (+im.landingTouch || 2.8); } }
     const O = { fl: fade(T, 0, 0.9, 2.8, 3.4), ck: fade(T, 2.8, 3.4, 5.5, 6.1), ap: !LV && T < TD ? cl((T - 5.5) / 0.6) : 0, rn: !LV && T >= TD && T < 10.6 ? 1 : 0,
       f1: T >= F0 && T < F0 + FD + 0.6 ? 1 : 0, f2: T < F0 + 2 * FD + 0.6 ? cl((T - F0 - FD) / 0.5) : 0, f3: T < F1 ? cl((T - F0 - 2 * FD) / 0.5) : 0, br: T >= F1 ? 1 : 0 };
     if (lay.bv) { O.bv = B ? cl(Math.min(R / 0.5, 1 - (R - B) / 0.9)) : 0; if (O.bv > 0) vid.style.transform = 'scale(' + (1.03 + 0.03 * R / B) + ')'; }
@@ -664,7 +669,7 @@ function intro() {
   };
   // hold on black until the pictures are in and the tab is on screen, then start the clock
   const ready = Promise.all($$('img', o).map((x) => x.complete ? 1 : new Promise((res) => { x.onload = x.onerror = res; }))
-    .concat([vid, lvid].filter(Boolean).map((v) => new Promise((res) => { if (v.readyState >= 3) res(); else { v.addEventListener('canplaythrough', res, { once: true }); v.addEventListener('error', res, { once: true }); } }))));
+    .concat([vid || lvid].filter(Boolean).map((v) => new Promise((res) => { if (v.readyState >= 3) res(); else { v.addEventListener('canplaythrough', res, { once: true }); v.addEventListener('error', res, { once: true }); } }))));
   const wait = new Promise((res) => setTimeout(res, 5000));
   const seat = () => { const h1 = $('.hx h1'), r = h1 && h1.getBoundingClientRect(); const ok = r && r.top > 0 && r.bottom < innerHeight && r.width > 0; ttl.style.cssText = ok ? 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;right:auto;bottom:auto' : ''; };
   window.addEventListener('resize', seat);
@@ -672,7 +677,6 @@ function intro() {
     if (done) return; seat();
     // play the clip only if it is ready; otherwise skip straight to the stills
     if (vid && vid.readyState >= 3) { B = 3.6; try { vid.currentTime = 0; const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* stays on its first frame */ } }
-    if (lvid && lvid.readyState >= 3) { LV = true; TD = 5.5 + (+im.landingTouch || 2.8); }
     t0 = performance.now(); raf = requestAnimationFrame(frame);
   };
   Promise.race([ready, wait]).then(() => {

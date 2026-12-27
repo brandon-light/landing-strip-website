@@ -106,7 +106,8 @@ Launch day, in this order:
 - [ ] Replace `site/robots.txt` (allow all, plus the `Sitemap:` line), then remove the noindex header.
 
 Still open from the SEO review:
-- [ ] Opening sequence weight (about 6 MB of video on a first phone visit). Touches the video; needs Brandon.
+- [x] Opening sequence loading (27 Dec): the fly-over clip loads first and the sequence starts when it can play; the landing clip loads behind it. Slow connections (2G, 3G, data saver) get the stills and no video. Both clips are still the 1080 files.
+- [ ] Opening sequence weight: the two clips are still 6 MB together. Lighter files mean re-encoding, which Brandon should see side by side first.
 - [x] Self-hosted fonts: ten files in `site/fonts/` (Brandon, 27 Dec). No request goes to Google Fonts any more; the privacy page says so.
 - [ ] Convert the remaining JPG and PNG pictures to WebP; move the 29 unused files out of `site/img`.
 - [ ] Square favicon set, `favicon.ico`, web manifest.
