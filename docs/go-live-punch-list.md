@@ -75,7 +75,7 @@ Tick an item when it is done and add the date. New items go at the end of their 
 
 ## 4. Review and scoring (first full round done 27 December 2026)
 
-- [x] Design review of every page, scored, with fixes ranked. 27 Dec: 6.7 / 10 (was 6.6 on 14 Dec). `docs/design-review_2026-12-27.md`. Re-score after the fixes.
+- [x] Design review of every page, scored, with fixes ranked. 27 Dec morning: 6.7 / 10 (was 6.6 on 14 Dec). `docs/design-review_2026-12-27.md`. Re-scored 27 Dec evening after the fixes: 7.15 / 10, accessibility 7.5. `docs/design-review_2026-12-27-evening.md` has the open craft faults and what 8 needs.
 - [x] Accessibility check. 27 Dec: 6 / 10, no blocker, eight fixes listed.
 - [x] Speed check on a phone connection. 27 Dec: 4 / 10 (Lighthouse home 62, menu 78).
 - [x] Search check. 27 Dec: 5 / 10.
