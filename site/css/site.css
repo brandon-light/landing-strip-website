@@ -429,3 +429,8 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 @media(max-width:860px){.kd1{right:-22px;top:auto;bottom:236px;width:104px}.kd2{left:-22px;top:auto;bottom:128px;width:112px;opacity:.78}.kd3{left:24%;bottom:26px;width:84px;opacity:.6}.kfig{margin-left:auto}}
 /* the Hours link lands on the hours plate and the map, not the top of the section */
 #hours{scroll-margin-top:18px}
+/* menu banners: the plain section name is a real title, not a whisper (Brandon, 27 Dec 2026) */
+.mlab{display:block;font-size:clamp(24px,2.7vw,38px);line-height:1;color:#E8B43A;margin-bottom:8px}
+.mban-bar{height:clamp(440px,46vw,620px)!important}
+.mban-bar>.w{bottom:clamp(20px,2.4vw,34px)!important}
+
