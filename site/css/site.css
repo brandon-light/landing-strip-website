@@ -1,5 +1,5 @@
 
-body{margin:0;font-family:Barlow,system-ui,sans-serif;font-size:17px;line-height:1.5;color:#13294B;background:#0B1728}
+body{margin:0;font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.5;color:#13294B;background:#0B1728}
 a{color:inherit}a:hover{opacity:.85}
 img{display:block;max-width:100%}
 h1,h2,h3,p{margin:0}
@@ -7,7 +7,7 @@ h1,h2,h3,p{margin:0}
 .d{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
 .s{font-family:"Stardos Stencil",Barlow,serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;line-height:1.1;margin-bottom:.22em}
 .st{font-family:"Stardos Stencil",Barlow,serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;line-height:1.15}
-.m{font-family:"B612 Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.01em}
+.m{font-family:"B612 Mono",ui-monospace,monospace;font-size:14px;letter-spacing:.01em}
 .b{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:3px;box-sizing:border-box}
 .r{background:#C8202F;color:#fff}.o{border:2px solid #F5EEDC;color:#F5EEDC}.n{background:#13294B;color:#F5EEDC}.g{background:#E8B43A;color:#13294B}
 .w{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
@@ -40,16 +40,16 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .nv{display:flex}
 .hb{display:none;width:48px;height:48px;border:2px solid #13294B;border-radius:3px;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .hb span{display:block;width:22px;height:2px;background:#13294B}
-@media(max-width:1020px){.hb{display:flex}.nv{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch!important;gap:0!important;background:#FBF8F1;padding:8px 24px 18px;border-bottom:3px solid #13294B}.nv.open{display:flex}.nv.open a:not(.b){display:block;padding:12px 0;font-size:24px;border-bottom:1px solid rgba(19,41,75,.2)}.nv .b{margin-top:14px;justify-content:center}}
+@media(max-width:1020px){.hb{display:flex}.nv{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch!important;gap:0!important;background:#FBF8F1;padding:8px 24px 18px;border-bottom:3px solid #13294B}.nv.open{display:flex}.nv.open a:not(.b){display:block;padding:12px 0;font-size:26px;border-bottom:1px solid rgba(19,41,75,.2)}.nv .b{margin-top:14px;justify-content:center}}
 .mb{display:none}
 @media(max-width:720px){.mb{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(5,minmax(0,1fr));background:#0B1728;border-top:2px solid #E8B43A}.mb a{min-height:56px;display:flex;align-items:center;justify-content:center;color:#F5EEDC;text-decoration:none}.mb .call{background:#C8202F;color:#fff}body{padding-bottom:58px}}
-.err{color:#C8202F;font-weight:600;font-size:15px}
+.err{color:#C8202F;font-weight:600;font-size:16px}
 .blist{display:none;color:#F5EEDC}
 .blist div{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #333}
-.blist b{flex:none;width:58px;text-align:center;padding:8px 0;background:#E8B43A;color:#13294B;font:800 22px/1 "Barlow Condensed",sans-serif;border-radius:3px}
+.blist b{flex:none;width:58px;text-align:center;padding:8px 0;background:#E8B43A;color:#13294B;font:800 20px/1 "Barlow Condensed",sans-serif;border-radius:3px}
 .blist b.td{background:#C8202F;color:#fff}
-.blist span{font:800 24px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase}
-.blist small{display:block;font:400 13px/1.4 "B612 Mono",monospace;color:#E8B43A;text-transform:none}
+.blist span{font:800 26px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.blist small{display:block;font:400 14px/1.4 "B612 Mono",monospace;color:#E8B43A;text-transform:none}
 @media(max-width:720px){
 .hero>img.c{right:0!important;width:100%!important;height:58%!important;bottom:auto!important;object-position:72% 30%!important}
 .hero>img:not(.c){display:none!important}
@@ -105,12 +105,12 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .hdrinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .hdrinks figure{margin:0;display:flex;flex-direction:column;gap:12px}
 .hdrinks img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#1a2638}
-.hdrinks h3{font-size:clamp(24px,2vw,30px)}
+.hdrinks h3{font-size:clamp(26px,2vw,26px)}
 .hdrinks p{font-size:16px;color:#E9DFC6}
 @media(max-width:900px){.hdrinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
 .rq blockquote{margin:0;display:flex;flex-direction:column;gap:10px}
-.rq p{font:500 24px/1.3 Barlow,system-ui,sans-serif}
-.rq cite{font-style:normal;font-size:17px;letter-spacing:.04em;color:#8A1C28}
+.rq p{font:500 26px/1.3 Barlow,system-ui,sans-serif}
+.rq cite{font-style:normal;font-size:16px;letter-spacing:.04em;color:#8A1C28}
 
 /* ---- carried over from the 15 Dec redesign into the classic look, 17 Dec 2026 ---- */
 /* header (20 Dec 2026): the eagle and plane with the logo's own wordmark beside it, in place of typed text */
@@ -129,8 +129,8 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 }
 .nv.open a[aria-current]{color:#8A1C28}
 /* the phone number: plain type with "Call the bar" above it, instead of the red button (Brandon, 20 Dec 2026) */
-.ph{padding:0;font-size:21px;color:#13294B}
-.ph small{display:block;font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#8A1C28;margin-bottom:3px}
+.ph{padding:0;font-size:20px;color:#13294B}
+.ph small{display:block;font:600 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#8A1C28;margin-bottom:3px}
 .ph b{font-weight:700}
 .ph:hover b,.ph:focus-visible b{text-decoration:underline;text-decoration-color:#C8202F;text-decoration-thickness:2px;text-underline-offset:4px}
 @media(max-width:1020px){.nv .ph{background:#13294B;color:#F5EEDC;padding:10px 18px;text-align:center}.nv .ph small{color:#C9A66B}}
@@ -148,7 +148,7 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .b.cr svg{width:20px;height:12px;flex:none;color:#E8B43A;transition:transform .2s ease-out,color .18s}
 .b.cr:hover,.b.cr:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#13294B;transform:translateY(-2px)}
 .b.cr:hover svg,.b.cr:focus-visible svg{transform:translateX(4px);color:#13294B}
-.tl{display:inline-flex;align-items:center;gap:12px;min-height:48px;font:400 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#F5EEDC;text-decoration:none;transition:transform .2s ease-out}
+.tl{display:inline-flex;align-items:center;gap:12px;min-height:48px;font:400 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#F5EEDC;text-decoration:none;transition:transform .2s ease-out}
 /* the thin and the bold wording sit on top of each other and cross-fade, so the weight change is smooth and nothing moves sideways */
 .tl-t{display:inline-grid;justify-items:start}
 .tl-t>*{grid-area:1/1;transition:opacity .2s ease-out}
@@ -189,12 +189,12 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .fu-in{padding:12px 20px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:2px 14px}
 .fu-in .st,.fu-in .m{grid-column:1/-1}
 .fu-in .st{font-size:16px;color:#8A1C28}
-.fu-p{font:400 clamp(76px,7vw,108px)/.9 Anton,sans-serif;color:#13294B}
-.fu-in .d{font-size:clamp(30px,2.7vw,38px);line-height:.95;max-width:6.6em;padding-bottom:.16em}
+.fu-p{font:400 clamp(68px,7vw,96px)/.9 Anton,sans-serif;color:#13294B}
+.fu-in .d{font-size:clamp(26px,2.7vw,36px);line-height:.95;max-width:6.6em;padding-bottom:.16em}
 .fu-sign.stk .fu-in{grid-template-columns:minmax(0,1fr)}
 .fu-sign.stk .fu-in .d{max-width:none;padding-bottom:0}
 .fl-row .fl{color:#E8B43A}
-.fl-for{font-size:15px;color:#C9A66B;padding:0 4px}
+.fl-for{font-size:16px;color:#C9A66B;padding:0 4px}
 .fu-days{display:flex;flex-direction:column}
 /* fuel prices on cream in navy and red (Brandon, 20 Dec 2026), so the page alternates dark and light sections */
 .fu-days button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:16px;padding:12px 0 12px 14px;border-top:1px solid rgba(19,41,75,.2);border-left:4px solid transparent;transition:background-color .2s}
@@ -207,7 +207,7 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .fu-days .m{color:#44546F}
 .fu-days .fl-row .fl{background:linear-gradient(#1B3660 0 48%,#0B1728 48% 52%,#13294B 52%);box-shadow:none;color:#F5EEDC}
 .fu-days .fl-for{color:#8A1C28}
-@media(max-width:720px){.fu-ph{min-height:440px;border-radius:4px 4px 0 0}#refuel>div:last-child{border-radius:0 0 4px 4px!important;padding:32px 22px!important}.fu-days .fl{width:30px!important;height:46px!important;font-size:32px!important}.fu-days .d{font-size:23px!important}}
+@media(max-width:720px){.fu-ph{min-height:440px;border-radius:4px 4px 0 0}#refuel>div:last-child{border-radius:0 0 4px 4px!important;padding:32px 22px!important}.fu-days .fl{width:30px!important;height:46px!important;font-size:32px!important}.fu-days .d{font-size:26px!important}}
 
 /* flight schedule: white split-flap tiles in the aluminium frame */
 .fbox.wt{background:#D6D5D0}
@@ -224,7 +224,7 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .rm-fr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
 .rm-fr>img.on{opacity:1}
 .rm-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 18px;background:rgba(11,23,40,.9);color:#F5EEDC}
-.rm-cap .d{font-size:22px}.rm-cap .m{color:#E8B43A}
+.rm-cap .d{font-size:20px}.rm-cap .m{color:#E8B43A}
 .rm-tx{display:flex;flex-direction:column;gap:24px}
 .rm-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .rm-l button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%;padding:14px 18px;border-radius:3px;border-left:4px solid rgba(19,41,75,.25);transition:background-color .25s}
@@ -233,7 +233,7 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .rm-l button.oc[aria-pressed=true]{background:linear-gradient(rgba(38,20,11,.74),rgba(38,20,11,.74)),#3F2617 url(../img/tex-leather.jpg) 0 0/500px;color:#F5EEDC;border-left-color:#E8B43A}
 .rm-l button.oc[aria-pressed=true] .st,.rm-l button.oc[aria-pressed=true] .m{color:#E8B43A}
 .rm-l button:focus-visible{outline:3px solid #E8B43A;outline-offset:2px}
-.rm-l .st{font-size:30px}.rm-l .m{color:#8A1C28}
+.rm-l .st{font-size:26px}.rm-l .m{color:#8A1C28}
 .rm-p{max-width:40ch}
 @media(max-width:900px){.rm{grid-template-columns:minmax(0,1fr)}.rm-fr{height:420px}}
 
@@ -243,7 +243,7 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .hs-ph{margin:0;display:flex;flex-direction:column;gap:10px}
 .hs-ph img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1) contrast(1.08);border:10px solid #fff;box-shadow:0 16px 28px rgba(19,41,75,.3);transform:rotate(-1.5deg);box-sizing:border-box}
 .hs-tx{display:flex;flex-direction:column;gap:14px}
-.hs-tx p{font-size:18px;max-width:34em}
+.hs-tx p{font-size:20px;max-width:34em}
 @media(max-width:900px){.hs-g{grid-template-columns:minmax(0,1fr);padding:24px 22px 32px}}
 
 /* hours and directions: set into the face of a hangar */
@@ -289,14 +289,14 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .hrs dt{font-size:14px;padding-top:2px}
 .hrs dd{margin:0}
 .hrs .now{color:#8A1C28;font-weight:600}
-.hol2{padding-top:10px;border-top:1px solid rgba(19,41,75,.35);font-size:15px}
+.hol2{padding-top:10px;border-top:1px solid rgba(19,41,75,.35);font-size:16px}
 .opening{position:relative;min-height:clamp(380px,34vw,520px);background:#111}
 .opening iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hgr-act{justify-content:center;gap:6px}
 .hgr-act .b.cr{align-self:flex-start;margin-bottom:8px}
 .hgr-ad{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
-.hgr-ad b{font-size:clamp(24px,2.3vw,32px);line-height:1;letter-spacing:.04em;color:#F5EEDC}
-.hgr-ad span{font-size:clamp(17px,1.6vw,21px);letter-spacing:.06em;color:#E8B43A}
+.hgr-ad b{font-size:clamp(26px, 2.5vw, 36px);line-height:1;letter-spacing:.04em;color:#F5EEDC}
+.hgr-ad span{font-size:clamp(16px,1.6vw,20px);letter-spacing:.06em;color:#E8B43A}
 .hgr-ad small{font:500 16px/1.3 Barlow,sans-serif;color:#D6D5D0;margin-top:4px}
 @media(max-width:900px){.doors{grid-template-columns:minmax(0,1fr)}.opening{min-height:320px}}
 @media(max-width:700px){.hgr-in{width:132%;margin-left:-16%}}
@@ -313,7 +313,7 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .hx{position:relative;min-height:860px;overflow:hidden;display:flex;background:#0B1728;color:#F5EEDC}
 .hx-in{position:relative;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;padding-top:88px;padding-bottom:150px}
 .hx-in>*{max-width:720px}
-.hx .s{font-size:clamp(26px,2.7vw,40px)}
+.hx .s{font-size:clamp(26px,2.7vw,36px)}
 .hx h1,.hx p{margin:0}
 .hx-strip{position:absolute;left:0;right:0;bottom:0;background:#0B1728;border-top:3px solid #C9A66B;padding:16px 0}
 .hx-strip .w{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
@@ -323,7 +323,7 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .hx-rate{display:inline-flex;align-items:center;gap:10px;color:#F5EEDC;text-decoration:none;margin-left:auto}
 @media(max-width:720px){.hx{min-height:980px}.hx-in{justify-content:flex-end;padding-top:0;padding-bottom:180px;gap:18px}.hx-rate{margin-left:0}.hx>img.c{height:56%!important}.hx>div:nth-of-type(1){background:linear-gradient(180deg,rgba(11,23,40,0) 28%,#0B1728 52%)!important}}
 /* replay button: a small plain icon with small text (Brandon, 18 Dec 2026) */
-.hx-replay{position:absolute;right:16px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;background:none;border:0;color:rgba(245,238,220,.72);font:600 13px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:color .2s ease}
+.hx-replay{position:absolute;right:16px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;background:none;border:0;color:rgba(245,238,220,.72);font:600 14px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:color .2s ease}
 .hx-replay:hover,.hx-replay:focus-visible{color:#F5EEDC}
 .hx-replay:focus-visible{outline:2px solid #E8B43A;outline-offset:2px}
 .hx-replay svg{flex:none}
@@ -336,11 +336,11 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .sc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .sc-i:hover .sc-ph img,.sc-i:focus-visible .sc-ph img{transform:translateY(-8px) scale(1.03)}
 .sc-i:focus-visible{outline:2px solid #C8202F;outline-offset:6px}
-.sc-k{font-size:12px;color:#8A1C28;margin-top:10px}
+.sc-k{font-size:14px;color:#8A1C28;margin-top:10px}
 .sc-n{font-size:20px;line-height:1.1}
 @keyframes sc-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.sc-ph{animation:none}.sc-ph img{transition:none}}
-@media(max-width:900px){.sc{grid-template-columns:1fr;padding:28px 22px 32px}.sc-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.sc-n{font-size:18px}}
+@media(max-width:900px){.sc{grid-template-columns:1fr;padding:28px 22px 32px}.sc-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.sc-n{font-size:20px}}
 
 /* the Google map in the site's greys with a navy cast, so it sits with the black-and-white photographs (20 Dec 2026) */
 iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-rotate(180deg) saturate(1.6)}
@@ -351,7 +351,7 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 .ft-g3{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr))}
 .ft-b{width:max-content;max-width:100%;text-align:center}
 .ft-b img{display:block;width:240px;max-width:100%;height:auto}
-.ft-ty{font:500 15px/1.4 Barlow,sans-serif;color:#44536D;margin:16px 0 0}
+.ft-ty{font:500 16px/1.4 Barlow,sans-serif;color:#44536D;margin:16px 0 0}
 .ft-i{flex:none;width:18px;height:18px;margin-right:10px;fill:currentColor}
 .ft h2{font-size:16px;letter-spacing:.12em;color:#8A1C28;margin:0 0 14px}
 .ft address{font-style:normal;margin-bottom:12px}
@@ -360,22 +360,22 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 .ft dl{margin:0}.ft dt{font-weight:600}.ft dd{margin:0 0 8px}
 .ft a{text-decoration:none}
 .ft a:hover,.ft a:focus-visible{opacity:1;text-decoration:underline;text-decoration-color:#C8202F;text-decoration-thickness:2px;text-underline-offset:4px}
-.ft-l{background:#13294B;padding:18px 0 22px;font-size:13.5px;color:#D6D5D0}
+.ft-l{background:#13294B;padding:18px 0 22px;font-size:14px;color:#D6D5D0}
 .ft-l a{color:#F5EEDC}
 .ft-l a:hover,.ft-l a:focus-visible{text-decoration-color:#E8B43A}
 .ft-lr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 32px}
 .ft-lr ul{display:flex;flex-wrap:wrap;gap:4px 28px}
 .ft-lr a{display:inline-flex;align-items:center;min-height:32px}
-.ft-cr{font-size:11.5px;line-height:1.45;margin-top:6px;max-width:92ch}
+.ft-cr{font-size:14px;line-height:1.45;margin-top:6px;max-width:92ch}
 @media(max-width:900px){.ft-g{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:48px;padding-bottom:40px}.ft-b{grid-column:1/-1;justify-self:center}}
 @media(max-width:460px){.ft-g{gap:32px 20px}.ft-b img{width:200px}}
 @media(max-width:330px){.ft-g{grid-template-columns:minmax(0,1fr)}}
 /* privacy and terms pages */
 .lg{padding-top:72px;padding-bottom:110px;max-width:860px}
-.lg h1{font-size:clamp(48px,6vw,80px);margin:0 0 10px}
+.lg h1{font-size:clamp(48px,6vw,68px);margin:0 0 10px}
 .lg h2{font-size:20px;color:#8A1C28;margin:38px 0 8px}
-.lg p{font-size:18px;line-height:1.6;margin:0 0 12px;max-width:66ch}
-.lg .lg-d{font-size:15px;margin-bottom:28px}
+.lg p{font-size:20px;line-height:1.6;margin:0 0 12px;max-width:66ch}
+.lg .lg-d{font-size:16px;margin-bottom:28px}
 .lg a{text-decoration-color:#C8202F;text-decoration-thickness:2px;text-underline-offset:3px}
 /* menu cards on phones: less side padding so the dish rows stay inside the card */
 @media(max-width:560px){.bp.mcd{padding:30px 22px 36px!important}}
@@ -430,14 +430,14 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 /* the Hours link lands on the hours plate and the map, not the top of the section */
 #hours{scroll-margin-top:18px}
 /* menu banners: the plain section name is a real title, not a whisper (Brandon, 27 Dec 2026) */
-.mlab{display:block;font-size:clamp(24px,2.7vw,38px);line-height:1;color:#E8B43A;margin-bottom:8px}
+.mlab{display:block;font-size:clamp(26px,2.7vw,36px);line-height:1;color:#E8B43A;margin-bottom:8px}
 .mban-bar{height:clamp(440px,46vw,620px)!important}
 .mban-bar>.w{bottom:clamp(20px,2.4vw,34px)!important}
 /* private parties hero: under 1021px the picture sits above the words, on its own, so the headline never crosses the sign in the photo (27 Dec 2026) */
-@media(max-width:1020px){.pp-hero{display:block!important;min-height:0!important;background:#1c0e07}.pp-hero>img.c{position:relative!important;display:block;width:100%!important;height:clamp(250px,58vw,460px)!important;object-position:62% 40%}.pp-hero>div:first-of-type{display:none}.pp-hero>.w{padding-top:30px!important;padding-bottom:44px!important}.pp-hero h1 .s{font-size:clamp(24px,6.4vw,41px)!important}.pp-hero>.w>div:last-child{max-width:100%;box-sizing:border-box}.pp-hero>.w>div:last-child img{width:min(300px,100%)!important}}
+@media(max-width:1020px){.pp-hero{display:block!important;min-height:0!important;background:#1c0e07}.pp-hero>img.c{position:relative!important;display:block;width:100%!important;height:clamp(250px,58vw,460px)!important;object-position:62% 40%}.pp-hero>div:first-of-type{display:none}.pp-hero>.w{padding-top:30px!important;padding-bottom:44px!important}.pp-hero h1 .s{font-size:clamp(26px,6.4vw,36px)!important}.pp-hero>.w>div:last-child{max-width:100%;box-sizing:border-box}.pp-hero>.w>div:last-child img{width:min(300px,100%)!important}}
 /* the other five menu banners: the headline sits fully on the photo, on one line, never cut by the photo's edge (27 Dec 2026, after the design review) */
 .mban>.w{bottom:clamp(14px,2vw,30px)!important}
-.mban h2.h{font-size:min(16vw,clamp(88px,13vw,190px))!important;white-space:nowrap}
+.mban h2.h{font-size:min(16vw,clamp(96px,13vw,190px))!important;white-space:nowrap}
 /* home hero on phones: headline, open-or-closed and the two links all sit above the bottom bar on the first screen (27 Dec 2026, design review) */
 .hx-now{display:none}
 @media(max-width:1020px){
@@ -455,7 +455,7 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 /* menu page: section row that stays with you on phones and tablets */
 .mchips{display:none}
 @media(max-width:1020px){
-.mchips{display:flex;position:sticky;top:0;z-index:20;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:#0B1728;border-bottom:2px solid #C9A66B;padding:0 12px;font-size:17px;font-weight:700;white-space:nowrap}
+.mchips{display:flex;position:sticky;top:0;z-index:20;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:#0B1728;border-bottom:2px solid #C9A66B;padding:0 12px;font-size:16px;font-weight:700;white-space:nowrap}
 .mchips::-webkit-scrollbar{display:none}
 .mchips a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;color:#F5EEDC;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-2px}
 .mchips a.on{color:#E8B43A;border-bottom-color:#E8B43A}
@@ -468,4 +468,8 @@ main:focus{outline:none;box-shadow:none}
 @media(max-width:720px){html{scroll-padding-bottom:72px}}
 a.b:active,button.b:active,.mb a:active{transform:translateY(1px) scale(.98)}
 @media(prefers-reduced-motion:reduce){a.b:active,button.b:active,.mb a:active{transform:none}}
-form .err{display:block;color:#8A1C28;font-weight:600;font-size:15px}
+form .err{display:block;color:#8A1C28;font-weight:600;font-size:16px}
+/* type scale C (Brandon, 27 Dec 2026): 14 16 20 26 36 48 68 96 150. Small labels are Barlow;
+   the typewriter face stays only on the flight schedule board and in the opening sequence. */
+.m{font-family:Barlow,system-ui,sans-serif;font-weight:500;font-size:14px;letter-spacing:.02em}
+.fbox .m,.fbox .blist small,.intro .m{font-family:"B612 Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.01em}

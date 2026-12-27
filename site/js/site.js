@@ -127,7 +127,7 @@ const hourOf = (t) => { const m = String(t || '').match(/^(\d{1,2})(?::(\d{2}))?
 const closureOn = (d) => ((DATA.settings && DATA.settings.closures) || []).find((c) => { const x = ymd(c.date); return x && +x === +d; });
 const LINE = 'border-bottom: 1px solid rgba(19,41,75,.4)';
 const flaps = (txt, size) => {
-  const tile = (ch) => '<span class="fl"' + (size ? ' style="width: 40px; height: 60px; font-size: 44px"' : '') + '>' + esc(ch) + '</span>';
+  const tile = (ch) => '<span class="fl"' + (size ? ' style="width: 40px; height: 60px; font-size: 48px"' : '') + '>' + esc(ch) + '</span>';
   /* "241" in the data is Thursday's two drinks for $1 (confirmed by Brandon, 20 Dec 2026): 2, the word "for", then $1 */
   const tiles = String(txt) === '241' ? tile('2') + '<span class="st fl-for">for</span>' + tile('$') + tile('1') : String(txt).split('').map(tile).join('');
   return '<span class="fl-row" style="display: flex; align-items: center; gap: 3px">' + tiles + '</span>';
@@ -140,7 +140,7 @@ function renderMenu() {
     const rows = M[el.dataset.menu] || [];
     el.innerHTML = rows.map((r) => r.heading
       ? '<div style="grid-column: 1 / -1; padding: 30px 0 6px"><h3 class="st" style="font-size: 20px; color: #8A1C28">' + esc(r.heading) + '</h3>' + (r.note ? '<p style="font-size: 16px; margin-top: 6px">' + esc(r.note) + '</p>' : '') + '</div>'
-      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 27px">' + esc(r.name) + '</h3><span class="h" style="font-size: 27px; color: #C8202F; text-align: right">' + esc(r.price) + '</span></div>' + (r.description ? '<p style="font-size: 16px">' + esc(r.description) + '</p>' : '') + '</div>').join('');
+      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 26px">' + esc(r.name) + '</h3><span class="h" style="font-size: 26px; color: #C8202F; text-align: right">' + esc(r.price) + '</span></div>' + (r.description ? '<p style="font-size: 16px">' + esc(r.description) + '</p>' : '') + '</div>').join('');
   });
   $$('[data-menu-note]').forEach((el) => { const t = M[el.dataset.menuNote + '_note']; if (t) el.textContent = t; });
 }
@@ -172,23 +172,23 @@ function renderSpecials() {
     const home = el.dataset.size === 'home';
     if (stale) { el.innerHTML = '<p style="padding: 14px 0">This week’s specials are on their way. Call ' + esc(phone) + ' to hear them.</p>'; return; }
     el.innerHTML = rest.map((r, i) => home
-      ? '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(19,41,75,.4)' + (i === rest.length - 1 ? '; ' + LINE : '') + '"><span class="d" style="font-size: 26px">' + esc(r.name) + '</span><span class="h" style="font-size: 28px; color: #C8202F">' + esc(r.price) + '</span></div>'
-      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 30px">' + esc(r.name) + '</h3><span class="h" style="font-size: 32px; color: #C8202F">' + esc(r.price) + '</span></div><p style="font-size: 16px">' + esc(r.description) + '</p></div>').join('');
+      ? '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(19,41,75,.4)' + (i === rest.length - 1 ? '; ' + LINE : '') + '"><span class="d" style="font-size: 26px">' + esc(r.name) + '</span><span class="h" style="font-size: 26px; color: #C8202F">' + esc(r.price) + '</span></div>'
+      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 26px">' + esc(r.name) + '</h3><span class="h" style="font-size: 36px; color: #C8202F">' + esc(r.price) + '</span></div><p style="font-size: 16px">' + esc(r.description) + '</p></div>').join('');
   });
   $$('[data-specials="feature"]').forEach((el) => {
     if (stale || !feat) { el.innerHTML = ''; return; }
     const fp = pick(feat, 'photo', 'placeholder');
     const pic = fp
       ? '<div class="pol" style="height: 330px; margin-top: -48px; transform: rotate(-2deg)">' + (isPh(feat, 'photo') ? mkTag : '') + '<img class="c" src="' + esc(fp) + '" alt="' + esc(feat.name) + '"></div>'
-      : '<span class="st sp" style="align-self: flex-start; margin-top: 44px; font-size: 19px; color: #C8202F">Featured special</span>';
-    el.innerHTML = pic + '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 16px"><h3 class="h" style="font-size: clamp(40px, 4.4vw, 52px)">' + esc(feat.name) + '</h3><span class="h" style="font-size: 60px; color: #C8202F">' + esc(feat.price) + '</span></div><p style="font-size: 18px">' + esc(feat.description) + '</p>';
+      : '<span class="st sp" style="align-self: flex-start; margin-top: 44px; font-size: 20px; color: #C8202F">Featured special</span>';
+    el.innerHTML = pic + '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 16px"><h3 class="h" style="font-size: clamp(36px,4.4vw,48px)">' + esc(feat.name) + '</h3><span class="h" style="font-size: 68px; color: #C8202F">' + esc(feat.price) + '</span></div><p style="font-size: 20px">' + esc(feat.description) + '</p>';
   });
   $$('[data-specials="dessert"]').forEach((el) => { el.textContent = stale || !S.dessert ? '' : 'Dessert: ' + S.dessert; });
   $$('[data-specials="dessert-row"]').forEach((el) => {
     if (stale || !S.dessert) { el.hidden = true; return; }
     const dp = pick(S, 'dessert_photo', 'dessert_placeholder');
     el.hidden = false; el.style.gridTemplateColumns = dp ? '' : 'minmax(0,1fr)';
-    el.innerHTML = (dp ? '<div class="pol">' + (isPh(S, 'dessert_photo') ? '<span class="mk">Placeholder</span>' : '') + '<img src="' + esc(dp) + '" alt="Dessert"></div>' : '') + '<div><span class="st" style="font-size: 15px; color: #8A1C28">Dessert specials</span><p>' + esc(S.dessert.replace(/\.$/, '')) + '.</p></div>';
+    el.innerHTML = (dp ? '<div class="pol">' + (isPh(S, 'dessert_photo') ? '<span class="mk">Placeholder</span>' : '') + '<img src="' + esc(dp) + '" alt="Dessert"></div>' : '') + '<div><span class="st" style="font-size: 16px; color: #8A1C28">Dessert specials</span><p>' + esc(S.dessert.replace(/\.$/, '')) + '.</p></div>';
   });
 }
 
@@ -198,8 +198,8 @@ function renderDeals() {
   $$('[data-deals]').forEach((el) => {
     const home = el.dataset.deals === 'home';
     el.innerHTML = D.map((r, i) => home
-      ? '<button type="button" aria-pressed="false"><span class="st" style="flex: 0 0 56px; font-size: 18px">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 28px">' + esc(r.item) + (r.extra && String(r.price) !== '241' ? ' <span class="m" style="text-transform: none; font-weight: 400">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</button>'
-      : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="st" style="font-size: 15px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(r.price) + '</div>').join('');
+      ? '<button type="button" aria-pressed="false"><span class="st" style="flex: 0 0 56px; font-size: 20px">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 26px">' + esc(r.item) + (r.extra && String(r.price) !== '241' ? ' <span class="m" style="text-transform: none; font-weight: 400">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</button>'
+      : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="st" style="font-size: 16px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(r.price) + '</div>').join('');
   });
 }
 
@@ -269,11 +269,11 @@ function renderTonight() {
   const shutToday = closureOn(dayStart());
   const label = (first.today ? 'Tonight · ' : 'Next up · ') + names[first.day] + ' ' + first.when;
   const deal = (DATA.deals || []).find((r) => r.day.toUpperCase() === DAYS[t].toUpperCase());
-  el.innerHTML = (shutToday ? '<span class="st" style="font-size: 15px; color: #C8202F">Today</span><span class="d" style="font-size: 26px; margin-bottom: 14px">' + esc(shutToday.note) + '</span>' : '') + '<span class="st" style="font-size: 15px; color: #8A1C28">' + esc(label) + '</span>' +
-    rows.map((r) => '<h3 class="h" style="font-size: 40px; margin-top: 6px">' + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span class="m">' + esc(r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
+  el.innerHTML = (shutToday ? '<span class="st" style="font-size: 16px; color: #C8202F">Today</span><span class="d" style="font-size: 26px; margin-bottom: 14px">' + esc(shutToday.note) + '</span>' : '') + '<span class="st" style="font-size: 16px; color: #8A1C28">' + esc(label) + '</span>' +
+    rows.map((r) => '<h3 class="h" style="font-size: 36px; margin-top: 6px">' + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span class="m">' + esc(r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
     (function () {
       const txt = deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for $1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : '');
-      return txt ? '<span class="st" style="font-size: 15px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span><span class="d" style="font-size: 28px">' + esc(txt) + '</span>' : '';
+      return txt ? '<span class="st" style="font-size: 16px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span><span class="d" style="font-size: 26px">' + esc(txt) + '</span>' : '';
     }()) +
     (function () {
       const tp = deal && !shutToday ? pick(deal, 'tonight_photo', 'tonight_placeholder') : '';
@@ -290,10 +290,10 @@ function renderHoliday() {
     el.hidden = false;
     const today = dayStart();
     const dates = (H.dates || []).filter((d) => { const x = ymd(d.date); return x && x >= today; });
-    const drinks = (H.cocktails || []).map((c) => '<div style="padding: 14px 0; border-bottom: 1px solid #2A4270"><h4 class="d" style="font-size: 27px">' + esc(c.name) + '</h4><p style="font-size: 16px; color: #E9DFC6">' + esc(c.description) + '</p></div>').join('');
+    const drinks = (H.cocktails || []).map((c) => '<div style="padding: 14px 0; border-bottom: 1px solid #2A4270"><h4 class="d" style="font-size: 26px">' + esc(c.name) + '</h4><p style="font-size: 16px; color: #E9DFC6">' + esc(c.description) + '</p></div>').join('');
     const figs = (H.cocktails || []).map((c) => '<figure>' + (c.photo ? '<img loading="lazy" src="' + esc(c.photo) + '" alt="' + esc(c.alt || c.name) + '">' : '') + '<h3 class="d">' + esc(c.name) + '</h3><p>' + esc(c.description) + '</p></figure>').join('');
     /* menu page: the same four pictures as the home page when every drink has one, else the plain list */
-    if (el.dataset.holiday === 'cocktails') { const pics = (H.cocktails || []).length && H.cocktails.every((c) => c.photo); el.innerHTML = '<h3 class="st" style="grid-column: 1 / -1; font-size: 18px; color: #C9A66B; margin-bottom: ' + (pics ? 20 : 4) + 'px">Holiday cocktails, through ' + esc(until.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })) + '</h3>' + (pics ? '<div class="hdrinks" style="grid-column: 1 / -1">' + figs + '</div>' : drinks); return; }
+    if (el.dataset.holiday === 'cocktails') { const pics = (H.cocktails || []).length && H.cocktails.every((c) => c.photo); el.innerHTML = '<h3 class="st" style="grid-column: 1 / -1; font-size: 20px; color: #C9A66B; margin-bottom: ' + (pics ? 20 : 4) + 'px">Holiday cocktails, through ' + esc(until.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })) + '</h3>' + (pics ? '<div class="hdrinks" style="grid-column: 1 / -1">' + figs + '</div>' : drinks); return; }
     const slot = $('[data-holiday-body]', el);
     if (!slot) return;
     const blurb = $('[data-holiday-blurb]', el); if (blurb && H.blurb) blurb.textContent = H.blurb;
