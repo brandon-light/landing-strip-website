@@ -15,6 +15,8 @@ const ampm = (h) => (h % 12 || 12) + (h % 24 >= 12 ? ' PM' : ' AM');
 /* the opening sequence plays once per device, then again after 30 days (Brandon, 27 Dec 2026).
    The date it was last seen is kept in this browser only; nothing is sent anywhere. */
 const INTRO_DAYS = 30;
+/* a two-part price ("Cup $7 / Bowl $9") sits on two short lines, so the dish name keeps its room on a phone */
+const priceHTML = (p) => { const s = String(p); return s.indexOf(' / ') < 0 ? esc(s) : '<span style="display: inline-block; font-size: 20px; line-height: 1.15; text-align: right">' + s.split(' / ').map(esc).join('<br>') + '</span>'; };
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { try { return sessionStorage.getItem(k); } catch (e2) { return null; } } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { try { sessionStorage.setItem(k, v); } catch (e2) {} } }
@@ -140,7 +142,7 @@ function renderMenu() {
     const rows = M[el.dataset.menu] || [];
     el.innerHTML = rows.map((r) => r.heading
       ? '<div style="grid-column: 1 / -1; padding: 30px 0 6px"><h3 class="st" style="font-size: 20px; color: #8A1C28">' + esc(r.heading) + '</h3>' + (r.note ? '<p style="font-size: 16px; margin-top: 6px">' + esc(r.note) + '</p>' : '') + '</div>'
-      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 26px">' + esc(r.name) + '</h3><span class="h" style="font-size: 26px; color: #C8202F; text-align: right">' + esc(r.price) + '</span></div>' + (r.description ? '<p style="font-size: 16px">' + esc(r.description) + '</p>' : '') + '</div>').join('');
+      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 26px">' + esc(r.name) + '</h3><span class="h" style="font-size: 26px; color: #C8202F; text-align: right; white-space: nowrap; flex: none">' + priceHTML(r.price) + '</span></div>' + (r.description ? '<p style="font-size: 16px">' + esc(r.description) + '</p>' : '') + '</div>').join('');
   });
   $$('[data-menu-note]').forEach((el) => { const t = M[el.dataset.menuNote + '_note']; if (t) el.textContent = t; });
 }
@@ -172,8 +174,8 @@ function renderSpecials() {
     const home = el.dataset.size === 'home';
     if (stale) { el.innerHTML = '<p style="padding: 14px 0">This week’s specials are on their way. Call ' + esc(phone) + ' to hear them.</p>'; return; }
     el.innerHTML = rest.map((r, i) => home
-      ? '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(19,41,75,.4)' + (i === rest.length - 1 ? '; ' + LINE : '') + '"><span class="d" style="font-size: 26px">' + esc(r.name) + '</span><span class="h" style="font-size: 26px; color: #C8202F">' + esc(r.price) + '</span></div>'
-      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 26px">' + esc(r.name) + '</h3><span class="h" style="font-size: 36px; color: #C8202F">' + esc(r.price) + '</span></div><p style="font-size: 16px">' + esc(r.description) + '</p></div>').join('');
+      ? '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(19,41,75,.4)' + (i === rest.length - 1 ? '; ' + LINE : '') + '"><span class="d" style="font-size: 26px">' + esc(r.name) + '</span><span class="h" style="font-size: 26px; color: #C8202F; white-space: nowrap; flex: none">' + priceHTML(r.price) + '</span></div>'
+      : '<div style="padding: 14px 0; ' + LINE + '"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h3 class="d" style="font-size: 26px">' + esc(r.name) + '</h3><span class="h" style="font-size: 36px; color: #C8202F; white-space: nowrap; flex: none">' + priceHTML(r.price) + '</span></div><p style="font-size: 16px">' + esc(r.description) + '</p></div>').join('');
   });
   $$('[data-specials="feature"]').forEach((el) => {
     if (stale || !feat) { el.innerHTML = ''; return; }

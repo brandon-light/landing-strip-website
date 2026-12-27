@@ -473,3 +473,5 @@ form .err{display:block;color:#8A1C28;font-weight:600;font-size:16px}
    the typewriter face stays only on the flight schedule board and in the opening sequence. */
 .m{font-family:Barlow,system-ui,sans-serif;font-weight:500;font-size:14px;letter-spacing:.02em}
 .fbox .m,.fbox .blist small,.intro .m{font-family:"B612 Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.01em}
+/* phones: address and Get directions sit above the map, not under it */
+@media(max-width:900px){.doors .opening{order:1}}
