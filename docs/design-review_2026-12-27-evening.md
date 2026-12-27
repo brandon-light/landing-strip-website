@@ -56,3 +56,13 @@ Reviewers' own estimates after craft fixes only, with every owner's choice kept:
 - Facts from the bar: merch and party prices, the happy hour offer, a drinks list.
 - One eagle drawing style across the site (paid generation).
 - Owner's choices the reviewers would trade: fewer materials per page, three or four WPT plates not nine, a short automatic opening with the full flight on Replay, a shorter phone home page.
+
+## Fixed after this review (27 Dec, late)
+
+Brandon asked for craft faults 1 and 3 only (his items 1 and 2).
+
+- Desktop menu: the hero lead-in is sized to the navy half (48px at 1440, was 68px) and the navy fade runs a little further; each of the five banners has a navy fade from the left behind the section name and headline. Checked by eye at 1440 on all five banners; contrast not re-measured.
+- Phone home deals: the day sits above the deal, the small print has its own line, the tiles are 26px wide. No deal name runs past two lines at 390 (was three and four). "WPT 01" no longer breaks.
+
+Not re-scored by the reviewers. Estimate from their own figures: about 7.2 to 7.3 (design and usability each up about a tenth), accessibility about 8 once the banner contrast is re-measured.
+

@@ -202,7 +202,7 @@ function renderDeals() {
   $$('[data-deals]').forEach((el) => {
     const home = el.dataset.deals === 'home';
     el.innerHTML = D.map((r, i) => home
-      ? '<button type="button" aria-pressed="false"><span class="st" style="flex: 0 0 56px; font-size: 20px">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 26px">' + esc(r.item) + (r.extra && String(r.price) !== '241' ? ' <span class="m" style="text-transform: none; font-weight: 400">· ' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</button>'
+      ? '<button type="button" aria-pressed="false"><span class="st" style="flex: 0 0 56px; font-size: 20px">' + esc(r.day) + '</span><span class="d" style="flex: 1; min-width: 0; font-size: 26px">' + esc(r.item) + (r.extra && String(r.price) !== '241' ? ' <span class="m fx" style="text-transform: none; font-weight: 400"><span class="fx-dot">· </span>' + esc(r.extra) + '</span>' : '') + '</span>' + flaps(r.price, true) + '</button>'
       : '<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2A4270; padding-top: 12px"><span><span class="st" style="font-size: 16px; color: #C9A66B">' + esc(r.day + ' · ' + r.name) + '</span><span class="d" style="display: block; font-size: 26px">' + esc(r.item) + '</span></span>' + flaps(r.price) + '</div>').join('');
   });
 }
