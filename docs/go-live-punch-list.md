@@ -114,3 +114,9 @@ Still open from the SEO review:
 - [ ] Content-Security-Policy header (test in report-only first).
 - [ ] Plain search words in the home page section headings (a design and copy choice).
 - [ ] Map coordinates, extra `sameAs` links (Facebook, Google listing), Bing Places and Apple Business Connect.
+
+### Pictures to WebP (27 Dec)
+
+- [x] 28 JPG and PNG pictures in use converted to WebP (5.2 MB down to 3.3 MB). Originals moved to `assets-src/img/from-site/`, not published.
+- Seven merch photos stay JPG because WebP came out no smaller: m-goldmenu, m-hat, m-jackets, m-pin, m-pins, m-pint, m-steins. `og-home.jpg` stays JPG because link previews need it.
+- [ ] Still open: move the unused files out of `site/img`.
