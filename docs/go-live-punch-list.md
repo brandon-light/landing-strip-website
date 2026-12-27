@@ -67,10 +67,10 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [x] **Phone menu navigation.** Done 27 Dec: a section row stays at the top on phones and tablets and marks where you are.
 - [x] **Open or closed on the phone's first screen.** Done 27 Dec: headline, open-or-closed line and both links sit above the bottom bar.
 - [ ] **Opening sequence (owner's choice).** Reviewers suggest once per device, never when a link names a section, and a Skip button that takes focus.
-- [ ] **Type sizes and shadows.** 41 sizes on home, 21 resting shadows. Move to one type scale; shadows off at rest.
-- [ ] **Shop page.** Title too large over the tees; eight "Coming soon" buttons and size chips that do nothing.
-- [ ] **Kids page.** 16px corners, "tap the three eaglets" with none shown, empty tablet hero.
-- [ ] **Accessibility list** (A1 to A8 in `docs/design-review_2026-12-27.md`): header outside `main`, navy focus ring, opening sequence focus, private party form, red-on-steel contrast, rooms rotation pause, 320px menu overflow.
+- [ ] **Type sizes and shadows.** 41 sizes on home, 21 resting shadows. Not done on 27 Dec, on purpose: the shadows sit under the tilted photo prints, the specials card and the WPT tags, which Brandon chose. A single type scale touches about 680 inline styles; show a before and after on one page first.
+- [x] **Shop page.** Done 27 Dec: smaller title and patch on phones, the eight "Coming soon" buttons removed, sizes as a plain line, corners 4px. The unconfirmed "merch wall" wording stays for the copy round.
+- [x] **Kids page.** Done 27 Dec: corners 4px, headline on two lines, the line now says "salute the three cadets below".
+- [x] **Accessibility list** (A1 to A8). Done 27 Dec: header outside `main`, navy focus ring with a cream halo, opening sequence takes focus on Skip, private party form (autocomplete, linked errors, no negative guests, Enter submits), darker red on steel, rooms pause while pointed at or focused, 320px menu overflow, 44px footer links, Escape closes the phone menu.
 - [ ] **Speed.** Home on a phone is 8.8 MB with a 17.5 s largest paint: the opening sequence preloads two videos, 13 images are not lazy, Google Fonts block the first paint, 29 unused image files (4.6 MB).
 
 ## 4. Review and scoring (first full round done 27 December 2026)

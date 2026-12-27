@@ -16,7 +16,10 @@ const store = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { r
 
 /* ---------- phone navigation ---------- */
 const hb = $('.hb'), nv = $('.nv');
-if (hb && nv) hb.addEventListener('click', () => { const o = nv.classList.toggle('open'); hb.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+if (hb && nv) {
+  hb.addEventListener('click', () => { const o = nv.classList.toggle('open'); hb.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nv.classList.contains('open')) { nv.classList.remove('open'); hb.setAttribute('aria-expanded', 'false'); hb.focus(); } });
+}
 
 /* ---------- open / closed, from the hours in settings ---------- */
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -228,7 +231,12 @@ function setupRooms() {
   let cur = 0, tm;
   const go = (i) => { cur = i; bs.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false')); im.forEach((m, j) => m.classList.toggle('on', j === i)); if (cap) { $('.d', cap).textContent = $('.st', bs[i]).textContent; $('.m', cap).textContent = bs[i].dataset.cap; } };
   bs.forEach((b, i) => { b.dataset.ready = '1'; b.addEventListener('click', () => { clearInterval(tm); go(i); }); });
-  if (!reduced) tm = setInterval(() => go((cur + 1) % bs.length), 4500);
+  let picked = false; const run = () => { clearInterval(tm); if (!reduced && !picked) tm = setInterval(() => go((cur + 1) % bs.length), 4500); };
+  bs.forEach((b) => b.addEventListener('click', () => { picked = true; }));
+  const box = bs[0].closest('section') || bs[0].parentElement;
+  ['pointerenter', 'focusin'].forEach((ev) => box.addEventListener(ev, () => clearInterval(tm)));
+  ['pointerleave', 'focusout'].forEach((ev) => box.addEventListener(ev, run));
+  run();
 }
 
 /* hangar hours: mark today's row and list the holiday closures in the next month */
@@ -470,17 +478,18 @@ if (cadets.length) {
 
 /* ---------- forms: check, then confirm (not connected yet) ---------- */
 $$('form').forEach((form) => {
-  form.addEventListener('submit', (e) => e.preventDefault());
-  const btn = $('[data-send]', form); if (!btn) return;
-  btn.addEventListener('click', () => {
-    let ok = true;
-    $$('.err', form).forEach((n) => n.remove());
-    $$('[data-required]', form).forEach((inp) => {
-      if (!inp.value.trim()) { ok = false; const n = document.createElement('span'); n.className = 'err'; n.textContent = 'Please add ' + inp.dataset.required + ' so we can confirm.'; inp.insertAdjacentElement('afterend', n); }
-    });
+  if (!$('[data-send]', form)) { form.addEventListener('submit', (e) => e.preventDefault()); return; }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = true, k = 0;
+    $$('.err', form).forEach((n) => n.parentNode.removeChild(n));
+    const flag = (inp, msg) => { ok = false; const n = document.createElement('span'); n.className = 'err'; n.id = 'err-' + (++k); n.textContent = msg; inp.insertAdjacentElement('afterend', n); inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', n.id); };
+    $$('input, select, textarea', form).forEach((inp) => { inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby'); });
+    $$('[data-required]', form).forEach((inp) => { if (!inp.value.trim()) flag(inp, 'Please add ' + inp.dataset.required + ' so we can confirm.'); });
+    $$('[data-min]', form).forEach((inp) => { if (inp.value.trim() && !(Number(inp.value) >= Number(inp.dataset.min))) flag(inp, 'Please enter ' + inp.dataset.min + ' or more.'); });
     const done = $('[data-if="sent"]', form);
     if (done) done.hidden = !ok;
-    if (!ok) { const first = $('.err', form); if (first) first.previousElementSibling.focus(); }
+    if (!ok) { const first = $('[aria-invalid="true"]', form); if (first) first.focus(); }
   });
 });
 
@@ -489,7 +498,7 @@ $$('form').forEach((form) => {
 const engine = { on: false, ctx: null, gain: null, buf: null, src: null, loading: null };
 function intro() {
   const im = Object.assign({}, DATA.intro); if (navigator.connection && navigator.connection.saveData) { delete im.city; delete im.landing; }
-  const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Opening sequence');
+  const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Opening sequence');
   const L = (cls, inner) => '<div class="lay ' + cls + '">' + inner + '</div>';
   // on an upright phone the food uses the tall frames, where the dish spans the width
   const tall = innerHeight > innerWidth * 1.15, fd = (n) => (tall && im['food' + n + 'p']) || im['food' + n];
@@ -579,6 +588,7 @@ function intro() {
   const F0 = 10.6, FD = 1.9, F1 = F0 + 3 * FD, S = F1 - 12.25, DUR = 14.6 + S; let t0 = 0, raf = 0, done = false, n = 0;
   const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); sStop(); if (vid) vid.pause(); if (lvid) lvid.pause(); window.removeEventListener('resize', size); window.removeEventListener('resize', seat); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
   q('.skip').addEventListener('click', end);
+  try { q('.skip').focus({ preventScroll: true }); } catch (e) {}
   // the engine runs while the plane is in the air and winds down once it has landed; nothing plays over the food or the bar
   const snd = q('.snd');
   const sStop = () => { if (engine.src) { try { engine.src.stop(); } catch (e) { /* never started */ } engine.src.disconnect(); engine.src = null; } };

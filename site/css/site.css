@@ -32,7 +32,7 @@ h1,h2,h3,p{margin:0}
 /* ---- site additions ---- */
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-:focus-visible{outline:3px solid #E8B43A;outline-offset:2px}
+:focus-visible{outline:3px solid #13294B;outline-offset:2px;box-shadow:0 0 0 5px #F5EEDC}
 .skipl{position:absolute;left:-999px;top:0;background:#13294B;color:#F5EEDC;padding:12px 16px;z-index:200}.skipl:focus{left:0}
 .hd{position:relative;z-index:20}
 /* the header stays on screen while scrolling on tablet and desktop (Brandon, 20 Dec 2026); phones keep the bottom bar instead */
@@ -288,7 +288,7 @@ a.b.g:hover,a.b.g:focus-visible{background:#F5EEDC;border-color:#F5EEDC;color:#1
 .hrs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:0}
 .hrs dt{font-size:14px;padding-top:2px}
 .hrs dd{margin:0}
-.hrs .now{color:#C8202F;font-weight:600}
+.hrs .now{color:#8A1C28;font-weight:600}
 .hol2{padding-top:10px;border-top:1px solid rgba(19,41,75,.35);font-size:15px}
 .opening{position:relative;min-height:clamp(380px,34vw,520px);background:#111}
 .opening iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -356,7 +356,7 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 .ft h2{font-size:16px;letter-spacing:.12em;color:#8A1C28;margin:0 0 14px}
 .ft address{font-style:normal;margin-bottom:12px}
 .ft ul{list-style:none;margin:0;padding:0}
-.ft-c li a{display:inline-flex;align-items:center;min-height:32px}
+.ft-c li a{display:inline-flex;align-items:center;min-height:44px}
 .ft dl{margin:0}.ft dt{font-weight:600}.ft dd{margin:0 0 8px}
 .ft a{text-decoration:none}
 .ft a:hover,.ft a:focus-visible{opacity:1;text-decoration:underline;text-decoration-color:#C8202F;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -440,7 +440,7 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 .mban h2.h{font-size:min(16vw,clamp(88px,13vw,190px))!important;white-space:nowrap}
 /* home hero on phones: headline, open-or-closed and the two links all sit above the bottom bar on the first screen (27 Dec 2026, design review) */
 .hx-now{display:none}
-@media(max-width:720px){
+@media(max-width:1020px){
 .hx{display:block;min-height:0;--hxh:clamp(230px,calc(100svh - 462px),520px)}
 .hx>img.c{height:var(--hxh)!important;bottom:auto!important}
 .hx>div:nth-of-type(1){bottom:auto!important;height:var(--hxh);background:linear-gradient(180deg,rgba(11,23,40,0) 52%,#0B1728 100%)!important}
@@ -451,6 +451,7 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 .hx-cta{order:2;gap:10px 22px}
 .hx-in>p:not(.hx-now){order:3}
 }
+@media(min-width:721px) and (max-width:1020px){.hx>img.c{right:0!important;width:100%!important;object-position:78% 22%!important}.hx-in{padding-bottom:120px}}
 /* menu page: section row that stays with you on phones and tablets */
 .mchips{display:none}
 @media(max-width:1020px){
@@ -462,3 +463,9 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 html:has(.mchips){scroll-padding-top:64px}
 }
 @media(min-width:721px) and (max-width:1020px){.mchips{top:89px}html:has(.mchips){scroll-padding-top:160px}}
+/* 27 Dec 2026, design and accessibility review */
+main:focus{outline:none;box-shadow:none}
+@media(max-width:720px){html{scroll-padding-bottom:72px}}
+a.b:active,button.b:active,.mb a:active{transform:translateY(1px) scale(.98)}
+@media(prefers-reduced-motion:reduce){a.b:active,button.b:active,.mb a:active{transform:none}}
+form .err{display:block;color:#8A1C28;font-weight:600;font-size:15px}

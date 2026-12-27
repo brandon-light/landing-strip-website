@@ -119,3 +119,9 @@ Scores: brand consistency 7, content 6. Full detail in `docs/reviews/2026-12-27/
 5. **Thursday price.** The site says 2 for $1; the bar's flyers say "2 for 1". Raised to launch-blocking.
 6. "By reservation" twice on private parties; meta says "across from Martin State Airport", body says "just north of"; "Landing Strip Steak" against the menu's "Landing Strip"; alt-text typos.
 7. Clean: no "Eagle Squadron" or "Mess Hall" leftovers; hours, phone and address agree everywhere.
+
+## 5. Fixed on 27 December
+
+Craft: 1 (menu banners), 2 (private parties hero), 3 (menu section row), 4 (open or closed on the phone's first screen; the stacked hero also covers tablets, fault 11), 5 (Hours landing, steadied), 6 (rooms pause), 7 (pressed state on buttons; hover is not yet gated to hover devices), 8 (shop), 9 (kids). Accessibility: A1 to A8.
+
+Not done: 10 (history headline and small text), 12 (type scale and shadows, held for a before and after), 13 (menu price wrap), 14 (directions button), 15, 16, and the owner's-choice items.
