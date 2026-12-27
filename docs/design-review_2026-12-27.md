@@ -55,9 +55,9 @@ UXKIN's library has six usable food sites (TOMO, Limón, sweetgreen, Pa'lais, Im
 |---|---|---|---|---|
 | 1 | Menu banner headlines are cropped by the photo edge; on phones the second line is half cut | `menu.html` five banners (`bottom: -22px`, 88px minimum) | 4 of 4 | **Fixed 27 Dec** (all six) |
 | 2 | Private parties headline sits on the lettering in the photo | `private-parties.html` hero, under 1021px | 4 of 4 | **Fixed 27 Dec (1e91543)** |
-| 3 | Phone menu is 24 screens with category chips only at the top | `menu.html:46` | 4 of 4 | Sticky sideways chip row |
-| 4 | No open-or-closed on the phone's first screen; the bottom bar slices the hero headline and hides the hero button | home hero, phones | 2 | Shorten the hero, status under the headline |
-| 5 | "Hours" link from other pages lands about 620px past the hours | `site.js:348` | 1 (headless only) | Verify on a real phone, then fix |
+| 3 | Phone menu is 24 screens with category chips only at the top | `menu.html:46` | 4 of 4 | **Done 27 Dec** |
+| 4 | No open-or-closed on the phone's first screen; the bottom bar slices the hero headline and hides the hero button | home hero, phones | 2 | **Done 27 Dec** |
+| 5 | "Hours" link from other pages lands about 620px past the hours | `site.js:348` | 1 (headless only) | **Steadied 27 Dec** (it was 39px past in a real browser); confirm on an iPhone |
 | 6 | Rooms block rotates every 4.5 s with no pause | `site.js:230` | 3 | Pause on hover, focus and tap |
 | 7 | No pressed state on any button; hover effects fire on touch | `site.css` | 1 | `:active` press; hover behind `(hover: hover)` |
 | 8 | Shop page: title 92px over 3 to 4 lines on printed tees; eight "Coming soon" buttons and size chips that do nothing | `shop.html` | 3 | Smaller title, plain "At the bar" line, no dead controls |

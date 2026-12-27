@@ -64,8 +64,8 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [x] **Private parties headline on phones.** Fixed 27 Dec: the picture sits above the words under 1021px.
 - [x] **Menu bar banner.** 27 Dec: larger section names on all six banners; the bar banner's headline is "Wheels down, glasses up", seated fully on the photo.
 - [x] **Menu banner headlines.** Fixed 27 Dec: all six sit fully on their photos, on one line, at every width down to 320.
-- [ ] **Phone menu navigation.** 24 screens with category chips only at the top. Add a sticky sideways chip row.
-- [ ] **Open or closed on the phone's first screen**, and the bottom bar no longer cutting the hero headline and hiding the hero button.
+- [x] **Phone menu navigation.** Done 27 Dec: a section row stays at the top on phones and tablets and marks where you are.
+- [x] **Open or closed on the phone's first screen.** Done 27 Dec: headline, open-or-closed line and both links sit above the bottom bar.
 - [ ] **Opening sequence (owner's choice).** Reviewers suggest once per device, never when a link names a section, and a Skip button that takes focus.
 - [ ] **Type sizes and shadows.** 41 sizes on home, 21 resting shadows. Move to one type scale; shadows off at rest.
 - [ ] **Shop page.** Title too large over the tees; eight "Coming soon" buttons and size chips that do nothing.

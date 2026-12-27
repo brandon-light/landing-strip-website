@@ -38,6 +38,7 @@ function paintHours() {
     ? (early ? 'Closing at ' + ampm(shut.from) + ' today' : (now >= o && now < k ? 'Kitchen until ' + ampm(k) + ' · ' : '') + 'Bar until ' + ampm(c))
     : (shut && shut.from == null ? (shut.note || 'Closed today') : (now < o ? 'Opens at ' + ampm(o) : 'Opens tomorrow'));
   const tEl = $('[data-open-t]'); if (tEl) tEl.textContent = line;
+  const nEl = $('[data-open-line]'); if (nEl) { nEl.textContent = (open ? 'Open now' : 'Closed') + ' · ' + line; nEl.classList.toggle('shut', !open); }
   hoursEl.parentElement.setAttribute('aria-label', (open ? 'Open now. ' : 'Closed right now. ') + line + '.');
 }
 
@@ -347,11 +348,32 @@ function renderReviews() {
 /* arriving on a #section from another page: settle on it once everything above has its final height */
 (function settleHash() {
   let touched = false; ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { touched = true; }, { once: true, passive: true }));
-  window.addEventListener('load', () => setTimeout(() => {
+  const settle = () => {
     const id = location.hash.slice(1), el = id && id !== 'replay' && document.getElementById(id);
     if (!el || touched || $('.intro')) return;
-    const top = el.getBoundingClientRect().top; if (top < 0 || top > innerHeight * 0.5) el.scrollIntoView({ behavior: 'instant', block: 'start' });
-  }, 350));
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (Math.abs(el.getBoundingClientRect().top - pad) > 8) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  };
+  /* pictures further up the page can still be arriving, so check again a few times */
+  window.addEventListener('load', () => [350, 1000, 2000, 3500].forEach((ms) => setTimeout(settle, ms)));
+})();
+
+/* menu page: the section row that stays at the top marks where you are */
+(function menuChips() {
+  const nav = $('.mchips'); if (!nav || !('IntersectionObserver' in window)) return;
+  const links = [...nav.querySelectorAll('a')], secs = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  let cur = null;
+  const mark = () => {
+    const line = innerHeight * 0.35; let on = null;
+    secs.forEach((s) => { if (s.getBoundingClientRect().top <= line) on = s; });
+    if (on === cur) return; cur = on;
+    links.forEach((a) => { const hit = !!on && a.hash === '#' + on.id; a.classList.toggle('on', hit); if (hit) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    const a = on && links.find((l) => l.hash === '#' + on.id);
+    if (a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+  };
+  let tick = 0; const later = () => { if (tick) return; tick = setTimeout(() => { tick = 0; mark(); }, 90); };
+  window.addEventListener('scroll', later, { passive: true }); window.addEventListener('hashchange', later);
+  mark();
 })();
 
 /* menu page: a link to #kids opens the kids menu where it sits */
