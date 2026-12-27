@@ -433,4 +433,5 @@ iframe[src*="google.com/maps"]{filter:grayscale(1) contrast(1.1) sepia(.18) hue-
 .mlab{display:block;font-size:clamp(24px,2.7vw,38px);line-height:1;color:#E8B43A;margin-bottom:8px}
 .mban-bar{height:clamp(440px,46vw,620px)!important}
 .mban-bar>.w{bottom:clamp(20px,2.4vw,34px)!important}
-
+/* private parties hero: under 1021px the picture sits above the words, on its own, so the headline never crosses the sign in the photo (27 Dec 2026) */
+@media(max-width:1020px){.pp-hero{display:block!important;min-height:0!important;background:#1c0e07}.pp-hero>img.c{position:relative!important;display:block;width:100%!important;height:clamp(250px,58vw,460px)!important;object-position:62% 40%}.pp-hero>div:first-of-type{display:none}.pp-hero>.w{padding-top:30px!important;padding-bottom:44px!important}.pp-hero h1 .s{font-size:clamp(24px,6.4vw,41px)!important}.pp-hero>.w>div:last-child{max-width:100%;box-sizing:border-box}.pp-hero>.w>div:last-child img{width:min(300px,100%)!important}}
