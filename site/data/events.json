@@ -104,7 +104,7 @@
  {
   "date": "2026-12-31",
   "day": "THU",
-  "flight": "NEW YEAR'S EVE",
+  "flight": "NEW YEAR'S EVE", "replaces": ["DJ RON"],
   "time": "8:00P",
   "gate": "DJ RON",
   "type": "music",

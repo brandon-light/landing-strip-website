@@ -103,7 +103,9 @@ function upcoming(events) {
     if (shut && !e.closure && (shut.from == null || (hourOf(e.time) != null && hourOf(e.time) >= shut.from))) return;
     out.push(Object.assign({}, e, { day: DAYS[d.getDay()].toUpperCase(), when: (d.getMonth() + 1) + '/' + d.getDate(), today: +d === +today, _t: +d, _i: i }));
   });
-  return out.sort((a, b) => a._t - b._t || a._i - b._i);
+  /* a dated one-off can replace the regular rows it names on its own day */
+  const gone = out.filter((r) => r.date && r.replaces);
+  return out.filter((r) => r.date || !gone.some((g) => g._t === r._t && g.replaces.indexOf(r.flight) >= 0)).sort((a, b) => a._t - b._t || a._i - b._i);
 }
 function setupBoards() {
   $$('[data-board]').forEach((el) => {
@@ -269,13 +271,14 @@ function renderTonight() {
   if (!U.length) return;
   const first = U[0], rows = U.filter((r) => r._t === first._t);
   const shutToday = closureOn(dayStart());
-  const label = (first.today ? 'Tonight · ' : 'Next up · ') + names[first.day] + ' ' + first.when;
+  const label = (first.today ? 'Today · ' : 'Next up · ') + names[first.day] + ' ' + first.when;
   const deal = (DATA.deals || []).find((r) => r.day.toUpperCase() === DAYS[t].toUpperCase());
   el.innerHTML = (shutToday ? '<span class="st" style="font-size: 16px; color: #C8202F">Today</span><span class="d" style="font-size: 26px; margin-bottom: 14px">' + esc(shutToday.note) + '</span>' : '') + '<span class="st" style="font-size: 16px; color: #8A1C28">' + esc(label) + '</span>' +
     rows.map((r) => '<h3 class="h" style="font-size: 36px; margin-top: 6px">' + esc(r.flight.charAt(0) + r.flight.slice(1).toLowerCase()) + '</h3><span class="m">' + esc(r.time.replace('P', ' PM').replace('AM', ' AM') + ' · ' + gateName(r.gate)) + '</span>').join('') +
     (function () {
-      const txt = deal ? deal.name + ': ' + deal.item + ' ' + deal.price.replace('241', '2 for $1') : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : '');
-      return txt ? '<span class="st" style="font-size: 16px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span><span class="d" style="font-size: 26px">' + esc(txt) + '</span>' : '';
+      const txt = deal ? deal.name : (t >= 1 && t <= 5 ? 'Happy hour, 11 to 6' : '');
+      const say = deal ? (deal.tonight || deal.item + ' ' + deal.price.replace('241', '2 for $1')) : '';
+      return txt ? '<span class="st" style="font-size: 16px; color: #8A1C28; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(19,41,75,.4)">Today’s deal</span><span class="d" style="font-size: 26px">' + esc(txt) + '</span>' + (say ? '<p style="margin-top: 4px">' + esc(say) + '</p>' : '') : '';
     }()) +
     (function () {
       const tp = deal && !shutToday ? pick(deal, 'tonight_photo', 'tonight_placeholder') : '';

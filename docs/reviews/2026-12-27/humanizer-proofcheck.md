@@ -116,3 +116,9 @@ The room and crowd pictures ("The Officers' Club: leather chairs, low light and 
 - Kids' meals: "Every kids' meal comes with a drink." (kids page) and "Kids' meals come with a beverage." (menu page).
 - Board legend: "Navy tiles mark each day" (home) and "Gold tiles mark each day" (events).
 - Location: "across from Martin State Airport" in the home page description that Google shows; "just north of" everywhere else.
+
+## Fixed on 27 December (Brandon: "Make those fixes")
+
+Wording only, no new facts: "Today" instead of "Tonight"; the deal line now uses the hand-written sentence from `deals.json`; label and repeated lines removed on private parties, kids, menu, events, history and home; hours written with "to"; "just north of" in the search description; kids' meals say "beverage" on both pages; both board legends say "Red marks today."; the New Year's Eve row replaces the regular DJ Ron row on 31 December (`"replaces"` in `events.json`); history years read "c. 1981" and "c. 2002" and the plate no longer pairs 1981 with the plane; "domestic buckets" without a price; "Stay for the game."; "Game days on the TVs."; "What guests say"; "TVs"; trivia without a room in the deal line; privacy date 27 December.
+
+Still open: every row under "Nothing in the records", "2 for $1" against "2-for-1", the exact Google review count, the board's 1:00 PM game row and its room names, and the merch lines ("Look here, buy at the bar").

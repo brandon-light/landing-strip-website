@@ -24,7 +24,7 @@
   "placeholder": "img/preview/wings-marble-c.webp",
   "fit": "",
   "alt": "A plate of buffalo wings with blue cheese, carrots and celery",
-  "tonight": "$1 wings all day, and Greg’s trivia at 8 PM in the Hangar.",
+  "tonight": "$1 wings all day, and Greg’s trivia at 8 PM.",
   "tonight_photo": "",
   "tonight_placeholder": "img/preview/wings-marble-pol.webp",
   "tonight_alt": "A plate of buffalo wings"
@@ -61,7 +61,7 @@
   "day": "Sun",
   "name": "Game day",
   "item": "Wings",
-  "extra": "$12 domestic buckets",
+  "extra": "domestic buckets",
   "price": "$1",
   "photo": "",
   "placeholder": "img/preview/wings-marble-c.webp",
