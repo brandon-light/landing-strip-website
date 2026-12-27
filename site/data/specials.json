@@ -1,48 +1,48 @@
 {
- "week_of": "2026-12-17",
- "source": "Chef Specials post on Instagram, 17 December 2026",
+ "week_of": "2026-12-24",
+ "source": "Chef Specials post on Instagram, 26 December 2026",
  "note": "New every Thursday. Replace the items each week; the section hides itself 9 days after week_of if nobody updates it. File the old week in docs/specials-archive first.",
  "items": [
   {
-   "name": "Coconut Shrimp",
-   "price": "$14",
-   "description": "Jumbo shrimp coated in a golden, crispy coconut breading and served with Thai chili sauce.",
+   "name": "Shrimp & Crab Alfredo",
+   "price": "$28",
+   "description": "Bucatini pasta tossed in a creamy roasted garlic parmesan sauce with roasted tomatoes, baby spinach, jumbo lump crab, and crispy shrimp.",
    "featured": true,
    "photo": "",
-   "placeholder": "img/preview/shrimp-marble.webp"
+   "placeholder": ""
   },
   {
-   "name": "Korean BBQ Chicken Sandwich",
-   "price": "$19",
-   "description": "Crispy chicken breast tossed in a sweet and savory Korean BBQ glaze, topped with Asian slaw and pickles, and served on a toasted brioche bun. Accompanied by waffle fries."
+   "name": "Asian Shrimp Egg Rolls",
+   "price": "$16",
+   "description": "Golden, crispy egg rolls stuffed with tender shrimp and sesame ginger Asian slaw, served with a sweet chili for dipping."
   },
   {
-   "name": "Garlic Parmesan Dinner Rolls",
-   "price": "$8",
-   "description": "Warm, fluffy dinner rolls brushed with savory garlic butter, topped with freshly grated Parmesan cheese and fresh parsley, then baked to golden perfection. Served with marinara sauce."
+   "name": "Pepperoni Supreme Pizza",
+   "price": "$20",
+   "description": "Crispy, golden baked pizza topped with shredded mozzarella, pepperoni, sautéed mushrooms, diced peppers, caramelized onion, and parmesan."
   },
   {
-   "name": "Teriyaki Chicken Potstickers",
-   "price": "$13",
-   "description": "Golden, crispy dumplings filled with savory teriyaki chicken and fresh vegetables, drizzled with sweet chili sauce and finished with toasted sesame seeds. Served with a side of ginger soy sauce."
+   "name": "Paradise Salad",
+   "price": "$21",
+   "description": "Crispy coconut shrimp served over a bed of mixed greens topped with pineapple, fresh berries, avocado, and red peppers with a sweet chili lime dressing."
   },
   {
-   "name": "Shrimp Fried Rice",
-   "price": "$23",
-   "description": "Wok-fried jasmine rice tossed with jumbo shrimp, scrambled eggs, fresh vegetables, garlic and ginger in a savory Asian sauce."
+   "name": "Seoul Fire Smash",
+   "price": "$20",
+   "description": "Two juicy Wagyu smash patties topped with melted American cheese, sautéed Korean kimchi, and crispy onions served on a toasted brioche roll with a side of chips."
   },
   {
-   "name": "New Orleans Mahi-Mahi",
-   "price": "$25",
-   "description": "Blackened mahi-mahi topped with a rich, flavorful sauté of shrimp, onions, bell peppers and celery, seasoned with bold Cajun spices. Served over a bed of jasmine rice."
-  },
-  {
-   "name": "Nashville Hot Honey Chicken",
+   "name": "Wild Mushroom Airline Chicken",
    "price": "$22",
-   "description": "Crispy fried chicken breast tossed with Nashville hot honey, served with creamy macaroni and cheese and Asian coleslaw."
+   "description": "Pan seared airline chicken breast topped with a creamy wild mushroom Marsala sauce, served with garlic mashed potatoes and fresh broccoli."
+  },
+  {
+   "name": "Bayou Steak & Oyster",
+   "price": "$35",
+   "description": "Grilled steak, topped with crispy fried oyster in a Cajun cream sauce served with garlic mashed potatoes and Brussels sprouts."
   }
  ],
- "dessert": "Dessert Trio: lava cake, funnel fries, beignets, white chocolate brownie, New York cheesecake and peanut butter explosion.",
+ "dessert": "Chocolate lava cake, funnel fries, beignets, white chocolate brownie, NY cheesecake and peanut butter explosion.",
  "dessert_photo": "",
  "dessert_placeholder": "img/preview/lava-marble.webp"
 }
