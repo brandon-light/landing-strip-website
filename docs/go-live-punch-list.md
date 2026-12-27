@@ -88,3 +88,28 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [ ] **One guest photo still on localhost only.** The Pilots' Bar room photo (`_mock-ph/g01.webp`) is a guest's photo from Google and never goes on the preview or the site. Needs the bar's own photo. (Tacos and drinks were replaced with generated pictures on 23 Dec.)
 - [ ] **Thursday specials routine.** Brandon wants the specials updated every Thursday once live (`docs/weekly-specials-runbook.md`). Decided 23 Dec: every week waits for his OK, asked once with the picture cost; no standing budget. Still to do at launch: put it on a Thursday schedule.
 - [ ] **Tuesday Coronas picture.** Generated; the Corona labels are machine-drawn. Check against real bottles or replace with a real photograph before launch.
+
+## SEO round, 27 December 2026
+
+Done on the preview:
+- [x] Menu dishes, descriptions and prices are written into `menu.html` as plain HTML by `tools/sync-site-data.py` (81 dishes; before, 1).
+- [x] Business details for search engines on the home page (hours from `settings.json`, address, phone, menu link, no reservations) and the full menu on the menu page. No rating, no map coordinates, no price range: those need the bar.
+- [x] Canonical link on every page and `site/sitemap.xml`, both built from `SITE_URL` in `tools/seo.py`.
+- [x] `site/404.html`.
+- [x] Safety headers (nosniff, referrer policy, permissions policy) and a one-day cache for CSS and JS in `netlify.toml`.
+- [x] Pictures below the first screen load as they come into view; the first picture on each page gets priority.
+- [x] Shorter search descriptions for home, menu and private parties; shop and history page titles.
+
+Launch day, in this order:
+- [ ] Set `SITE_URL` in `tools/seo.py` to the real address, run `python3 tools/sync-site-data.py`, and change the `og:` and `twitter:` addresses on the nine pages.
+- [ ] Add the redirects for `/index.html` and the old Wix addresses.
+- [ ] Replace `site/robots.txt` (allow all, plus the `Sitemap:` line), then remove the noindex header.
+
+Still open from the SEO review:
+- [ ] Opening sequence weight (about 6 MB of video on a first phone visit). Touches the video; needs Brandon.
+- [ ] Self-hosted fonts (needs the font files downloaded: Brandon's OK).
+- [ ] Convert the remaining JPG and PNG pictures to WebP; move the 29 unused files out of `site/img`.
+- [ ] Square favicon set, `favicon.ico`, web manifest.
+- [ ] Content-Security-Policy header (test in report-only first).
+- [ ] Plain search words in the home page section headings (a design and copy choice).
+- [ ] Map coordinates, extra `sameAs` links (Facebook, Google listing), Bing Places and Apple Business Connect.

@@ -405,7 +405,8 @@ document.addEventListener('click', (e) => { const a = e.target.closest && e.targ
 function renderContent() { paintHours(); setupBoards(); renderMenu(); renderPrices(); renderSpecials(); renderDeals(); renderTonight(); renderHoliday(); renderReviews(); setupFuel(); setupRooms(); renderVisit(); }
 renderContent();
 const FILES = ['settings', 'events', 'deals', 'specials', 'menu', 'holiday', 'reviews'];
-Promise.all(FILES.map((k) => fetch('data/' + k + '.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+const BASE = (document.currentScript && document.currentScript.src.replace(/js\/site\.js.*$/, '')) || '';
+Promise.all(FILES.map((k) => fetch(BASE + 'data/' + k + '.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
   .then((res) => { let got = false; res.forEach((d, i) => { if (d) { DATA[FILES[i]] = d; got = true; } }); if (got) renderContent(); });
 
 /* ---------- the fly-by above "Look for the plane" (Motion, loaded only when the strip is near) ---------- */
