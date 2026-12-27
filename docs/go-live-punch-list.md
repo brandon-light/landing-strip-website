@@ -107,7 +107,7 @@ Launch day, in this order:
 
 Still open from the SEO review:
 - [ ] Opening sequence weight (about 6 MB of video on a first phone visit). Touches the video; needs Brandon.
-- [ ] Self-hosted fonts (needs the font files downloaded: Brandon's OK).
+- [x] Self-hosted fonts: ten files in `site/fonts/` (Brandon, 27 Dec). No request goes to Google Fonts any more; the privacy page says so.
 - [ ] Convert the remaining JPG and PNG pictures to WebP; move the 29 unused files out of `site/img`.
 - [ ] Square favicon set, `favicon.ico`, web manifest.
 - [ ] Content-Security-Policy header (test in report-only first).
