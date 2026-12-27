@@ -66,7 +66,7 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [x] **Menu banner headlines.** Fixed 27 Dec: all six sit fully on their photos, on one line, at every width down to 320.
 - [x] **Phone menu navigation.** Done 27 Dec: a section row stays at the top on phones and tablets and marks where you are.
 - [x] **Open or closed on the phone's first screen.** Done 27 Dec: headline, open-or-closed line and both links sit above the bottom bar.
-- [ ] **Opening sequence (owner's choice).** Reviewers suggest once per device, never when a link names a section, and a Skip button that takes focus.
+- [x] **Opening sequence.** Brandon, 27 Dec: once per device, again after 30 days. Built: the date is kept in the browser (`ls-intro-at`), a link to a section never plays it, Skip takes keyboard focus. The privacy page should mention that the site remembers this in the browser.
 - [ ] **Type sizes and shadows.** 41 sizes on home, 21 resting shadows. Not done on 27 Dec, on purpose: the shadows sit under the tilted photo prints, the specials card and the WPT tags, which Brandon chose. A single type scale touches about 680 inline styles; show a before and after on one page first.
 - [x] **Shop page.** Done 27 Dec: smaller title and patch on phones, the eight "Coming soon" buttons removed, sizes as a plain line, corners 4px. The unconfirmed "merch wall" wording stays for the copy round.
 - [x] **Kids page.** Done 27 Dec: corners 4px, headline on two lines, the line now says "salute the three cadets below".

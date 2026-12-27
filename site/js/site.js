@@ -12,7 +12,15 @@ const isPh = (o, k) => !(o && o[k]);
 const mkTag = '<span class="mk">Placeholder photo</span>';
 if (LOCAL) document.querySelectorAll('img[data-ph]').forEach((im) => { im.src = im.dataset.ph; if (im.dataset.phAlt) im.alt = im.dataset.phAlt; });
 const ampm = (h) => (h % 12 || 12) + (h % 24 >= 12 ? ' PM' : ' AM');
-const store = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+/* the opening sequence plays once per device, then again after 30 days (Brandon, 27 Dec 2026).
+   The date it was last seen is kept in this browser only; nothing is sent anywhere. */
+const INTRO_DAYS = 30;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { try { return sessionStorage.getItem(k); } catch (e2) { return null; } } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { try { sessionStorage.setItem(k, v); } catch (e2) {} } }
+};
+const introSeen = () => { const at = Number(store.get('ls-intro-at')); return at > 0 && Date.now() - at < INTRO_DAYS * 864e5; };
+const introMark = () => store.set('ls-intro-at', String(Date.now()));
 
 /* ---------- phone navigation ---------- */
 const hb = $('.hb'), nv = $('.nv');
@@ -498,6 +506,7 @@ $$('form').forEach((form) => {
 const engine = { on: false, ctx: null, gain: null, buf: null, src: null, loading: null };
 function intro() {
   const im = Object.assign({}, DATA.intro); if (navigator.connection && navigator.connection.saveData) { delete im.city; delete im.landing; }
+  introMark();
   const o = document.createElement('div'); o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Opening sequence');
   const L = (cls, inner) => '<div class="lay ' + cls + '">' + inner + '</div>';
   // on an upright phone the food uses the tall frames, where the dish spans the width
@@ -586,7 +595,7 @@ function intro() {
   };
   // the food runs from F0 to F1, FD seconds a dish; everything after it starts S later than it used to
   const F0 = 10.6, FD = 1.9, F1 = F0 + 3 * FD, S = F1 - 12.25, DUR = 14.6 + S; let t0 = 0, raf = 0, done = false, n = 0;
-  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); sStop(); if (vid) vid.pause(); if (lvid) lvid.pause(); window.removeEventListener('resize', size); window.removeEventListener('resize', seat); store.set('ls-intro', '1'); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
+  const end = () => { if (done) return; done = true; cancelAnimationFrame(raf); sStop(); if (vid) vid.pause(); if (lvid) lvid.pause(); window.removeEventListener('resize', size); window.removeEventListener('resize', seat); introMark(); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 800); };
   q('.skip').addEventListener('click', end);
   try { q('.skip').focus({ preventScroll: true }); } catch (e) {}
   // the engine runs while the plane is in the air and winds down once it has landed; nothing plays over the food or the bar
@@ -667,7 +676,9 @@ function intro() {
 }
 if (document.body.dataset.page === 'home') {
   const replay = location.hash === '#replay';
-  if (!reduced && DATA.intro && (replay || !store.get('ls-intro'))) intro();
+  /* a link to a section (the Hours link, for one) goes straight there and never plays it */
+  const toSection = location.hash.length > 1 && !replay;
+  if (!reduced && DATA.intro && (replay || (!introSeen() && !toSection))) intro();
   $$('[data-replay]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (!$('.intro')) { window.scrollTo(0, 0); intro(); } }));
 }
 }
