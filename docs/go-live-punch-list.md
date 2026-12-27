@@ -119,4 +119,4 @@ Still open from the SEO review:
 
 - [x] 28 JPG and PNG pictures in use converted to WebP (5.2 MB down to 3.3 MB). Originals moved to `assets-src/img/from-site/`, not published.
 - Seven merch photos stay JPG because WebP came out no smaller: m-goldmenu, m-hat, m-jackets, m-pin, m-pins, m-pint, m-steins. `og-home.jpg` stays JPG because link previews need it.
-- [ ] Still open: move the unused files out of `site/img`.
+- [x] 31 picture files nothing on the site uses (4.5 MB) moved to `assets-src/img/unused-from-site/` (27 Dec). Seven old local mock-up pages (`_mock-cohesion`, `_mock-hangar-a/b/b2`, `_mock-hero`, `_mock-look`, `_mock-supply`) pointed at eight of them and now show gaps.
