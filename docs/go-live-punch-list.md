@@ -109,11 +109,13 @@ Still open from the SEO review:
 - [x] Opening sequence loading (27 Dec): the fly-over clip loads first and the sequence starts when it can play; the landing clip loads behind it. Slow connections (2G, 3G, data saver) get the stills and no video. Both clips are still the 1080 files.
 - [x] Opening sequence weight: version C chosen by Brandon from a side-by-side (27 Dec). 2.9 MB together, was 5.8 MB, still 1080.
 - [x] Self-hosted fonts: ten files in `site/fonts/` (Brandon, 27 Dec). No request goes to Google Fonts any more; the privacy page says so.
-- [ ] Convert the remaining JPG and PNG pictures to WebP; move the 29 unused files out of `site/img`.
-- [ ] Square favicon set, `favicon.ico`, web manifest.
-- [ ] Content-Security-Policy header (test in report-only first).
+- [x] Convert the remaining JPG and PNG pictures to WebP; move the unused files out of `site/img` (see below).
+- [x] Square icons (the eagle's head from `assets-src/logo/favicon/`), `favicon.ico` and `site.webmanifest` (27 Dec). The old non-square icons are in `assets-src/logo/favicon/old-site/`.
+- [x] Content-Security-Policy in report-only mode in `netlify.toml` (27 Dec): it blocks nothing yet.
+- [ ] Make the Content-Security-Policy enforcing after a clean week on the real address (rename the header, drop "-Report-Only").
 - [ ] Plain search words in the home page section headings (a design and copy choice).
-- [ ] Map coordinates, extra `sameAs` links (Facebook, Google listing), Bing Places and Apple Business Connect.
+- [x] Map coordinates in the business details, read from the bar's Google listing address in `reviews.json` (27 Dec).
+- [ ] Needs the bar: its Facebook page address for `sameAs` (none in the records), and claiming Bing Places and Apple Business Connect (account sign-ups, done by the owner).
 
 ### Pictures to WebP (27 Dec)
 

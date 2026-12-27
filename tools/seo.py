@@ -87,6 +87,9 @@ def run():
         'sameAs': ['https://www.instagram.com/thelandingstrip.middleriver/'],
     }
     if R.get('url'): bar['hasMap'] = R['url']
+    # coordinates as given in the bar's own Google listing address (reviews.json)
+    g = re.search(r'!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)', R.get('url', ''))
+    if g: bar['geo'] = {'@type': 'GeoCoordinates', 'latitude': float(g.group(1)), 'longitude': float(g.group(2))}
     old = re.compile(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "BarOrPub".*?</script>\n?', re.S)
     if '<!--gen:bar-ld-->' not in t: t = old.sub('', t, 1)
     t = set_block(t, 'bar-ld', '<script type="application/ld+json">' + json.dumps(bar, ensure_ascii=False).replace('</', '<\\/') + '</script>')
