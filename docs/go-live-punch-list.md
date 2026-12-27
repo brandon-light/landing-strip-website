@@ -15,6 +15,13 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [ ] **Which version goes live.** `classic-content-refresh` replaces `main` only on Brandon's yes.
 - [ ] **Holiday content.** Christmas closures and the holiday cocktails run through 31 December 2026. Replace or remove them before or at launch, whichever comes first.
 
+- [ ] **Thursday drinks price.** The site says "2 for $1"; the bar's own flyers (20 and 24 December) say "2 for 1 drinks all day". The bar confirms which, before launch. (Raised to launch-blocking by the 27 Dec copy review.)
+- [ ] **Room and crowd pictures.** The Officers' Club picture (`z-club.jpg`) and the event pictures (`p-band`, `p-dance`, `p-family`, `p-gameday`) have no recorded source and no caption. Replace with the bar's own photographs, or caption them plainly; a picture is never presented as the bar's own room or people unless it is.
+- [ ] **Shop claims.** "The gear is on the merch wall by the host stand" and "For sale at the bar only, for now" (shop page and home) are unconfirmed. The bar confirms, or the lines become "A first look. Nothing is for sale yet."
+- [ ] **404 page.** There is none. Add `site/404.html`, plus redirects from the old Wix addresses.
+- [ ] **Search basics.** Menu text written into the page's HTML (only 1 of 81 dish names is there today), full business details on every page, canonical links and redirects for the doubled addresses, security headers. Detail in `docs/design-review_2026-12-27.md` section 3.
+- [ ] **New Year's Eve and New Year's Day.** The 31 December board mixes regular Thursday rows with New Year's Eve; New Year's Day hours are not stated. Fix before 31 December.
+
 - [ ] **Remove the noindex header.** `netlify.toml` sends `X-Robots-Tag: noindex, nofollow` on every page while the site is a preview at landing-strip-bar-grill.netlify.app. Delete that block the day the real web address goes live, or Google will never list the site.
 
 ## 2. Facts for the bar to confirm
@@ -25,6 +32,12 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [ ] "Middle River's #1 refueling station": keep the "#1" or reword.
 - [ ] The Instagram handle `@thelandingstrip.middleriver`.
 - [ ] Hours in the footer match `site/data/settings.json` (the footer hours are typed by hand).
+- [ ] Happy hour: "Mon to Fri, 11 AM to 6 PM" appears in 11 places and states no offer. Confirm the hours and what the offer is.
+- [ ] History page dates: "1981" and "~2002".
+- [ ] Kids page: "Every pilot earns sticker wings". Does the bar hand out sticker wings?
+- [ ] The Squadron rewards club, "Flight Miles" and "Online ordering is coming soon": real plans, or remove.
+- [ ] Map position 39.3367263, -76.4088765 (from the Maps link) for the search-engine business details.
+- [ ] Bing Places and Apple Business Connect listings, alongside the Google Business Profile.
 
 ## 3. Design items to settle
 
@@ -48,14 +61,26 @@ Tick an item when it is done and add the date. New items go at the end of their 
 - [ ] **Netlify visitor access.** The preview asks for a Netlify team login. Decide whether to open the link to anyone who has it (so the bar can see it) or keep it team-only.
 - [ ] **Generated wings picture.** On localhost only. Approve publishing it, or replace with the bar's own photo. (The four holiday drink pictures were approved and published on 20 Dec; the bar should still see them, since they are generated from its flyer, not photographed.)
 
-## 4. Review and scoring (planned after Brandon's next changes)
+- [x] **Private parties headline on phones.** Fixed 27 Dec: the picture sits above the words under 1021px.
+- [x] **Menu bar banner.** 27 Dec: larger section names on all six banners; the bar banner's headline is "Wheels down, glasses up", seated fully on the photo.
+- [ ] **Menu banner headlines.** The other five are still cropped by the photo edge and half cut on phones. All four design reviewers list it. Seat them like the bar banner.
+- [ ] **Phone menu navigation.** 24 screens with category chips only at the top. Add a sticky sideways chip row.
+- [ ] **Open or closed on the phone's first screen**, and the bottom bar no longer cutting the hero headline and hiding the hero button.
+- [ ] **Opening sequence (owner's choice).** Reviewers suggest once per device, never when a link names a section, and a Skip button that takes focus.
+- [ ] **Type sizes and shadows.** 41 sizes on home, 21 resting shadows. Move to one type scale; shadows off at rest.
+- [ ] **Shop page.** Title too large over the tees; eight "Coming soon" buttons and size chips that do nothing.
+- [ ] **Kids page.** 16px corners, "tap the three eaglets" with none shown, empty tablet hero.
+- [ ] **Accessibility list** (A1 to A8 in `docs/design-review_2026-12-27.md`): header outside `main`, navy focus ring, opening sequence focus, private party form, red-on-steel contrast, rooms rotation pause, 320px menu overflow.
+- [ ] **Speed.** Home on a phone is 8.8 MB with a 17.5 s largest paint: the opening sequence preloads two videos, 13 images are not lazy, Google Fonts block the first paint, 29 unused image files (4.6 MB).
 
-- [ ] Design review of every page, scored, with fixes ranked.
-- [ ] Accessibility check: contrast, keyboard use, focus, alt text, reduced motion (including the fly-by and propeller).
-- [ ] Speed check on a phone connection: image sizes, the Motion file, fonts.
-- [ ] Search check: titles, descriptions, headings, link text, local business details.
+## 4. Review and scoring (first full round done 27 December 2026)
+
+- [x] Design review of every page, scored, with fixes ranked. 27 Dec: 6.7 / 10 (was 6.6 on 14 Dec). `docs/design-review_2026-12-27.md`. Re-score after the fixes.
+- [x] Accessibility check. 27 Dec: 6 / 10, no blocker, eight fixes listed.
+- [x] Speed check on a phone connection. 27 Dec: 4 / 10 (Lighthouse home 62, menu 78).
+- [x] Search check. 27 Dec: 5 / 10.
 - [ ] Full sweep of all nine pages at 1440 and 390 wide: no sideways scroll, no console errors.
-- [ ] Read every page for the brand rules: family-friendly, dish names exactly as on the posted menu, no invented prices or facts, no table reservations.
+- [x] Brand and copy read of every page. 27 Dec: brand 7 / 10, content 6 / 10.
 - [ ] Test on a real iPhone and a real Android phone.
 - [ ] **Preview pictures.** `site/img/preview/` (generated coconut shrimp, lava cake, wings) shows only on the Netlify preview. Before launch: replace with the bar's real photos, or get Brandon's yes to publish them, then delete the folder and the `PREVIEW` line in `site/js/site.js`.
 - [ ] **Crawler block comes off at launch.** `site/robots.txt` (disallow all) and the `X-Robots-Tag` block in `netlify.toml` keep the preview out of search engines. Replace robots.txt with an allow-all file plus a sitemap, and remove the header block.

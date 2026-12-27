@@ -176,3 +176,10 @@ Not done, waiting for Brandon's yes on cost (quoted: 8 pictures, $1.12, Nano Ban
   - Also seen on Instagram, not put on the site: a one-day Ravens v Browns flyer for Sun 27 Dec (TD shooters, $1 wings, $1 oysters); the site's Sunday row already says game day and $1 wings. The Christmas Eve flyer again says "2 FOR 1 drinks all day" for Thursday; the site says "2 for $1" (Brandon's call on 20 Dec, still to confirm with the bar; it is on the punch list).
   - The sound: Brandon heard it on 23 Dec; the engine now throttles back on the approach (see `docs/video/sound.md`).
 
+## 27 December 2026: review round
+
+- Full review run (four design reviewers, accessibility, SEO and speed, brand and copy, UXKIN comparison). Combined design score 6.7 / 10. Write-up: `docs/design-review_2026-12-27.md`; the eight raw reports: `docs/reviews/2026-12-27/`.
+- Brandon's order: design fixes first, then SEO, then copy.
+- Done from the list so far: menu banner labels larger and the bar banner headline "Wheels down, glasses up" (be7feeb); private parties hero stacked under 1021px (1e91543).
+- Next: the other five menu banners, the sticky chip row on the phone menu, open-or-closed on the phone's first screen. `docs/go-live-punch-list.md` has the full list.
+
